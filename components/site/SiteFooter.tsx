@@ -6,6 +6,7 @@ const LINKS = [
   { href: '/learn', label: '課程地圖' },
   { href: '/genre', label: '曲風工廠' },
   { href: '/reference', label: '查詢區' },
+  { href: '/simulator', label: '網頁模擬器' },
   { href: '/reference/specs', label: '規格總表' },
   { href: '/samples', label: '素材庫' },
   { href: '/reference/firmware', label: '尚未驗證清單' },

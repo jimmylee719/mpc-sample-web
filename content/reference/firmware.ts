@@ -30,6 +30,98 @@ export function isOutdated(lessonFirmware: string): boolean {
   return compareFirmware(lessonFirmware, FIRMWARE_BASELINE) < 0;
 }
 
+/** 目前 Akai 已釋出的最新韌體。課程內容仍以 FIRMWARE_BASELINE 查核，兩者分開記。 */
+export const LATEST_FIRMWARE = '1.4.0';
+export const LATEST_FIRMWARE_DATE = '2026-11-24';
+
+export interface FirmwareFeature {
+  name: string;
+  /** 白話說明它做什麼 */
+  what: string;
+  /** 怎麼叫出來。只寫官方發行說明寫過的操作 */
+  how?: string;
+}
+
+export interface FirmwareRelease {
+  version: string;
+  /** ISO 日期；來源不一致時寫 dateNote */
+  date: string;
+  dateNote?: string;
+  /** 本站教學是否已依這一版查核 */
+  siteStatus: 'baseline' | 'covered' | 'not-yet';
+  headline: string;
+  added: FirmwareFeature[];
+  fixed?: string[];
+  source: string;
+}
+
+/**
+ * 韌體發行時間軸，新的在前。
+ * 1.4.0 依 Akai 官方《MPC Sample 1.4.0 Release Notes》PDF（2026-11-24）；
+ * 更早的版本 Akai 官網沒有留存發行說明，日期取自韌體追蹤站並標出不一致的地方。
+ */
+export const firmwareReleases: FirmwareRelease[] = [
+  {
+    version: '1.4.0',
+    date: '2026-11-24',
+    siteStatus: 'not-yet',
+    headline: '可以自製 Knob FX，新增 Resample Pad 與音階模式',
+    added: [
+      { name: 'Resample Pad', what: '把一顆 pad 目前的 Knob FX 直接印進樣本裡，再疊下一個效果。例如先把 Small Reverb 印進小鼓，再套 Vinyl Emulator。', how: '在 Sample 模式使用' },
+      { name: '錄滿序列長度後自動播放', what: 'Rec Length 選 SEQ 錄音時，一錄完就立刻開始播放，外接機器的演奏可以即時接成循環。' },
+      { name: '16 Levels 的音階模式', what: '16 Levels 的 Tune 型式可以選音階，16 顆 pad 只會出現音階內的音；原本的半音排列仍然保留。' },
+      { name: '取樣預覽音量', what: '瀏覽樣本時可以調預覽的音量。', how: '在 Sample Select 瀏覽畫面按住 SHIFT，出現 Preview Volume 滑桿' },
+      { name: 'Step Edit 預覽', what: '在 Step Edit 一格一格移動時，會自動播出每一個事件。', how: '在 Step Edit 打開 Preview' },
+      { name: 'Usage Monitor', what: '用百分比顯示 CPU、RAM、內建儲存與記憶卡用量，接近上限時變紅。', how: 'MIDI Config 裡用旋鈕選 Usage Monitor' },
+      { name: '開發者功能（Beta）', what: '用官方 MPC Plugin Builder SDK 自製效果，會出現在 Knob FX 清單裡；也能透過 USB 遠端存取、截圖、分享畫面與聲音。', how: 'MIDI Config 最下方' },
+    ],
+    fixed: [
+      '與外部裝置同步時 FlexBeat 的雜音',
+      'Color Compressor 的爆音',
+      'Sample Record 同時按多顆 pad 的錄音問題',
+      '名稱很長時當機',
+      'RAM 用量超過 80% 時會跳出警告；Trim、複製、Normalize 產生的樣本改用簡單的編號命名',
+    ],
+    source: 'Akai 官方《MPC Sample 1.4.0 Release Notes》',
+  },
+  {
+    version: '1.3.0',
+    date: '2026-04-13',
+    dateNote: '韌體追蹤站 fwradar 記為 4 月 8 日，mpcfirmware.com 記為 4 月 13 日',
+    siteStatus: 'baseline',
+    headline: 'Normalize、旋鈕接手模式，專案可以在大台 MPC 上打開',
+    added: [
+      { name: 'Normalize', what: '把樣本音量拉到最大而不破音。', how: '在 Sample 模式的 Trim 頁按住 SHIFT 再按 B2' },
+      { name: 'Knob Takeover', what: '旋鈕接手模式 Pickup／Scaled／Instant，旋鈕、Knob FX、推桿可以分開設。旋鈕與 Knob FX 預設改成 Scaled，推桿維持 Pickup。', how: '按住 SHIFT 再按 PAD 8 進 MIDI Config' },
+      { name: '與 MPC 3.8 互通', what: '專案可以在 MPC 3.8 以上的機器與軟體打開。' },
+    ],
+    source: '韌體追蹤站整理的官方發行說明；本站全部課程依同版官方手冊 v1.3.0 (RevA) 查核',
+  },
+  {
+    version: '1.2.x',
+    date: '2026-03',
+    dateNote: '1.2.0 與 1.2.1 的日期與內容分法兩個追蹤站說法不同',
+    siteStatus: 'covered',
+    headline: '電腦讀記憶卡、把整首歌轉成序列、每顆 pad 鎖循環',
+    added: [
+      { name: 'SD Card Access', what: '用 USB-C 接電腦，在 Project 頁讓電腦直接讀寫記憶卡。' },
+      { name: 'Song 轉成序列', what: '把 Song 模式排好的整首歌轉成一條新序列。' },
+      { name: 'Loop Lock', what: '每顆 pad 可以單獨鎖住循環設定。' },
+    ],
+    fixed: ['Chop 模式放大長樣本時當機', 'FlexBeat 換速度時的雜音'],
+    source: 'mpcfirmware.com 與 fwradar 韌體追蹤站',
+  },
+  {
+    version: '1.0',
+    date: '2026-03',
+    dateNote: '機器約在 2026 年 3 月上市，官方沒有公布確切日期',
+    siteStatus: 'covered',
+    headline: '出廠版本',
+    added: [],
+    source: '韌體追蹤站與上市報導',
+  },
+];
+
 export interface FirmwareLogEntry {
   version: string;
   note: string;
@@ -38,7 +130,7 @@ export interface FirmwareLogEntry {
 export const firmwareLog: FirmwareLogEntry[] = [
   {
     version: '1.3.0 (RevA)',
-    note: '本站目前的事實基準。全部課程依這一版官方使用手冊查核。',
+    note: '本站目前的事實基準。全部課程依這一版官方使用手冊查核。1.4.0 新增的功能另外列在上方時間軸，尚未併入課程。',
   },
   {
     version: '1.0 (RevB / RevC)',

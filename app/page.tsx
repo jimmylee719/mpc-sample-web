@@ -5,6 +5,7 @@ import { allVideos } from '@/content/videos';
 import { Vinyl, WaveRule, LevelMeter } from '@/components/site/Deco';
 import { PlayablePads } from '@/components/site/PlayablePads';
 import { MpcPanel } from '@/components/mpc/MpcPanel';
+import { LATEST_FIRMWARE, LATEST_FIRMWARE_DATE } from '@/content/reference/firmware';
 
 const totalSteps = lessons.reduce((n, l) => n + l.steps.length, 0);
 const first = lessons[0]!;
@@ -35,10 +36,10 @@ const SECTIONS = [
     note: '快捷鍵、旋鈕矩陣、效果字典、名詞、疑難排解、尚未驗證清單。',
   },
   {
-    href: '/samples',
-    tag: '自錄與 CC0',
-    label: '素材庫',
-    note: '只放自己錄的跟 CC0 的，不提供他人音樂。',
+    href: '/simulator',
+    tag: '直接在網頁上按',
+    label: '網頁模擬器',
+    note: '敲 pad、修頭尾、三種切法、錄一段序列。可以載入自己的音檔練習。',
   },
 ];
 
@@ -94,7 +95,10 @@ export default function HomePage() {
           </p>
 
           <p className="label-mono mt-5 text-[#6B7178]">
-            事實基準 · AKAI 官方手冊 V1.3.0 REVA
+            事實基準 · AKAI 官方手冊 V1.3.0 REVA ·{' '}
+            <Link href="/reference/firmware#releases" className="underline hover:text-white">
+              最新韌體 {LATEST_FIRMWARE}（{LATEST_FIRMWARE_DATE}）
+            </Link>
           </p>
         </div>
 

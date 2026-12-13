@@ -2,6 +2,8 @@ import type { Genre } from '@/types/genre';
 import { MpcPanel } from '@/components/mpc/MpcPanel';
 import { AudioClip } from '@/components/lesson/AudioClip';
 import { GenreMiniPlayer } from './GenreMiniPlayer';
+import { GenreBeat } from './GenreBeat';
+import { PATTERNS } from '@/content/genres/patterns';
 import { VideoList } from '@/components/video/VideoList';
 import { digestMapFor } from '@/content/digests';
 import { videosFor } from '@/content/videos';
@@ -112,6 +114,11 @@ export function GenreCard({ genre }: { genre: Genre }) {
       </Section>
 
       <Section n={4} title="鼓組結構拆解">
+        {PATTERNS[genre.slug] && (
+          <div className="mb-4">
+            <GenreBeat pattern={PATTERNS[genre.slug]!} min={genre.tempo.bpmMin} max={genre.tempo.bpmMax} />
+          </div>
+        )}
         <ul className="grid gap-3 sm:grid-cols-2">
           {genre.drums.map((d) => (
             <li key={d.name} className="rounded-lg border border-[#2C3036] bg-stage-2 p-3">

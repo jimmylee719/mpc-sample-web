@@ -19,7 +19,7 @@ import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } 
  * 不自動發聲。AudioContext 只在第一次敲下去時才建立，這是瀏覽器的規定，也是禮貌。
  */
 
-type Voice = (ctx: AudioContext, at: number, vel: number, out: AudioNode) => AudioScheduledSourceNode[];
+export type Voice = (ctx: AudioContext, at: number, vel: number, out: AudioNode) => AudioScheduledSourceNode[];
 
 /** 白噪音緩衝區，鈸、小鼓、拍手共用 */
 function noiseBuffer(ctx: AudioContext): AudioBuffer {
@@ -149,7 +149,7 @@ const bass =
   };
 
 /** PAD 1–16。mute 相同的 pad 會互相掐掉 */
-const PADS: Array<{ name: string; voice: Voice; mute?: number }> = [
+export const PADS: Array<{ name: string; voice: Voice; mute?: number }> = [
   { name: '大鼓', voice: kick },
   { name: '小鼓', voice: snare },
   { name: '閉鈸', voice: hat(0.05), mute: 1 },

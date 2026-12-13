@@ -16,6 +16,17 @@ export const metadata: Metadata = withShare({
 const totalSteps = lessons.reduce((n, l) => n + l.steps.length, 0);
 
 /** 只把前台真的用得到的欄位送進客戶端元件，不要整包課程資料都丟過去 */
+const ROUTE = [
+  { href: '/start', when: '第 1 天', title: '開箱與接線', what: '開機、充電、耳機、音量。五分鐘。' },
+  { href: '/simulator', when: '機器還沒到也行', title: '網頁模擬器暖身', what: '在網頁上先按一輪：敲 pad、修頭尾、切片、錄一段。' },
+  { href: '/learn/s1/play-the-factory-project', when: '第 1 週', title: 'Season 1 起步', what: '做出第一段自己錄、切、彈的循環。' },
+  { href: '/learn/s2/record-external-audio', when: '第 2–3 週', title: 'Season 2 取樣工藝', what: '從手機、唱盤錄進來，修剪、濾波、三種切法。' },
+  { href: '/learn/s3/single-kit-ceiling', when: '第 4–6 週', title: 'Season 3 編曲', what: '序列、Song 模式，做完一首歌並匯出。' },
+  { href: '/learn/s4/four-effect-engines', when: '第 7–8 週', title: 'Season 4 聲音設計', what: '四種效果引擎，同一段素材做出五種面貌。' },
+  { href: '/genre', when: '隨時翻', title: '曲風工廠', what: '24 種曲風的速度、鼓點格、pad 配置，按播放就聽得到。' },
+  { href: '/learn/s5/performance-mindset', when: '第 9 週起', title: 'Season 5 現場演出', what: '同步、走位、10 分鐘 live set。' },
+];
+
 const seasons: SeasonSummary[] = SEASONS.map((season) => ({
   n: season.n,
   title: season.title,
@@ -72,6 +83,27 @@ export default function LearnPage() {
           ，五分鐘搞定開箱、接線與音量。
         </p>
       </header>
+
+      {/*
+        從零到能上台的路線。順序跟 Akai 官方 Getting Started 系列一致：
+        先會開機與敲 pad，再錄音、修剪、切片，然後序列、編曲、效果，最後演出。
+      */}
+      <nav aria-label="學習路線" className="mb-8">
+        <h2 className="label-mono text-akai">從完全外行到上台：建議路線</h2>
+        <ol className="-mx-[14px] mt-3 grid snap-x auto-cols-[72%] grid-flow-col gap-2 overflow-x-auto px-[14px] pb-2 sm:mx-0 sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 sm:overflow-visible sm:px-0 split:grid-cols-4">
+          {ROUTE.map((r, i) => (
+            <li key={r.href} className="snap-start">
+              <Link href={r.href} className="card block h-full p-3">
+                <span className="label-mono text-[#6B7178]">
+                  {String(i + 1).padStart(2, '0')} · {r.when}
+                </span>
+                <span className="mt-1 block text-[15px] font-semibold text-white">{r.title}</span>
+                <span className="mt-1 block text-[13px] leading-relaxed text-[#8D9299]">{r.what}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
       <div className="mb-8">
         <OfflineDownload compact />

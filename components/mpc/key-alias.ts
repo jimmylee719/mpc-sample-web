@@ -94,3 +94,24 @@ export function controlIdFor(token: string): ControlId | null {
   }
   return KEY_ALIASES[token] ?? null;
 }
+
+/** 反查：控制項 ID → 面板上印的字。按法提示列用 */
+const LABEL_EXTRA: Partial<Record<ControlId, string>> = {
+  pads: '任一 PAD',
+  enc: 'ENCODER',
+  mic: 'MIC',
+  minus: '−',
+  plus: '+',
+  r_out1: 'OUT 1/L',
+  r_out2: 'OUT 2/R',
+  r_in1: 'IN 1/L',
+  r_in2: 'IN 2/R',
+};
+
+export function labelFor(id: ControlId): string {
+  const pad = /^p(\d{1,2})$/.exec(id);
+  if (pad) return `PAD ${pad[1]}`;
+  if (LABEL_EXTRA[id]) return LABEL_EXTRA[id]!;
+  const hit = Object.entries(KEY_ALIASES).find(([, v]) => v === id);
+  return hit ? hit[0] : id.toUpperCase();
+}

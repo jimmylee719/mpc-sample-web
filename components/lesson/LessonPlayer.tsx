@@ -8,6 +8,7 @@ import { ChapterRail } from './ChapterRail';
 import { NoteBox } from './NoteBox';
 import { AudioClip } from './AudioClip';
 import { SayText } from './SayText';
+import { PressRecipe } from './PressRecipe';
 
 const STORAGE_PREFIX = 'mpc-sample:progress:';
 
@@ -60,6 +61,18 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
     }
   }, [restored, lesson.id, i]);
 
+  // 自動播放：像看示範影片一樣一步一步往下走，手可以空出來操作機器
+  const [auto, setAuto] = useState(false);
+  useEffect(() => {
+    if (!auto) return;
+    if (i >= total - 1) {
+      setAuto(false);
+      return;
+    }
+    const id = window.setTimeout(() => setI((c) => Math.min(total - 1, c + 1)), 5200);
+    return () => window.clearTimeout(id);
+  }, [auto, i, total]);
+
   const go = useCallback(
     (delta: number) => setI((cur) => Math.min(total - 1, Math.max(0, cur + delta))),
     [total],
@@ -111,22 +124,33 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
 
   const isRear = needsRearView(step.targets);
 
+  const navBtn =
+    'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#3A3F46] text-lg text-white transition-colors hover:border-akai disabled:opacity-30';
+
   return (
     <div className="grid items-start gap-[18px] split:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] split:gap-[26px]">
-      {/* 深色舞台：機器 */}
-      <div className="rounded-[14px] border border-[#2C3036] bg-stage-2 p-4 pb-[10px] split:sticky split:top-[14px]">
-        <MpcPanel targets={step.targets} shift={step.shift} screen={step.screen} />
-        <div className="mt-[10px] flex items-center justify-between">
-          <span className="font-mono text-[9.5px] uppercase tracking-[.14em] text-[#6B7178]">
-            {isRear ? 'REAR PANEL' : 'TOP PANEL'}
-          </span>
-          <span
-            className={`label-mono rounded-full px-[9px] py-1 ${
-              isRear ? 'bg-akai text-white' : 'bg-[#2A2F35] text-[#B7BDC4]'
-            }`}
-          >
-            {isRear ? '背面 I/O' : '上面板'}
-          </span>
+      {/*
+        深色舞台：機器。手機上也釘在頂端（只縮小面板），
+        這樣捲動文字、按下一步時，機器永遠在眼前，不用上下來回找。
+      */}
+      <div className="sticky top-[54px] z-20 -mx-[14px] border-b border-[#2C3036] bg-stage-2 px-[14px] pb-[10px] pt-2 split:top-[68px] split:mx-0 split:rounded-[14px] split:border split:p-4 split:pb-[12px]">
+        <div className="mx-auto w-full max-w-[calc(42svh*0.875)] split:max-w-[calc((100svh-170px)*0.875)]">
+          <MpcPanel targets={step.targets} shift={step.shift} screen={step.screen} sequence />
+        </div>
+
+        <div className="mt-2 flex items-center gap-2 split:mt-3">
+          <button type="button" onClick={() => go(-1)} disabled={i === 0} aria-label="上一步" className={`${navBtn} split:hidden`}>
+            ←
+          </button>
+          <div className="min-w-0 flex-1">
+            <PressRecipe targets={step.targets} shift={step.shift} />
+            <p className="mt-[2px] font-mono text-[9.5px] uppercase tracking-[.14em] text-[#6B7178]">
+              {isRear ? '背面 I/O · REAR PANEL' : 'TOP PANEL'} · STEP {i + 1}/{total}
+            </p>
+          </div>
+          <button type="button" onClick={() => go(1)} disabled={i === total - 1} aria-label="下一步" className={`${navBtn} split:hidden bg-akai border-akai`}>
+            →
+          </button>
         </div>
       </div>
 
@@ -142,35 +166,37 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
         <div aria-live="polite">
           <p className="label-mono font-bold text-akai">
             第 {step.ch + 1} 段 · {lesson.chapters[step.ch]}
-          </p>
-          <p className="mt-[3px] font-mono text-[10.5px] tracking-[.2em] text-muted">
-            STEP {String(i + 1).padStart(2, '0')} / {total}
+            <span className="ml-2 font-normal text-muted">
+              STEP {String(i + 1).padStart(2, '0')} / {total}
+            </span>
           </p>
 
           {/* say 是我們自己寫的 typed data，唯一允許的標記是 <b> */}
-          <SayText html={step.say} className="say my-[14px] mb-5 block" />
+          <SayText html={step.say} className="say my-3 block" />
 
-          <dl className="border-t border-rule">
-            <div className="grid grid-cols-[78px_1fr] items-baseline gap-3 border-b border-rule py-[10px]">
-              <dt className="label-mono text-muted">螢幕顯示</dt>
-              <dd className="text-sm leading-relaxed">{step.screen.t1 || '—'}</dd>
-            </div>
-            <div className="grid grid-cols-[78px_1fr] items-baseline gap-3 border-b border-rule py-[10px]">
-              <dt className="label-mono text-muted">你會聽到</dt>
-              <dd className="text-sm leading-relaxed">{step.hear}</dd>
-            </div>
-          </dl>
+          <div className="grid gap-2 text-[13.5px] leading-relaxed sm:grid-cols-2">
+            <p className="rounded-lg bg-[#0C130F] px-3 py-2 font-mono text-[12px] text-[#E8C93A]">
+              <span className="mr-2 text-[10px] tracking-[.14em] text-[#7E8A80]">螢幕</span>
+              {step.screen.t1 || '—'}
+            </p>
+            {step.hear !== '—' && (
+              <p className="rounded-lg border border-rule px-3 py-2">
+                <span className="label-mono mr-2 text-muted">聽到</span>
+                {step.hear}
+              </p>
+            )}
+          </div>
 
           {step.audio && <AudioClip path={step.audio} />}
           {step.note && <NoteBox note={step.note} />}
         </div>
 
-        <div className="mt-[26px] flex flex-wrap items-center gap-[9px]">
+        <div className="mt-6 flex flex-wrap items-center gap-[9px]">
           <button
             type="button"
             onClick={() => go(-1)}
             disabled={i === 0}
-            className="border-2 border-ink px-[18px] py-[10px] text-sm font-semibold transition-colors hover:bg-ink hover:text-paper disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink"
+            className="hidden border-2 border-ink px-[18px] py-[10px] text-sm font-semibold transition-colors hover:bg-ink hover:text-paper disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink split:inline-block"
           >
             ← 上一步
           </button>
@@ -182,7 +208,17 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           >
             {i === total - 1 ? '已完成' : '下一步 →'}
           </button>
-          <span className="ml-auto font-mono text-[9.5px] tracking-[.1em] text-muted">← → 方向鍵</span>
+          <button
+            type="button"
+            onClick={() => setAuto((a) => !a)}
+            aria-pressed={auto}
+            className={`border-2 px-[14px] py-[10px] text-sm font-semibold transition-colors ${
+              auto ? 'border-akai bg-akai text-white' : 'border-rule text-ink hover:border-ink'
+            }`}
+          >
+            {auto ? '❚❚ 暫停示範' : '▶ 自動示範'}
+          </button>
+          <span className="ml-auto hidden font-mono text-[9.5px] tracking-[.1em] text-muted split:inline">← → 方向鍵</span>
         </div>
 
         {i === total - 1 && (

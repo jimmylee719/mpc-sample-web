@@ -4,6 +4,9 @@ import {
   FIRMWARE_BASELINE,
   MANUAL_REVISION,
   firmwareLog,
+  firmwareReleases,
+  LATEST_FIRMWARE,
+  LATEST_FIRMWARE_DATE,
   openQuestions,
   resolvedQuestions,
 } from '@/content/reference/firmware';
@@ -59,7 +62,65 @@ export default function Page() {
       <section>
         <h2 className="label-mono text-akai">目前基準</h2>
         <p className="mt-2 text-sm leading-relaxed text-[#B7BDC4]">
-          韌體 {FIRMWARE_BASELINE}｜官方使用手冊 {MANUAL_REVISION}
+          課程查核依據：韌體 {FIRMWARE_BASELINE}｜官方使用手冊 {MANUAL_REVISION}
+        </p>
+        <p className="mt-1 text-sm leading-relaxed text-[#B7BDC4]">
+          Akai 目前最新：<b className="text-white">{LATEST_FIRMWARE}</b>（{LATEST_FIRMWARE_DATE} 釋出）。
+          新版沒有拿掉舊功能，課程照樣適用；新增的功能整理在下面。
+        </p>
+      </section>
+
+      <section className="mt-8" id="releases">
+        <h2 className="label-mono text-akai">版本時間軸</h2>
+        <ol className="mt-3 space-y-3 border-l-2 border-[#2C3036] pl-4">
+          {firmwareReleases.map((r) => (
+            <li key={r.version} className="relative rounded-xl border border-[#2C3036] bg-stage-2 p-4">
+              <span
+                aria-hidden
+                className={`absolute -left-[23px] top-5 h-3 w-3 rounded-full ${
+                  r.siteStatus === 'not-yet' ? 'bg-akai' : 'bg-[#4A5058]'
+                }`}
+              />
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[15px] font-bold text-white">{r.version}</span>
+                <span className="label-mono text-[#8D9299]">{r.date}</span>
+                <span
+                  className={`label-mono rounded-full px-[9px] py-[2px] ${
+                    r.siteStatus === 'not-yet'
+                      ? 'bg-akai text-white'
+                      : r.siteStatus === 'baseline'
+                        ? 'bg-[#1E3226] text-live'
+                        : 'bg-[#2A2F35] text-[#B7BDC4]'
+                  }`}
+                >
+                  {r.siteStatus === 'not-yet' ? '新功能尚未寫進課程' : r.siteStatus === 'baseline' ? '課程查核基準' : '課程已涵蓋'}
+                </span>
+              </div>
+              <p className="mt-2 text-sm font-semibold text-white">{r.headline}</p>
+              {r.dateNote && <p className="mt-1 text-[13px] text-[#8D9299]">日期說明：{r.dateNote}</p>}
+              {r.added.length > 0 && (
+                <ul className="mt-3 space-y-2">
+                  {r.added.map((f) => (
+                    <li key={f.name} className="text-sm leading-relaxed text-[#D9D4CB]">
+                      <b className="text-white">{f.name}</b>　{f.what}
+                      {f.how && <span className="mt-[2px] block text-[13px] text-akai">怎麼按：{f.how}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {r.fixed && (
+                <p className="mt-3 text-[13px] leading-relaxed text-[#8D9299]">修正：{r.fixed.join('、')}</p>
+              )}
+              <p className="mt-2 text-[12px] text-[#6B7178]">來源：{r.source}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-sm text-[#8D9299]">
+          怎麼更新看{' '}
+          <Link href="/learn/s1/firmware-update" className="underline hover:text-white">
+            1-4 韌體更新
+          </Link>
+          。1.4.0 若網頁更新器沒偵測到，官方建議改用桌面版更新程式或下載 .img 檔手動更新。
         </p>
       </section>
 

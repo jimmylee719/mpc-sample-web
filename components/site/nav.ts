@@ -1,6 +1,6 @@
 /** 全站導覽定義。桌機的頂列與行動裝置的底列共用同一份，不會兩邊不一致。 */
 
-export type NavIconId = 'home' | 'learn' | 'genre' | 'reference' | 'samples';
+export type NavIconId = 'home' | 'learn' | 'genre' | 'reference' | 'samples' | 'sim';
 
 export interface NavItem {
   href: string;
@@ -16,7 +16,7 @@ export const NAV: NavItem[] = [
   { href: '/learn', label: '課程地圖', short: '課程', icon: 'learn' },
   { href: '/genre', label: '曲風工廠', short: '曲風', icon: 'genre' },
   { href: '/reference', label: '查詢區', short: '查詢', icon: 'reference' },
-  { href: '/samples', label: '素材庫', short: '素材', icon: 'samples' },
+  { href: '/simulator', label: '模擬器', short: '模擬', icon: 'sim' },
 ];
 
 /** 這條路徑是否落在某個導覽項目底下 */

@@ -3,6 +3,7 @@
  * 任何一項失敗即 exit 1，建置中止。
  */
 
+import { PATTERNS } from '../content/genres/patterns';
 import { lessons } from '../content/lessons/index';
 import { genres } from '../content/genres/index';
 import { officialVideos, communityVideos } from '../content/videos';
@@ -85,6 +86,22 @@ function main(): void {
       if (t.lesson && !lessonSteps.has(t.lesson)) {
         issues.push({ code: 'BAD_PREREQUISITE', where: `technique · ${t.id}`, detail: `指向不存在的課程「${t.lesson}」` });
       }
+    }
+  }
+
+  // 曲風鼓點格：每列 16 格、只有 x 與 .，速度落在配方卡的 BPM 範圍內
+  for (const g of genres) {
+    const p = PATTERNS[g.slug];
+    const where = `genre · ${g.slug} · 鼓點格`;
+    if (!p) {
+      issues.push({ code: 'BAD_PREREQUISITE', where, detail: '缺少鼓點格（content/genres/patterns.ts）' });
+      continue;
+    }
+    if (p.bpm < g.tempo.bpmMin || p.bpm > g.tempo.bpmMax) {
+      issues.push({ code: 'BAD_PREREQUISITE', where, detail: `BPM ${p.bpm} 不在 ${g.tempo.bpmMin}–${g.tempo.bpmMax}` });
+    }
+    for (const r of p.rows) {
+      if (!/^[x.]{16}$/.test(r.steps)) issues.push({ code: 'BAD_PREREQUISITE', where, detail: `${r.label} 必須是 16 格 x／.` });
     }
   }
 

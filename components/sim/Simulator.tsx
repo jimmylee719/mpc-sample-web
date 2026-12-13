@@ -1,0 +1,876 @@
+'use client';
+
+import Link from 'next/link';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ControlId } from '@/types/lesson';
+import { MpcPanel } from '@/components/mpc/MpcPanel';
+import { SCREEN } from '@/components/mpc/panel-layout';
+import { PressRecipe } from '@/components/lesson/PressRecipe';
+import { PADS } from '@/components/site/PlayablePads';
+import {
+  PRACTICE_BPM,
+  STEPS_PER_BAR,
+  decodeFile,
+  normalize,
+  peaks,
+  regionSlices,
+  renderPracticeLoop,
+  thresholdSlices,
+} from './sim-audio';
+
+/**
+ * 網頁版練習模擬器。
+ *
+ * 這不是原廠介面的完整複製，而是把課程裡最常用的幾條路線做成可以真的按、真的聽：
+ * 敲 pad、進 SAMPLE 修頭尾、Tune／Filter、CHOP 三種切法、SEQ RECORD 錄一段。
+ * 按鍵位置、螢幕標籤與操作順序依官方手冊 v1.3.0 與本站課程；
+ * 實機上更細的畫面與數值，模擬器一律簡化，頁面上照實寫出來。
+ */
+
+const SAMPLE_PAD = 9;
+type Tab = 0 | 1 | 2;
+type Page = 'main' | 'edit' | 'seq';
+type ChopType = 'thresh' | 'reg4' | 'reg8' | 'reg16' | 'manual';
+const CHOP_TYPES: ChopType[] = ['thresh', 'reg4', 'reg8', 'reg16', 'manual'];
+const CHOP_LABEL: Record<ChopType, string> = {
+  thresh: 'Thresh',
+  reg4: 'Reg4',
+  reg8: 'Reg8',
+  reg16: 'Reg16',
+  manual: 'Manual',
+};
+const CHOP_TITLE: Record<ChopType, string> = {
+  thresh: 'THRESHOLD',
+  reg4: 'REG 4',
+  reg8: 'REG 8',
+  reg16: 'REG 16',
+  manual: 'MANUAL',
+};
+
+interface SampleState {
+  buf: AudioBuffer;
+  name: string;
+  start: number;
+  end: number;
+  semis: number;
+  /** 0–1，對應 200 Hz–20 kHz */
+  cutoff: number;
+}
+
+interface Mission {
+  id: string;
+  title: string;
+  targets: ControlId[];
+  shift?: boolean;
+  hint: string;
+  lesson?: { href: string; label: string };
+}
+
+const MISSIONS: Mission[] = [
+  { id: 'drum', title: '敲鼓組', targets: ['p1', 'p2', 'p3', 'p4'], hint: 'PAD 1–8 是鼓，先隨便敲，找手感。電腦鍵盤 Z X C V 也可以。', lesson: { href: '/learn/s1/play-the-factory-project', label: '1-1' } },
+  { id: 'sample-pad', title: '聽要剪的樣本', targets: ['p9'], hint: 'PAD 9 放了一段兩小節的練習循環（網站合成，沒有版權問題）。', lesson: { href: '/learn/s2/find-the-drum-break', label: '2-3' } },
+  { id: 'trim', title: '進修剪頁', targets: ['sample'], hint: '按 SAMPLE。螢幕上排 Trim／Tune／Filter 對應 B1–B3，下排 Start／End／Loop 對應 K1–K3。' },
+  { id: 'trim-start', title: '修開頭', targets: ['k1'], hint: '按住 K1 上下拖（或點了之後用下方 − ＋）。綠線往右，開頭被剪掉。' },
+  { id: 'trim-end', title: '修結尾，只留第一小節', targets: ['k2', 'p9'], hint: '拖 K2 把結尾拉到波形中間附近，再敲 PAD 9 聽是不是剛好一小節。' },
+  { id: 'tune', title: '變調', targets: ['b2', 'k1'], hint: '按 B2 進 Tune，拖 K1 改半音。按 B1 回到 Trim。', lesson: { href: '/learn/s2/lowpass-filter-drums-and-bass', label: '2-4' } },
+  { id: 'chop', title: '進切片模式', targets: ['chop'], hint: '按 CHOP。下排第三個字從 Loop 變成切法。', lesson: { href: '/learn/s2/three-ways-to-chop', label: '2-6' } },
+  { id: 'reg8', title: '平均切八塊', targets: ['k3', 'p1'], hint: '拖 K3 換到 Reg8，再敲 PAD 1–8，每顆是一塊。' },
+  { id: 'thresh', title: '依音量自動切', targets: ['k3'], shift: true, hint: 'K3 換回 Thresh。先點 SHIFT（模擬按住），再拖 K3 調門檻：值越高切片越少。' },
+  { id: 'manual', title: '手動切', targets: ['k3', 'p1'], hint: 'K3 換到 Manual。敲 PAD 1 開始播放，聽到重音就敲下一顆 pad 下刀。' },
+  { id: 'seq', title: '錄一段序列', targets: ['qrec', 'play'], hint: '按 SEQ RECORD 再按 PLAY，先數一小節，然後跟著節拍器敲 pad。按 STOP 停。', lesson: { href: '/learn/s1/make-your-first-beat', label: '1-2' } },
+  { id: 'load', title: '換成你自己的音樂', targets: [], hint: '按下方「載入音檔」，你的檔案會放到 PAD 9，再把上面的步驟做一次。實機上這一步是 SAMPLE RECORD 錄進來或從記憶卡載入。', lesson: { href: '/learn/s2/record-external-audio', label: '2-1' } },
+];
+
+const KEYS: Record<string, number> = {
+  z: 1, x: 2, c: 3, v: 4, a: 5, s: 6, d: 7, f: 8,
+  q: 9, w: 10, e: 11, r: 12, '1': 13, '2': 14, '3': 15, '4': 16,
+};
+
+function fmt(s: number): string {
+  return `${s.toFixed(2)}s`;
+}
+
+function cutoffHz(x: number): number {
+  return 200 * 100 ** x;
+}
+
+export function Simulator() {
+  const ctxRef = useRef<AudioContext | null>(null);
+  const outRef = useRef<GainNode | null>(null);
+  const voiceRef = useRef(new Map<number, AudioScheduledSourceNode[]>());
+  const playStartRef = useRef<{ at: number; from: number; to: number; rate: number } | null>(null);
+
+  const [sample, setSample] = useState<SampleState | null>(null);
+  const [page, setPage] = useState<Page>('main');
+  const [tab, setTab] = useState<Tab>(0);
+  const [chopOn, setChopOn] = useState(false);
+  const [chopType, setChopType] = useState<ChopType>('thresh');
+  const [thresh, setThresh] = useState(50);
+  const [manualCuts, setManualCuts] = useState<number[]>([]);
+  const [shift, setShift] = useState(false);
+  const [activeKnob, setActiveKnob] = useState<'k1' | 'k2' | 'k3' | null>(null);
+  const [flash, setFlash] = useState<string | null>(null);
+  const [lit, setLit] = useState<Set<string>>(new Set());
+  const [playhead, setPlayhead] = useState<number | null>(null);
+  const [done, setDone] = useState<Set<string>>(new Set());
+  const [loadErr, setLoadErr] = useState<string | null>(null);
+
+  // 序列
+  const [seqArmed, setSeqArmed] = useState(false);
+  const [playing, setPlaying] = useState<'off' | 'countin' | 'play' | 'rec'>('off');
+  const [events, setEvents] = useState<Array<{ step: number; pad: number }>>([]);
+  const [seqStep, setSeqStep] = useState(0);
+  const seqRef = useRef({ loopStart: 0, nextStep: 0, timer: 0, mode: 'off' as 'off' | 'countin' | 'play' | 'rec' });
+  const eventsRef = useRef(events);
+  eventsRef.current = events;
+
+  const mark = useCallback((id: string) => {
+    setDone((d) => (d.has(id) ? d : new Set(d).add(id)));
+  }, []);
+
+  const ensureCtx = useCallback((): AudioContext | null => {
+    try {
+      if (!ctxRef.current) {
+        const Ctx =
+          window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const ctx = new Ctx();
+        const master = ctx.createGain();
+        master.gain.value = 0.85;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -6;
+        master.connect(comp).connect(ctx.destination);
+        ctxRef.current = ctx;
+        outRef.current = master;
+      }
+      void ctxRef.current.resume();
+      return ctxRef.current;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  // 一進頁面就先把練習循環算好（OfflineAudioContext 不需要使用者手勢）
+  useEffect(() => {
+    let alive = true;
+    renderPracticeLoop()
+      .then((buf) => {
+        if (alive) setSample({ buf, name: 'PRACTICE LOOP', start: 0, end: buf.duration, semis: 0, cutoff: 1 });
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  /** 目前的切點（秒） */
+  const slices = useMemo(() => {
+    if (!sample) return [] as number[];
+    const { start, end, buf } = sample;
+    switch (chopType) {
+      case 'thresh':
+        return thresholdSlices(buf, thresh, start, end);
+      case 'reg4':
+        return regionSlices(start, end, 4);
+      case 'reg8':
+        return regionSlices(start, end, 8);
+      case 'reg16':
+        return regionSlices(start, end, 16);
+      case 'manual':
+        return manualCuts.filter((t) => t >= start && t < end);
+    }
+  }, [sample, chopType, thresh, manualCuts]);
+
+  const [curSlice, setCurSlice] = useState(0);
+
+  const light = useCallback((id: string, ms = 140) => {
+    setLit((s) => new Set(s).add(id));
+    window.setTimeout(() => {
+      setLit((s) => {
+        const n = new Set(s);
+        n.delete(id);
+        return n;
+      });
+    }, ms);
+  }, []);
+
+  /** 播一段樣本，回傳播放長度 */
+  const playRegion = useCallback(
+    (ctx: AudioContext, at: number, pad: number, from: number, to: number, s: SampleState) => {
+      for (const src of voiceRef.current.get(pad) ?? []) {
+        try {
+          src.stop(at);
+        } catch {
+          // 已停
+        }
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = s.buf;
+      const rate = 2 ** (s.semis / 12);
+      src.playbackRate.value = rate;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = cutoffHz(s.cutoff);
+      const g = ctx.createGain();
+      g.gain.value = 0.9;
+      src.connect(lp).connect(g).connect(outRef.current!);
+      const dur = Math.max(0.01, to - from);
+      src.start(at, from, dur);
+      voiceRef.current.set(pad, [src]);
+      playStartRef.current = { at, from, to, rate };
+      return dur / rate;
+    },
+    [],
+  );
+
+  /** 敲一顆 pad 會發出什麼聲音：依目前模式決定 */
+  const sound = useCallback(
+    (pad: number, at?: number) => {
+      const ctx = ensureCtx();
+      if (!ctx || !outRef.current) return;
+      const t = at ?? ctx.currentTime + 0.005;
+      if (chopOn && sample) {
+        const i = pad - 1;
+        if (i >= slices.length) return;
+        const from = slices[i]!;
+        const to = slices[i + 1] ?? sample.end;
+        playRegion(ctx, t, 100, from, to, sample);
+        return;
+      }
+      if (pad === SAMPLE_PAD && sample) {
+        playRegion(ctx, t, pad, sample.start, sample.end, sample);
+        return;
+      }
+      const def = PADS[pad - 1];
+      if (!def) return;
+      if (def.mute) {
+        for (const src of voiceRef.current.get(-def.mute) ?? []) {
+          try {
+            src.stop(t);
+          } catch {
+            // 已停
+          }
+        }
+      }
+      const srcs = def.voice(ctx, t, 0.9, outRef.current);
+      if (def.mute) voiceRef.current.set(-def.mute, srcs);
+    },
+    [chopOn, ensureCtx, playRegion, sample, slices],
+  );
+
+  // 播放頭動畫：只在樣本播放時跑
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const ctx = ctxRef.current;
+      const p = playStartRef.current;
+      if (ctx && p && sample) {
+        const el = (ctx.currentTime - p.at) * p.rate;
+        const pos = p.from + el;
+        if (el >= 0 && pos <= p.to) setPlayhead(pos / sample.buf.duration);
+        else if (el > 0) {
+          setPlayhead(null);
+          playStartRef.current = null;
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [sample]);
+
+  /* ───────────────────────── 序列 ───────────────────────── */
+
+  const sixteenth = 60 / PRACTICE_BPM / 4;
+  const totalSteps = STEPS_PER_BAR * 2;
+  const soundRef = useRef(sound);
+  soundRef.current = sound;
+
+  const click = useCallback((ctx: AudioContext, at: number, accent: boolean) => {
+    const o = ctx.createOscillator();
+    o.frequency.value = accent ? 1760 : 1320;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.25, at + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.05);
+    o.connect(g).connect(outRef.current!);
+    o.start(at);
+    o.stop(at + 0.06);
+  }, []);
+
+  const stopSeq = useCallback(() => {
+    window.clearInterval(seqRef.current.timer);
+    seqRef.current.mode = 'off';
+    setPlaying('off');
+    setSeqArmed(false);
+  }, []);
+
+  const startSeq = useCallback(
+    (record: boolean) => {
+      const ctx = ensureCtx();
+      if (!ctx) return;
+      window.clearInterval(seqRef.current.timer);
+      const countIn = record ? STEPS_PER_BAR : 0;
+      const t0 = ctx.currentTime + 0.1;
+      seqRef.current = { loopStart: t0 + countIn * sixteenth, nextStep: -countIn, timer: 0, mode: record ? 'countin' : 'play' };
+      setPlaying(record ? 'countin' : 'play');
+      const tickFn = () => {
+        const s = seqRef.current;
+        const ahead = ctx.currentTime + 0.12;
+        while (true) {
+          const at = s.loopStart + s.nextStep * sixteenth;
+          if (at > ahead) break;
+          const step = ((s.nextStep % totalSteps) + totalSteps) % totalSteps;
+          if (s.nextStep < 0) {
+            if ((s.nextStep + countIn) % 4 === 0) click(ctx, at, s.nextStep === -countIn);
+          } else {
+            if (s.mode === 'countin') {
+              s.mode = 'rec';
+              setPlaying('rec');
+            }
+            if (s.mode === 'rec' && step % 4 === 0) click(ctx, at, step % 16 === 0);
+            for (const ev of eventsRef.current) if (ev.step === step) soundRef.current(ev.pad, at);
+            setSeqStep(step);
+          }
+          s.nextStep++;
+        }
+      };
+      seqRef.current.timer = window.setInterval(tickFn, 25);
+      tickFn();
+    },
+    [click, ensureCtx, sixteenth, totalSteps],
+  );
+
+  useEffect(() => () => window.clearInterval(seqRef.current.timer), []);
+
+  /** 錄音中敲 pad：量化到最近的十六分音符 */
+  const recordHit = useCallback(
+    (pad: number) => {
+      const ctx = ctxRef.current;
+      const s = seqRef.current;
+      if (!ctx || s.mode !== 'rec') return;
+      const pos = (ctx.currentTime - s.loopStart) / sixteenth;
+      const step = ((Math.round(pos) % totalSteps) + totalSteps) % totalSteps;
+      setEvents((evs) => {
+        if (evs.some((e) => e.step === step && e.pad === pad)) return evs;
+        const next = [...evs, { step, pad }];
+        if (next.length >= 4) mark('seq');
+        return next;
+      });
+    },
+    [mark, sixteenth, totalSteps],
+  );
+
+  /* ───────────────────────── 旋鈕 ───────────────────────── */
+
+  const knobAcc = useRef(0);
+
+  const turn = useCallback(
+    (knob: 'k1' | 'k2' | 'k3', d: number, withShift: boolean) => {
+      if (page !== 'edit' || !sample) {
+        setFlash(page === 'seq' ? '序列頁的旋鈕在模擬器裡沒有做' : '先按 SAMPLE 進編輯頁，旋鈕才有作用');
+        return;
+      }
+      const dur = sample.buf.duration;
+      if (tab === 0 && !chopOn) {
+        if (knob === 'k1') {
+          setSample((s) => s && { ...s, start: Math.min(s.end - 0.02, Math.max(0, s.start + d * dur)) });
+          mark('trim-start');
+        } else if (knob === 'k2') {
+          setSample((s) => s && { ...s, end: Math.max(s.start + 0.02, Math.min(dur, s.end + d * dur)) });
+          mark('trim-end');
+        } else setFlash('Loop 在模擬器裡沒有做');
+        return;
+      }
+      if (tab === 0 && chopOn) {
+        if (knob === 'k3' && withShift) {
+          setThresh((t) => Math.round(Math.min(100, Math.max(0, t + d * 100))));
+          if (chopType === 'thresh') mark('thresh');
+          return;
+        }
+        if (knob === 'k3') {
+          knobAcc.current += d;
+          if (Math.abs(knobAcc.current) >= 0.12) {
+            const dir = knobAcc.current > 0 ? 1 : -1;
+            knobAcc.current = 0;
+            setChopType((c) => {
+              const i = Math.min(CHOP_TYPES.length - 1, Math.max(0, CHOP_TYPES.indexOf(c) + dir));
+              const next = CHOP_TYPES[i]!;
+              if (next === 'manual') setManualCuts([]);
+              return next;
+            });
+          }
+          return;
+        }
+        // K1／K2 微調目前這一塊的頭尾；手冊：編輯切片會自動變成 Manual
+        const cuts = [...slices];
+        const i = Math.min(curSlice, cuts.length - 1);
+        if (i < 0) return;
+        if (knob === 'k1') {
+          const lo = i > 0 ? cuts[i - 1]! + 0.01 : sample.start;
+          const hi = (cuts[i + 1] ?? sample.end) - 0.01;
+          cuts[i] = Math.min(hi, Math.max(lo, cuts[i]! + d * dur * 0.25));
+        } else if (cuts[i + 1] !== undefined) {
+          const lo = cuts[i]! + 0.01;
+          const hi = (cuts[i + 2] ?? sample.end) - 0.01;
+          cuts[i + 1] = Math.min(hi, Math.max(lo, cuts[i + 1]! + d * dur * 0.25));
+        }
+        setManualCuts(cuts);
+        setChopType('manual');
+        return;
+      }
+      if (tab === 1) {
+        if (knob === 'k1') {
+          knobAcc.current += d * 24;
+          const st = Math.trunc(knobAcc.current);
+          if (st !== 0) {
+            knobAcc.current -= st;
+            setSample((s) => s && { ...s, semis: Math.max(-12, Math.min(12, s.semis + st)) });
+            mark('tune');
+          }
+        } else setFlash('Fine 與 Warp 在模擬器裡沒有做');
+        return;
+      }
+      if (knob === 'k1') setSample((s) => s && { ...s, cutoff: Math.min(1, Math.max(0, s.cutoff + d)) });
+      else setFlash('Reso 與 Type 在模擬器裡沒有做');
+    },
+    [chopOn, chopType, curSlice, mark, page, sample, slices, tab],
+  );
+
+  const dragRef = useRef<{ knob: 'k1' | 'k2' | 'k3'; y: number; shift: boolean } | null>(null);
+
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      const d = dragRef.current;
+      if (!d) return;
+      const delta = (d.y - e.clientY) / 220;
+      d.y = e.clientY;
+      if (delta !== 0) turn(d.knob, delta, d.shift);
+    };
+    const up = () => {
+      if (dragRef.current?.shift) setShift(false);
+      dragRef.current = null;
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    return () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+  }, [turn]);
+
+  /* ───────────────────────── 按鍵 ───────────────────────── */
+
+  const hitPad = useCallback(
+    (pad: number) => {
+      light(`p${pad}`);
+      if (shift && pad === 16) {
+        setShift(false);
+        setFlash('SAVE PROJECT（模擬器不會真的存檔）');
+        return;
+      }
+      if (shift) setShift(false);
+      sound(pad);
+      recordHit(pad);
+      if (chopOn && sample) {
+        if (chopType === 'manual' && page === 'edit') {
+          const ctx = ctxRef.current;
+          const p = playStartRef.current;
+          if (pad === 1 || manualCuts.length === 0) {
+            // PAD 1：從頭播，並放下第一刀
+            const c = ensureCtx();
+            if (c) playRegion(c, c.currentTime + 0.005, 100, sample.start, sample.end, sample);
+            setManualCuts([sample.start]);
+          } else if (ctx && p && manualCuts.length < 16) {
+            const pos = p.from + (ctx.currentTime - p.at) * p.rate;
+            if (pos > (manualCuts[manualCuts.length - 1] ?? 0) + 0.05 && pos < sample.end) {
+              setManualCuts((m) => {
+                const next = [...m, pos].sort((a, b) => a - b);
+                if (next.length >= 3) mark('manual');
+                return next;
+              });
+            }
+          }
+          return;
+        }
+        setCurSlice(pad - 1);
+        if (chopType === 'reg8') mark('reg8');
+        return;
+      }
+      if (pad <= 8) mark('drum');
+      if (pad === SAMPLE_PAD) {
+        mark('sample-pad');
+        if (page === 'edit' && sample && sample.end - sample.start < sample.buf.duration * 0.7) mark('trim-end');
+      }
+    },
+    [chopOn, chopType, ensureCtx, light, manualCuts, mark, page, playRegion, recordHit, sample, shift, sound],
+  );
+
+  const onControl = useCallback(
+    (id: ControlId, e: React.PointerEvent | React.KeyboardEvent) => {
+      setFlash(null);
+      const pad = /^p(\d+)$/.exec(id);
+      if (pad) {
+        hitPad(Number(pad[1]));
+        return;
+      }
+      if (id === 'k1' || id === 'k2' || id === 'k3') {
+        setActiveKnob(id);
+        if ('clientY' in e) dragRef.current = { knob: id, y: e.clientY, shift };
+        return;
+      }
+      light(id, 160);
+      const held = shift;
+      if (id !== 'shift') setShift(false);
+      switch (id) {
+        case 'shift':
+          setShift((s) => !s);
+          return;
+        case 'sample':
+          if (page === 'edit') {
+            setPage('main');
+          } else {
+            setPage('edit');
+            setTab(0);
+            mark('trim');
+          }
+          return;
+        case 'chop':
+          if (page !== 'edit') {
+            setPage('edit');
+            setTab(0);
+          }
+          setChopOn((c) => {
+            if (!c) mark('chop');
+            return !c;
+          });
+          return;
+        case 'b1':
+          if (page === 'edit') setTab(0);
+          return;
+        case 'b2':
+          if (page !== 'edit') return;
+          if (held && tab === 0 && !chopOn && sample) {
+            const ctx = ensureCtx();
+            if (ctx) {
+              setSample((s) => s && { ...s, buf: normalize(ctx, s.buf) });
+              setFlash('NORMALIZE：音量推到最大而不破音');
+            }
+            return;
+          }
+          setTab(1);
+          return;
+        case 'b3':
+          if (page === 'edit') setTab(2);
+          return;
+        case 'seq':
+          setPage((p) => (p === 'seq' ? 'main' : 'seq'));
+          return;
+        case 'qrec':
+          setPage('seq');
+          setSeqArmed((a) => !a);
+          return;
+        case 'play':
+          setPage('seq');
+          if (seqArmed) startSeq(true);
+          else startSeq(false);
+          setSeqArmed(false);
+          return;
+        case 'stop':
+          stopSeq();
+          return;
+        case 'erase':
+          setEvents([]);
+          setFlash('ERASE：模擬器簡化成一次清掉整段序列');
+          return;
+        default:
+          setFlash('這顆在模擬器裡還沒有做，請照課程在實機上練');
+      }
+    },
+    [chopOn, ensureCtx, hitPad, light, mark, page, sample, seqArmed, shift, startSeq, stopSeq, tab],
+  );
+
+  // 電腦鍵盤也能敲 pad；方向鍵轉目前選中的旋鈕
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const n = KEYS[e.key.toLowerCase()];
+      if (n) {
+        e.preventDefault();
+        hitPad(n);
+        return;
+      }
+      if (activeKnob && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        e.preventDefault();
+        turn(activeKnob, e.key === 'ArrowUp' ? 0.02 : -0.02, shift);
+      }
+    };
+    window.addEventListener('keydown', down);
+    return () => window.removeEventListener('keydown', down);
+  }, [activeKnob, hitPad, shift, turn]);
+
+  const onFile = async (file: File | undefined) => {
+    if (!file) return;
+    setLoadErr(null);
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    try {
+      const buf = await decodeFile(ctx, file);
+      setSample({ buf, name: file.name.replace(/\.[^.]+$/, '').slice(0, 14).toUpperCase(), start: 0, end: buf.duration, semis: 0, cutoff: 1 });
+      setManualCuts([]);
+      setChopOn(false);
+      setPage('edit');
+      setTab(0);
+      mark('load');
+    } catch {
+      setLoadErr('這個檔案讀不出來。試試 WAV、MP3 或 M4A。');
+    }
+  };
+
+  /* ───────────────────────── 螢幕 ───────────────────────── */
+
+  const screenNode = useMemo(() => {
+    let tabs: [string, string, string] = ['Trim', 'Tune', 'Filter'];
+    let bots: [string, string, string] = ['Start', 'End', 'Loop'];
+    let title = '';
+    let activeTab = -1;
+    if (page === 'edit' && sample) {
+      activeTab = tab;
+      tabs = chopOn ? ['Chop', 'Tune', 'Filter'] : ['Trim', 'Tune', 'Filter'];
+      if (tab === 0 && !chopOn) title = `START ${fmt(sample.start)}  END ${fmt(sample.end)}`;
+      if (tab === 0 && chopOn) {
+        bots = ['Start', 'End', CHOP_LABEL[chopType]];
+        title =
+          chopType === 'thresh'
+            ? `THRESHOLD ${thresh}%  ×${slices.length}`
+            : chopType === 'manual'
+              ? `MANUAL  SLICE ${slices.length}`
+              : `CHOP TYPE  ${CHOP_TITLE[chopType]}`;
+        if (shift) bots = ['Zoom', 'Zoom', 'Thresh'];
+      }
+      if (tab === 1) {
+        bots = ['Semi', 'Fine', 'Warp'];
+        title = `${chopOn ? 'ALL SLICES ' : ''}SEMI ${sample.semis > 0 ? '+' : ''}${sample.semis}`;
+      }
+      if (tab === 2) {
+        bots = ['Cutoff', 'Reso', 'Type'];
+        const hz = cutoffHz(sample.cutoff);
+        title = `CUTOFF ${hz >= 1000 ? `${(hz / 1000).toFixed(1)}k` : Math.round(hz)}Hz`;
+      }
+    } else if (page === 'seq') {
+      tabs = ['BPM', 'G.BPM', 'Rec Q'];
+      bots = ['Bars', 'Grid', 'Swing'];
+      const st =
+        playing === 'countin' ? '● COUNT-IN' : playing === 'rec' ? '● REC' : playing === 'play' ? '▶ PLAY' : seqArmed ? '● READY' : '■ STOP';
+      title = `SEQ01 ${PRACTICE_BPM}BPM ${st}`;
+    } else {
+      title = sample ? `PAD ${SAMPLE_PAD}  ${sample.name}` : 'LOADING…';
+    }
+
+    const W = 186;
+    const X0 = SCREEN.wave.x0;
+    const CY = 172;
+    const H = 30;
+    const cols = 93;
+    const pk = sample ? peaks(sample.buf, cols) : [];
+    const dur = sample?.buf.duration ?? 1;
+    const xOf = (t: number) => X0 + (t / dur) * W;
+    const inRegion = (i: number) => {
+      if (!sample) return false;
+      const t = ((i + 0.5) / cols) * dur;
+      return t >= sample.start && t <= sample.end;
+    };
+
+    return (
+      <g>
+        <rect x={SCREEN.bezel.x} y={SCREEN.bezel.y} width={SCREEN.bezel.w} height={SCREEN.bezel.h} rx={SCREEN.bezel.rx} fill={SCREEN.bezel.fill} />
+        <rect x={SCREEN.face.x} y={SCREEN.face.y} width={SCREEN.face.w} height={SCREEN.face.h} rx={SCREEN.face.rx} fill={SCREEN.face.fill} />
+        {tabs.map((label, i) => {
+          const x = SCREEN.tab.x0 + i * SCREEN.tab.dx;
+          return (
+            <g key={`t${i}`}>
+              <rect x={x} y={SCREEN.tab.y} width={SCREEN.tab.w} height={SCREEN.tab.h} rx={SCREEN.tab.rx} fill={i === activeTab ? SCREEN.tab.activeBg : 'none'} stroke={i === activeTab ? '#7FE08A' : 'none'} strokeWidth={0.6} />
+              <text x={x + SCREEN.tab.w / 2} y={SCREEN.tab.textY} textAnchor="middle" fill={SCREEN.tab.fill} fontFamily="ui-monospace, monospace" fontSize={SCREEN.tab.size}>
+                {label}
+              </text>
+            </g>
+          );
+        })}
+        <text x={SCREEN.title.x} y={SCREEN.title.y} fill={SCREEN.title.fill} fontFamily="ui-monospace, monospace" fontSize={8}>
+          {title}
+        </text>
+        {page !== 'seq' &&
+          pk.map((p, i) => {
+            const h = Math.max(1, p * H);
+            return (
+              <rect key={`w${i}`} x={X0 + i * (W / cols)} y={CY - h} width={W / cols - 0.6} height={h * 2} fill={SCREEN.wave.fill} opacity={inRegion(i) ? 0.95 : 0.25} />
+            );
+          })}
+        {page === 'edit' && sample && !chopOn && (
+          <>
+            <line x1={xOf(sample.start)} x2={xOf(sample.start)} y1={CY - H - 4} y2={CY + H + 4} stroke="#7FE08A" strokeWidth={1.4} />
+            <line x1={xOf(sample.end)} x2={xOf(sample.end)} y1={CY - H - 4} y2={CY + H + 4} stroke="#7FE08A" strokeWidth={1.4} />
+          </>
+        )}
+        {page === 'edit' && chopOn &&
+          slices.map((t, i) => (
+            <g key={`s${i}`}>
+              <line x1={xOf(t)} x2={xOf(t)} y1={CY - H - 4} y2={CY + H + 4} stroke={i === curSlice ? '#7FE08A' : '#FFFFFF'} strokeWidth={i === curSlice ? 1.4 : 0.8} />
+              <text x={xOf(t) + 1.5} y={CY - H - 1} fill="#FFFFFF" fontSize={5.5} fontFamily="ui-monospace, monospace">
+                {i + 1}
+              </text>
+            </g>
+          ))}
+        {playhead !== null && page !== 'seq' && (
+          <line x1={X0 + playhead * W} x2={X0 + playhead * W} y1={CY - H - 4} y2={CY + H + 4} stroke="#E2483F" strokeWidth={1.2} />
+        )}
+        {page === 'seq' && (
+          <g>
+            {Array.from({ length: totalSteps }, (_, i) => {
+              const x = X0 + (i % 16) * 11.6;
+              const y = 150 + Math.floor(i / 16) * 32;
+              const has = events.some((e) => e.step === i);
+              const now = playing !== 'off' && playing !== 'countin' && seqStep === i;
+              return (
+                <rect key={`q${i}`} x={x} y={y} width={9} height={22} rx={1.5} fill={now ? '#E2483F' : has ? '#E8C93A' : '#22302A'} stroke={i % 4 === 0 ? '#5B7A63' : 'none'} strokeWidth={0.6} />
+              );
+            })}
+          </g>
+        )}
+        {bots.map((label, i) => (
+          <text key={`b${i}`} x={SCREEN.bot.x0 + i * SCREEN.bot.dx + SCREEN.tab.w / 2} y={SCREEN.bot.y} textAnchor="middle" fill={activeKnob === `k${i + 1}` ? '#FFFFFF' : SCREEN.bot.fill} fontFamily="ui-monospace, monospace" fontSize={SCREEN.bot.size}>
+            {label}
+          </text>
+        ))}
+      </g>
+    );
+  }, [activeKnob, chopOn, chopType, curSlice, events, page, playhead, playing, sample, seqArmed, seqStep, shift, slices, tab, thresh, totalSteps]);
+
+  /* ───────────────────────── 版面 ───────────────────────── */
+
+  const current = MISSIONS.find((m) => !done.has(m.id)) ?? null;
+  const litAll = new Set(lit);
+  if (seqArmed) litAll.add('qrec');
+  if (playing === 'play' || playing === 'rec') litAll.add('play');
+  if (playing === 'rec' || playing === 'countin') litAll.add('qrec');
+  if (chopOn) litAll.add('chop');
+  if (page === 'edit') litAll.add('sample');
+  if (page === 'seq') litAll.add('seq');
+
+  const knobName =
+    activeKnob &&
+    (({ k1: 'K1', k2: 'K2', k3: shift ? 'SHIFT + K3' : 'K3' }) as const)[activeKnob];
+
+  return (
+    <div className="grid items-start gap-5 split:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] split:gap-7">
+      <div className="sticky top-[54px] z-20 -mx-[14px] border-b border-[#2C3036] bg-stage-2 px-[14px] pb-3 pt-2 split:top-[68px] split:mx-0 split:rounded-[14px] split:border split:p-4">
+        <div className="mx-auto w-full max-w-[calc(46svh*0.875)] touch-none select-none split:max-w-[calc((100svh-190px)*0.875)]">
+          <MpcPanel
+            targets={current?.targets ?? []}
+            shift={shift}
+            onControl={onControl}
+            lit={litAll}
+            screenNode={screenNode}
+            sequence
+          />
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="label-mono min-w-0 flex-1 truncate text-[#8D9299]">
+            {knobName ? `旋鈕 ${knobName}：上下拖或用 − ＋` : shift ? 'SHIFT 按住中：下一個動作做完自動放開' : '點面板上的按鍵與 pad'}
+          </span>
+          <button
+            type="button"
+            aria-label="旋鈕往左"
+            disabled={!activeKnob}
+            onClick={() => activeKnob && turn(activeKnob, -0.03, shift)}
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#3A3F46] text-lg text-white disabled:opacity-30"
+          >
+            −
+          </button>
+          <button
+            type="button"
+            aria-label="旋鈕往右"
+            disabled={!activeKnob}
+            onClick={() => activeKnob && turn(activeKnob, 0.03, shift)}
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#3A3F46] text-lg text-white disabled:opacity-30"
+          >
+            ＋
+          </button>
+        </div>
+        {flash && <p className="mt-2 rounded-lg bg-[#2A2F35] px-3 py-2 text-[13px] text-[#E7E5E0]">{flash}</p>}
+      </div>
+
+      <div className="space-y-4">
+        <section className="rounded-[14px] bg-paper px-[18px] py-5 text-ink">
+          <p className="label-mono font-bold text-akai">
+            練習任務 · {done.size} / {MISSIONS.length}
+          </p>
+          {current ? (
+            <>
+              <h2 className="mt-1 text-[20px] font-bold leading-snug">{current.title}</h2>
+              <div className="mt-2">
+                <PressRecipe targets={current.targets} shift={current.shift} tone="light" />
+              </div>
+              <p className="mt-2 text-[15px] leading-[1.7]">{current.hint}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {current.lesson && (
+                  <Link href={current.lesson.href} className="label-mono rounded-full border border-rule px-3 py-[6px] hover:border-ink">
+                    完整課程 {current.lesson.label} →
+                  </Link>
+                )}
+                <button type="button" onClick={() => mark(current.id)} className="label-mono rounded-full border border-rule px-3 py-[6px] text-muted hover:border-ink">
+                  跳過這一項
+                </button>
+              </div>
+            </>
+          ) : (
+            <p className="mt-2 text-[15px] leading-[1.7]">全部做完了。接下來把同樣的流程在實機上做一次，從課程 2-1 開始。</p>
+          )}
+
+          <ol className="mt-5 grid grid-cols-1 gap-[6px] border-t border-rule pt-4 sm:grid-cols-2">
+            {MISSIONS.map((m, i) => (
+              <li key={m.id} className={`flex items-center gap-2 text-[13.5px] ${done.has(m.id) ? 'text-muted line-through' : m === current ? 'font-bold' : ''}`}>
+                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] ${done.has(m.id) ? 'bg-live text-white' : m === current ? 'bg-akai text-white' : 'bg-rule'}`}>
+                  {done.has(m.id) ? '✓' : i + 1}
+                </span>
+                {m.title}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="rounded-[14px] border border-[#2C3036] bg-stage-2 p-[18px]">
+          <h2 className="chan label-mono font-bold text-white">載入你自己的音樂</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#B7BDC4]">
+            檔案只在你的瀏覽器裡處理，不會上傳。放進來之後在 PAD 9，就可以練修剪、變調、切片。
+          </p>
+          <label className="mt-3 inline-flex cursor-pointer items-center gap-2 border-2 border-akai bg-akai px-4 py-[10px] text-sm font-bold text-white hover:bg-transparent">
+            載入音檔
+            <input type="file" accept="audio/*" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
+          </label>
+          {loadErr && <p className="mt-2 text-sm text-akai">{loadErr}</p>}
+          <p className="mt-3 text-[13px] leading-relaxed text-[#8D9299]">
+            只練習用。別人的音樂拿去發表前，先看{' '}
+            <Link href="/learn/s2/sampling-copyright-basics" className="underline hover:text-white">
+              2-2 這段素材可以用嗎
+            </Link>
+            。
+          </p>
+        </section>
+
+        <section className="rounded-[14px] border border-[#2C3036] p-[18px] text-[13px] leading-relaxed text-[#8D9299]">
+          <h2 className="label-mono text-[#B7BDC4]">模擬器跟實機哪裡不一樣</h2>
+          <ul className="mt-2 space-y-1">
+            <li>· 按鍵位置、螢幕上下排標籤、Chop 的五種切法依官方手冊 v1.3.0 與本站課程。</li>
+            <li>· 實機要「按住」SHIFT；手機沒辦法同時按兩顆，這裡點一下等於按住。</li>
+            <li>· Threshold 的切點是網頁自己算的，位置不會跟實機一模一樣。</li>
+            <li>· ERASE 簡化成清掉整段序列；Loop、Fine、Warp、Reso、Pad FX、Knob FX、16 LEVELS 還沒做。</li>
+            <li>· 聲音是瀏覽器合成的，不是機器的原廠音色。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  );
+}

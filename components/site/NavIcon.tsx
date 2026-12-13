@@ -44,6 +44,17 @@ const PATHS: Record<NavIconId, React.ReactNode> = {
       <rect x="13.4" y="9" width="4.6" height="2.4" rx="1.2" className="nav-icon-hot" />
     </>
   ),
+  // 一台小機器：螢幕＋四顆 pad
+  sim: (
+    <>
+      <rect x="2.5" y="2" width="15" height="16" rx="2.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="5" y="4.5" width="10" height="4" rx="0.8" className="nav-icon-hot" />
+      <rect x="5" y="10.5" width="4.2" height="2.6" rx="0.8" />
+      <rect x="10.8" y="10.5" width="4.2" height="2.6" rx="0.8" />
+      <rect x="5" y="14" width="4.2" height="2.2" rx="0.8" />
+      <rect x="10.8" y="14" width="4.2" height="2.2" rx="0.8" />
+    </>
+  ),
   // 波形
   samples: (
     <>

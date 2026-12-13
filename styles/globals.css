@@ -118,6 +118,14 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
+
+  /* 手機上 10px 太小，放大一級；字距收一點，避免換行 */
+  @media (max-width: 959px) {
+    .label-mono {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+  }
 }
 
 /* ============================================================
@@ -494,6 +502,49 @@
     }
   }
 
+  /* 按法順序：目標按鍵依 --i 輪流被「按下去」，一輪 --n 下 */
+  .ctl.seq .cap {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mpc-tap calc(var(--n) * 0.9s) linear infinite;
+    animation-delay: calc(var(--i) * 0.9s);
+  }
+
+  @keyframes mpc-tap {
+    0% {
+      transform: scale(1);
+      filter: none;
+    }
+    4% {
+      transform: scale(0.86);
+      filter: brightness(1.6);
+    }
+    14% {
+      transform: scale(1);
+      filter: none;
+    }
+  }
+
+  /* 模擬器：可以點的控制項與被點亮的狀態 */
+  .ctl.tappable {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ctl.tappable:focus-visible {
+    outline: none;
+  }
+
+  .ctl.tappable:focus-visible .cap {
+    stroke: #7fc7e0;
+    stroke-width: 2.6;
+  }
+
+  .ctl.lit .cap {
+    fill: #e8c93a !important;
+    stroke: #e8c93a;
+  }
+
   /* SHIFT 按住狀態 */
   .ctl.held .cap {
     fill: var(--color-akai) !important;
@@ -588,6 +639,10 @@
   .ctl.hot .halo {
     animation: none;
     opacity: 0.45;
+  }
+
+  .ctl.seq .cap {
+    animation: none;
   }
 
   *,
