@@ -10,11 +10,11 @@ export const s4_03: Lesson = {
   minutes: 22,
   chapters: ['先認識 PAD 1', 'One Shot 與 Loop', 'Quantize 與混合量'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s4-01'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：SHIFT + PAD FX 進入、PAD 1 為 EMPTY、效果在 PAD 2–16、B3 切換 Quantize、K1 為 One Shot 或 Loop、K3 為乾濕 Mix',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：SHIFT + PAD FX 進入、PAD 1 為 EMPTY、效果在 PAD 2–16、B3 切換 Quantize、K1 為 One Shot 或 Loop、K3 為乾濕 Mix',
     '操作流程為實機實測後自行撰寫',
     'Akai 官方影片《Getting Started with MPC Sample | Using Effects》1:06：SHIFT + PAD FX 進入、pad 變紫、15 種花樣；1:40：Quantize 開著等拍子起點，關掉立刻觸發；2:06：PAD 1 是空效果',
   ],
@@ -90,14 +90,14 @@ export const s4_03: Lesson = {
     },
     {
       ch: 2,
-      say: '按 <b>B3</b> 打開 <b>Quantize</b>。新效果會等到拍子的起點才切進來。',
+      say: '按 <b>B3</b> 打開 <b>Quantize</b>。新效果會對齊<b>最近的時間格</b>才切進來。',
       targets: ['b3'],
       screen: { t1: 'QUANTIZE   ON', tabs: ['Mode', '', 'Quantize'] },
       hear: '效果切進來的時機變整齊',
       note: {
         kind: 'tip',
         title: '手不準就開它',
-        body: '開了 Quantize，早按晚按都會對齊。社群影片實測要等到小節結尾才換，按下去先別急，尚未驗證。',
+        body: '手冊寫開了 Quantize，效果從最近的時間格開始套用。社群影片說要等到小節結尾才換，與手冊不同，以手冊為準。',
       },
     },
     {

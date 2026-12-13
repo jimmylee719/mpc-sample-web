@@ -10,11 +10,11 @@ export const s4_01: Lesson = {
   minutes: 18,
   chapters: ['四個引擎', '最常搞反的一組', '怎麼選'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s1-03'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：四個效果引擎與 Effects Routes 為 Main Output、Input、Per-Pad',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：四個效果引擎與 Effects Routes 為 Main Output、Input、Per-Pad',
     '操作流程為實機實測後自行撰寫',
     'Akai 官方影片《Getting Started with MPC Sample | Using Effects》0:00：四套引擎、60 種效果、最多同時七個；3:58：選 pad 就只套用到那些 pad',
     'Akai 官方影片《Getting Started with MPC Sample | Sidechain Effect using Pumper》0:14：敲 pad 讓它亮起，沒亮的 pad 跳過效果',
@@ -106,7 +106,7 @@ export const s4_01: Lesson = {
       note: {
         kind: 'tip',
         title: '沒亮的就不吃效果',
-        body: '官方影片說沒亮的 pad 會直接跳過效果。要全部套用，官方影片說用螢幕上排的按鍵全選。社群影片指出是中間那顆 B2，尚未驗證。',
+        body: '官方影片說沒亮的 pad 會直接跳過效果。要全部套用，手冊寫在這個選單按 B2（All Pads），與社群影片相符。',
       },
     },
     {

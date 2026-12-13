@@ -10,8 +10,8 @@ export const s3_02: Lesson = {
   minutes: 50,
   chapters: ['先想清楚順序', '做第一層：鼓', '收起來', '疊第二層：貝斯', '疊第三層：旋律', '另外兩種收法'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s3-01'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：SHIFT + PAD 11 RESAMPLE 會把目前序列的全部聲音錄成新樣本',
@@ -84,7 +84,7 @@ export const s3_02: Lesson = {
       ch: 1,
       say: '按 <b>SEQ</b>，轉 <b>K1</b> 把長度設成 <b>2 小節</b>。整首歌都用這個長度。',
       targets: ['seq', 'k1'],
-      screen: { t1: 'SEQ 01  LENGTH 2', tabs: ['Seq', 'BPM', 'Rec Q'], bots: ['2 bars', '90.0', 'ON'] },
+      screen: { t1: 'SEQ 01  LENGTH 2', tabs: ['BPM', 'SEQ', 'Rec Q'], bots: ['2 bars', '1/16', '50%'] },
       hear: '—',
     },
     {
@@ -127,7 +127,7 @@ export const s3_02: Lesson = {
       ch: 2,
       say: '按 <b>SEQ</b> 開一段<b>新的序列</b>，長度一樣設 2 小節。舊的那段先放著。',
       targets: ['seq', 'k1'],
-      screen: { t1: 'SEQ 02  EMPTY', tabs: ['Seq', 'BPM', 'Rec Q'], bots: ['2 bars', '90.0', 'ON'] },
+      screen: { t1: 'SEQ 02  EMPTY', tabs: ['BPM', 'SEQ', 'Rec Q'], bots: ['2 bars', '1/16', '50%'] },
       hear: '—',
     },
 
@@ -212,21 +212,21 @@ export const s3_02: Lesson = {
       ch: 5,
       say: '按紅色的 <b>SAMPLE REC</b> 進錄音頁。',
       targets: ['srec'],
-      screen: { t1: 'REC READY', tabs: ['Source', 'Length', 'Thresh'], bots: ['Mic', 'Free', 'Off'] },
+      screen: { t1: 'REC READY', tabs: ['Monitor', 'Length', 'Thresh'], bots: ['Mic', 'Free', 'Off'] },
       hear: '—',
     },
     {
       ch: 5,
       say: '轉 <b>K1</b> 把來源選成 <b>Resample</b>。意思是錄機器自己播出來的聲音。',
       targets: ['k1'],
-      screen: { t1: 'SOURCE   RESAMPLE', tabs: ['Source', 'Length', 'Thresh'], bots: ['Resample', 'Free', 'Off'] },
+      screen: { t1: 'SOURCE   RESAMPLE', tabs: ['Monitor', 'Length', 'Thresh'], bots: ['Resample', 'Free', 'Off'] },
       hear: '—',
     },
     {
       ch: 5,
       say: '轉 <b>K2</b> 把長度從 Free 改成 <b>Seq</b>。錄多長就照序列長度，不用自己按停。',
       targets: ['k2'],
-      screen: { t1: 'LENGTH   SEQ', tabs: ['Source', 'Length', 'Thresh'], bots: ['Resample', 'Seq', 'Off'] },
+      screen: { t1: 'LENGTH   SEQ', tabs: ['Monitor', 'Length', 'Thresh'], bots: ['Resample', 'Seq', 'Off'] },
       hear: '—',
       note: {
         kind: 'tip',

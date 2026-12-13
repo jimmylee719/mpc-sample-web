@@ -10,11 +10,11 @@ export const s4_02: Lesson = {
   minutes: 28,
   chapters: ['十六顆 pad 十六種效果', '力度就是控制量', '四個的上限', 'Latch 鎖住'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s4-01'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：Pad FX 用 PADS 1–16 觸發、力道越大效果越重、同時最多四個、B1 為 Latch',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Pad FX 用 PADS 1–16 觸發、力道越大效果越重、同時最多四個、B1 為 Latch',
     '操作流程為實機實測後自行撰寫',
     'Akai 官方影片《Getting Started with MPC Sample | Using Effects》0:18：壓 pad 觸發、壓越重效果越明顯；0:51：按住 pad 再按 Latch 鎖住；0:58：同時最多四個',
   ],
@@ -51,7 +51,7 @@ export const s4_02: Lesson = {
       note: {
         kind: 'warn',
         title: '這時候 pad 敲不出鼓聲',
-        body: '社群影片提醒：Pad FX 模式下 pad 是效果開關，不會播樣本。再按一次 PAD FX 讓燈熄掉就回來了，尚未驗證。',
+        body: '手冊寫 Pad FX 模式下 pad 用來觸發效果。要回去敲鼓，按 SAMPLE 回 Sample Mode。再按一次 PAD FX 能不能退出，手冊沒寫，尚未驗證。',
       },
     },
     {
@@ -91,12 +91,12 @@ export const s4_02: Lesson = {
       ch: 1,
       say: '轉 <b>K1</b> 到 <b>K3</b> 可以調目前這個效果的參數。每種效果的參數不一樣。',
       targets: ['k1', 'k2', 'k3'],
-      screen: { t1: 'LP FILTER', bots: ['Freq', 'Reso', 'Mix'] },
+      screen: { t1: 'LP FILTER', bots: ['Reso', 'Speed', 'Range'] },
       hear: '效果的個性改變',
       note: {
         kind: 'tip',
-        title: '旋鈕跟著最後壓的那一個',
-        body: '社群評測指出：旋鈕調的是你最後壓的那個效果。每個 Pad FX 最多三個參數，沒有 SHIFT 第二層，尚未驗證。',
+        title: '每個效果最多三個參數',
+        body: '手冊的 Pad FX 表只列 K1 到 K3，沒有 SHIFT 第二層。濾波是 Resonance、Speed、Range。旋鈕跟著最後壓的那個效果，是社群評測的說法，手冊沒寫，尚未驗證。',
       },
     },
     {
@@ -128,7 +128,7 @@ export const s4_02: Lesson = {
       note: {
         kind: 'warn',
         title: '效果不會記進序列',
-        body: '社群影片指出：Pad FX 只能現場玩，序列不會記住。下次開機就沒了，要留就 resample。尚未驗證。',
+        body: '社群影片指出：Pad FX 只能現場玩，序列不會記住。手冊沒寫這點，尚未驗證。要留就 resample 最保險。',
       },
     },
     {

@@ -10,8 +10,8 @@ export const s2_02: Lesson = {
   minutes: 20,
   chapters: ['兩層權利', '唯一的例外', '平台條款是另一條線', '三種情境', '四種乾淨來源'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s2-01'],
   sources: [
     '歐盟法院 C-476/17 Pelham v. Hütter 判決，2019-07-29',

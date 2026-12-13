@@ -11,12 +11,12 @@ export const s3_10: Lesson = {
   chapters: ['匯出成音檔', '傳到電腦', '備援：USB 直接錄', '換音色不換編曲'],
   // 這一課的成果是電腦裡的檔案，照鐵則 5 標成需要電腦
   needsComputer: true,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-10-10',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s3-09'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：Song 頁 B1 匯出、B2 音訊混音或新序列、ENCODER 命名、B3 Do It!；Project 選單 SD Card Access 掛載 microSD；Kits 分類按 B3 只載入 kit 樣本；SD Card Access 模式下無法使用其他模式',
-    'Akai 官方使用手冊 v1.3.0 (RevA)：背板 USB-C 可接電腦或行動裝置的 USB-C host 埠「to send and receive audio and MIDI」；AUDIO OUT 為 1/4" TRS，可接喇叭、混音器或其他輸出目的地',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Song 頁 B1 匯出、B2 音訊混音或新序列、ENCODER 命名、B3 Do It!；Project 選單 SD Card Access 掛載 microSD；Kits 分類按 B3 只載入 kit 樣本；SD Card Access 模式下無法使用其他模式',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：背板 USB-C 可接電腦或行動裝置的 USB-C host 埠「to send and receive audio and MIDI」；AUDIO OUT 為 1/4" TRS，可接喇叭、混音器或其他輸出目的地',
     '手冊沒有寫匯出音檔的存放位置與格式（本站待驗證 V-12b），也沒有寫電腦端是否需要驅動（V-10）',
     'Akai 官方影片《Getting Started with MPC Sample | How to use Song Mode》1:04：Song 頁的匯出可以選整首混音，或轉成一段獨立的長序列',
     'Akai 官方影片《Getting Started with MPC Sample | Loading Kits and Samples》0:08：SHIFT + PAD 16 → Load Project → Kits，按 Load Kit 只放音色；按下 ENCODER 會連序列一起載入',
@@ -70,7 +70,7 @@ export const s3_10: Lesson = {
       hear: '—',
       note: {
         kind: 'tip',
-        title: '存到哪裡，社群有一個線索（尚未驗證）',
+        title: '存到哪裡，社群有一個線索（手冊沒寫，尚未驗證）',
         body: '社群教學示範在命名畫面用 K3 選存到內建或 microSD。手冊沒寫，你的畫面若有這個選項，選記憶卡最好拿。',
       },
     },
@@ -83,7 +83,7 @@ export const s3_10: Lesson = {
       hear: '—',
       note: {
         kind: 'warn',
-        title: '尚未驗證',
+        title: '手冊沒寫存放位置（尚未驗證）',
         body: '音檔存在內建還是記憶卡，官方手冊沒有寫。電腦上找不到，就改走第 3 段。',
       },
     },
@@ -146,8 +146,8 @@ export const s3_10: Lesson = {
       hear: '—',
       note: {
         kind: 'warn',
-        title: '尚未驗證',
-        body: '電腦需不需要另外裝驅動，官方沒有寫。選單裡看不到機器，先換一條線再試。',
+        title: '手冊沒寫要不要驅動（尚未驗證）',
+        body: '電腦需不需要另外裝驅動，官方手冊沒有寫。選單裡看不到機器，先換一條線再試。',
       },
     },
     {
@@ -170,8 +170,8 @@ export const s3_10: Lesson = {
       hear: '整首歌從頭播放',
       note: {
         kind: 'tip',
-        title: '想分軌（社群做法，尚未驗證）',
-        body: 'USB 只送一路立體聲。社群做法是用 MUTE 只留一組聲音，一組錄一遍，在電腦上對齊。',
+        title: '想分軌（社群做法）',
+        body: '手冊沒寫 USB 能不能分軌輸出。社群做法是用 MUTE 只留一組聲音，一組錄一遍，在電腦上對齊。',
       },
     },
     {

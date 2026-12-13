@@ -90,9 +90,9 @@ export default function LearnPage() {
       */}
       <nav aria-label="學習路線" className="mb-8">
         <h2 className="label-mono text-akai">從完全外行到上台：建議路線</h2>
-        <ol className="-mx-[14px] mt-3 grid snap-x auto-cols-[72%] grid-flow-col gap-2 overflow-x-auto px-[14px] pb-2 sm:mx-0 sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 sm:overflow-visible sm:px-0 split:grid-cols-4">
+        <ol className="mt-3 grid grid-cols-2 gap-2 split:grid-cols-4">
           {ROUTE.map((r, i) => (
-            <li key={r.href} className="snap-start">
+            <li key={r.href}>
               <Link href={r.href} className="card block h-full p-3">
                 <span className="label-mono text-[#6B7178]">
                   {String(i + 1).padStart(2, '0')} · {r.when}

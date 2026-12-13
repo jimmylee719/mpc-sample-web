@@ -4,10 +4,10 @@
  */
 
 /** 全站事實查核所依據的官方手冊／韌體版本 */
-export const FIRMWARE_BASELINE = '1.3.0';
+export const FIRMWARE_BASELINE = '1.4.0';
 
 /** 官方手冊修訂版 */
-export const MANUAL_REVISION = 'v1.3.0 (RevA)';
+export const MANUAL_REVISION = 'v1.4.0 (RevA)';
 
 function parts(version: string): number[] {
   return version.split('.').map((n) => Number.parseInt(n, 10) || 0);
@@ -30,7 +30,7 @@ export function isOutdated(lessonFirmware: string): boolean {
   return compareFirmware(lessonFirmware, FIRMWARE_BASELINE) < 0;
 }
 
-/** 目前 Akai 已釋出的最新韌體。課程內容仍以 FIRMWARE_BASELINE 查核，兩者分開記。 */
+/** 目前 Akai 已釋出的最新韌體。與 FIRMWARE_BASELINE 分開記，官方出新版但本站還沒查核時兩者會不同。 */
 export const LATEST_FIRMWARE = '1.4.0';
 export const LATEST_FIRMWARE_DATE = '2026-11-24';
 
@@ -38,7 +38,7 @@ export interface FirmwareFeature {
   name: string;
   /** 白話說明它做什麼 */
   what: string;
-  /** 怎麼叫出來。只寫官方發行說明寫過的操作 */
+  /** 怎麼叫出來。只寫官方手冊或發行說明寫過的操作 */
   how?: string;
 }
 
@@ -57,45 +57,45 @@ export interface FirmwareRelease {
 
 /**
  * 韌體發行時間軸，新的在前。
- * 1.4.0 依 Akai 官方《MPC Sample 1.4.0 Release Notes》PDF（2026-11-24）；
+ * 1.4.0 依 Akai 官方《MPC Sample 1.4.0 Release Notes》PDF（2026-11-24）與使用手冊 v1.4.0 (RevA)；
  * 更早的版本 Akai 官網沒有留存發行說明，日期取自韌體追蹤站並標出不一致的地方。
  */
 export const firmwareReleases: FirmwareRelease[] = [
   {
     version: '1.4.0',
     date: '2026-11-24',
-    siteStatus: 'not-yet',
-    headline: '可以自製 Knob FX，新增 Resample Pad 與音階模式',
+    siteStatus: 'baseline',
+    headline: '可以自製 Knob FX，新增 Flatten Pad 與 16 Levels 音階模式',
     added: [
-      { name: 'Resample Pad', what: '把一顆 pad 目前的 Knob FX 直接印進樣本裡，再疊下一個效果。例如先把 Small Reverb 印進小鼓，再套 Vinyl Emulator。', how: '在 Sample 模式使用' },
-      { name: '錄滿序列長度後自動播放', what: 'Rec Length 選 SEQ 錄音時，一錄完就立刻開始播放，外接機器的演奏可以即時接成循環。' },
-      { name: '16 Levels 的音階模式', what: '16 Levels 的 Tune 型式可以選音階，16 顆 pad 只會出現音階內的音；原本的半音排列仍然保留。' },
-      { name: '取樣預覽音量', what: '瀏覽樣本時可以調預覽的音量。', how: '在 Sample Select 瀏覽畫面按住 SHIFT，出現 Preview Volume 滑桿' },
-      { name: 'Step Edit 預覽', what: '在 Step Edit 一格一格移動時，會自動播出每一個事件。', how: '在 Step Edit 打開 Preview' },
-      { name: 'Usage Monitor', what: '用百分比顯示 CPU、RAM、內建儲存與記憶卡用量，接近上限時變紅。', how: 'MIDI Config 裡用旋鈕選 Usage Monitor' },
-      { name: '開發者功能（Beta）', what: '用官方 MPC Plugin Builder SDK 自製效果，會出現在 Knob FX 清單裡；也能透過 USB 遠端存取、截圖、分享畫面與聲音。', how: 'MIDI Config 最下方' },
+      { name: 'Flatten Pad', what: '把一顆 pad 目前的 Knob FX 直接印進樣本裡，再疊下一個效果。例如先把 Reverb 印進小鼓，再套 Vinyl。Tail 欄位可以留住殘響與延遲的尾巴。發行說明叫它 Resample Pad，手冊叫 Flatten。', how: 'Sample 模式按住 SHIFT 再按 B3（Flatten），設好 Tail，按 B3（Do It!）' },
+      { name: '錄滿序列長度後自動播放', what: 'Sample Record 把長度設成序列長度錄音時，機器會在序列開頭自動放一個事件，錄完立刻接著播，像循環錄音機一樣。' },
+      { name: '16 Levels 的音階模式', what: '16 Levels 的 Tune 可以選音階，16 顆 pad 只出現音階內的音。共 19 種：Chromatic（預設）、Major、Natural Minor、Harmonic Minor、Pentatonic Major／Minor、Dorian、Phrygian、Lydian、Mixolydian、Aeolian、Locrian、Blues、Flamenco、Gypsy、Hungarian Gypsy、Persian、Major Bebop、Whole Tone。', how: '按住 16 LEVELS 轉 ENCODER 選音階，放開就套用；會自動切到 Tune 型式' },
+      { name: '取樣預覽音量', what: '瀏覽樣本時可以調預覽的音量。', how: '在 Sample Select 瀏覽畫面按住 SHIFT，轉 K3' },
+      { name: 'Step Edit 預覽', what: '在 Step Edit 用 ENCODER 一格一格移動時，自動播出那一格的所有聲音。', how: '在 Step Edit 按 B2 打開預覽' },
+      { name: 'Usage Monitor', what: '用百分比顯示 CPU、RAM、內建儲存與記憶卡用量。RAM 超過 80% 時會跳警告。', how: 'MIDI Config 裡選 Usage Monitor' },
+      { name: '開發者功能（Beta）', what: '用官方 MPC Plugin Builder SDK 自製效果，放在記憶卡的「VST2 Plugins」資料夾，會出現在 Knob FX 清單。也能透過 USB 遠端登入、看畫面、聽聲音。開了截圖功能後，同時按 STOP 與 ERASE 存一張螢幕截圖。官方提醒這些是測試功能，可能讓機器不穩定，自製效果 inMusic 不提供支援。', how: 'MIDI Config 最下方的 Dev Enhancements (Beta)，先按 B3（OK）同意警告' },
     ],
     fixed: [
       '與外部裝置同步時 FlexBeat 的雜音',
       'Color Compressor 的爆音',
       'Sample Record 同時按多顆 pad 的錄音問題',
       '名稱很長時當機',
-      'RAM 用量超過 80% 時會跳出警告；Trim、複製、Normalize 產生的樣本改用簡單的編號命名',
+      'MIDI Config 畫面加上分類標題；Trim、複製、Normalize、Flatten 產生的樣本改用簡單的編號命名',
     ],
-    source: 'Akai 官方《MPC Sample 1.4.0 Release Notes》',
+    source: 'Akai 官方《MPC Sample 1.4.0 Release Notes》與《MPC Sample 使用手冊 v1.4.0 (RevA)》「Updates in v1.4」章節',
   },
   {
     version: '1.3.0',
     date: '2026-04-13',
     dateNote: '韌體追蹤站 fwradar 記為 4 月 8 日，mpcfirmware.com 記為 4 月 13 日',
-    siteStatus: 'baseline',
+    siteStatus: 'covered',
     headline: 'Normalize、旋鈕接手模式，專案可以在大台 MPC 上打開',
     added: [
       { name: 'Normalize', what: '把樣本音量拉到最大而不破音。', how: '在 Sample 模式的 Trim 頁按住 SHIFT 再按 B2' },
       { name: 'Knob Takeover', what: '旋鈕接手模式 Pickup／Scaled／Instant，旋鈕、Knob FX、推桿可以分開設。旋鈕與 Knob FX 預設改成 Scaled，推桿維持 Pickup。', how: '按住 SHIFT 再按 PAD 8 進 MIDI Config' },
       { name: '與 MPC 3.8 互通', what: '專案可以在 MPC 3.8 以上的機器與軟體打開。' },
     ],
-    source: '韌體追蹤站整理的官方發行說明；本站全部課程依同版官方手冊 v1.3.0 (RevA) 查核',
+    source: '韌體追蹤站整理的官方發行說明，與官方手冊 v1.3.0 (RevA)',
   },
   {
     version: '1.2.x',
@@ -129,8 +129,12 @@ export interface FirmwareLogEntry {
 
 export const firmwareLog: FirmwareLogEntry[] = [
   {
+    version: '1.4.0 (RevA)',
+    note: '本站目前的事實基準（2026-12-13 起）。這一版手冊與 1.3.0 逐句比對過：只新增 1.4 的功能，原有章節一個字都沒改，所以全部課程改依 1.4.0 標示。',
+  },
+  {
     version: '1.3.0 (RevA)',
-    note: '本站目前的事實基準。全部課程依這一版官方使用手冊查核。1.4.0 新增的功能另外列在上方時間軸，尚未併入課程。',
+    note: '2026-12-13 以前的事實基準。內容與 1.4.0 手冊的既有章節相同。',
   },
   {
     version: '1.0 (RevB / RevC)',
@@ -153,7 +157,7 @@ export const openQuestions: OpenQuestion[] = [
     id: 'microsd-limit',
     question: 'microSD 容量上限是多少？要格式化成哪一種格式？',
     status:
-      '2026-09-20 重新查過官方手冊、MPC Sample 的 FAQ 與 Akai 通用的「Reformatting Storage Devices」支援文件，三份都沒有寫上限，那份格式文件也沒有點名 MPC Sample。在官方給答案之前，本站的建議是：先用 32 GB 以內的卡，格式化成 FAT32，這是各家裝置都吃得下的組合。要用更大的卡就照 Akai 通用建議格式化成 exFAT，並且先傳一兩個檔案測試再放正式素材。',
+      '2026-12-13 用新的官方手冊 v1.4.0 再查一次，仍然沒有寫容量上限與格式。2026-09-20 也查過官方手冊、MPC Sample 的 FAQ 與 Akai 通用的「Reformatting Storage Devices」支援文件，三份都沒有寫上限，那份格式文件也沒有點名 MPC Sample。在官方給答案之前，本站的建議是：先用 32 GB 以內的卡，格式化成 FAT32，這是各家裝置都吃得下的組合。要用更大的卡就照 Akai 通用建議格式化成 exFAT，並且先傳一兩個檔案測試再放正式素材。社群有人回報 256 GB exFAT 卡可用、論壇也有人說支援到 1 TB，但都沒有官方依據。',
   },
   {
     id: 'speaker-mono',
@@ -177,13 +181,13 @@ export const openQuestions: OpenQuestion[] = [
     id: 'mixdown-location',
     question: '匯出的整首歌音檔，存在內建儲存還是記憶卡？',
     status:
-      '手冊只寫按 B2 匯出成音檔「which you can then transfer to a computer」，沒寫存到哪一個磁碟，也沒寫檔案格式。電腦只看得到記憶卡，所以如果它存在內建儲存，就要另外想辦法搬出來。在實機確認之前，本站在 3-10 同時教一條一定行得通的路：用 USB-C 接電腦，在電腦上直接錄機器播出來的聲音。',
+      '2026-12-13 對照手冊 v1.4.0 仍然一樣：手冊只寫按 B2 匯出成音檔「which you can then transfer to a computer」，沒寫存到哪一個磁碟，也沒寫檔案格式。電腦只看得到記憶卡，所以如果它存在內建儲存，就要另外想辦法搬出來。在實機確認之前，本站在 3-10 同時教一條一定行得通的路：用 USB-C 接電腦，在電腦上直接錄機器播出來的聲音。',
   },
   {
     id: 'auto-snapping',
     question: 'auto-snapping 到底是哪一個功能？',
     status:
-      '官方功能列表的三個詞裡，lazy-chopping 與 fixed-length sampling 已經查出對應的功能（見下方已排除的疑問）。剩下 auto-snapping 仍然只出現在 Advanced Sample Editing 那一行，手冊內文從頭到尾沒有任何一段說明。合理的猜測是切點或循環點會自動對齊，但官方沒有寫，本站不寫成肯定語氣。',
+      '官方功能列表的三個詞裡，lazy-chopping 與 fixed-length sampling 已經查出對應的功能（見下方已排除的疑問）。剩下 auto-snapping 仍然只出現在功能列表那一行，手冊 v1.4.0 內文同樣沒有任何一段說明（內文出現的 snap 都是在講錄音量化對齊格線）。合理的猜測是切點或循環點會自動對齊，但官方沒有寫，本站不寫成肯定語氣。',
   },
 ];
 
@@ -295,7 +299,7 @@ export const VERIFIED_FACTS = {
   recallSequence: '序列 Recall 撈回「上一個循環」彈過的內容，不是固定秒數',
   midiAdapter: '接五針 MIDI 需要 1/8" TRS Type A 轉接線，盒裝不含，要自己買',
   chopTypes: 'Chop Type 三種：Threshold、Regions（4／8／16）、Manual',
-  lazyChop: '官方功能列表的 lazy-chopping 就是 Chop Type 的 Manual 模式',
+  lazyChop: '官方功能列表的 lazy-chopping，手冊內文沒有定義；行為上最接近 Chop Type 的 Manual 模式',
   fixedLengthSampling: '官方功能列表的 fixed-length sampling 就是 Rec Length 設成 SEQ',
   spliceRoute: '沒有機上 Splice 整合（本機無 Wi-Fi），要在電腦或手機下載再傳進 microSD',
   polyphony: '32 個立體聲複音，磁碟串流同樣上限 32 個聲音',

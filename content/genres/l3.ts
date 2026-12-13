@@ -67,7 +67,7 @@ export const drumAndBass: Genre = {
   ...COMMON,
   sources: [
     ...COMMON.sources,
-    '社群影片 Sappo《How to Produce Jungle & Drum and Bass on MPC Sample》8:42–14:13：175 BPM、1/16 量化、Threshold 切 break、疊大鼓補強（社群做法，尚未驗證）',
+    '社群影片 Sappo《How to Produce Jungle & Drum and Bass on MPC Sample》8:42–14:13：175 BPM、1/16 量化、Threshold 切 break、疊大鼓補強（社群做法）',
   ],
   slug: 'drum-and-bass',
   title: 'Drum & Bass',
@@ -77,7 +77,7 @@ export const drumAndBass: Genre = {
   intro: {
     body: 'Drum and Bass 的鼓跑得很快，低音卻慢得像另一首歌。這種對比就是它的核心。鼓通常來自一段被切碎再重組的循環。',
   },
-  tempo: { bpmMin: 170, bpmMax: 176, grid: '1/16', note: '低音的感覺是速度的一半。社群示範（Sappo）用 175 BPM、量化 1/16，滾奏才用 1/32，尚未驗證。' },
+  tempo: { bpmMin: 170, bpmMax: 176, grid: '1/16', note: '低音的感覺是速度的一半。社群做法：Sappo 的示範用 175 BPM、量化 1/16，滾奏才用 1/32。' },
   padPlan: [
     { bank: 'A', pad: 'p1', role: '鼓循環切片 1–8', source: '自錄打擊樂器，用 Chop 切成八塊' },
     { bank: 'A', pad: 'p9', role: 'Sub 低音', source: '自錄長低音，或把切片大幅調低' },
@@ -86,7 +86,7 @@ export const drumAndBass: Genre = {
     { bank: 'B', pad: 'p2', role: '第二次 resample：鼓加低音', source: 'Resample 產物' },
   ],
   drums: [
-    { name: 'Kick', timing: '第 1 拍與第 3 拍附近，位置刻意偏移', character: '短、緊', tip: '社群做法：在切好的 break 下面另疊一顆大鼓補力道，尚未驗證' },
+    { name: 'Kick', timing: '第 1 拍與第 3 拍附近，位置刻意偏移', character: '短、緊', tip: '社群做法：Sappo 的影片在切好的 break 下面另疊一顆大鼓補力道' },
     { name: 'Snare', timing: '第 3 拍', character: '亮、有殘響', tip: '小鼓落在第三拍，這是 DnB 最好認的特徵' },
     { name: 'Hi-hat / Ghost', timing: '十六分音符，力度很小', character: '細碎', tip: '這些小音符是速度感的來源' },
     { name: 'Sub 低音', timing: '兩小節一個音', character: '極低、極長' },
@@ -224,7 +224,7 @@ export const jungle: Genre = {
   ...COMMON,
   sources: [
     ...COMMON.sources,
-    '社群影片 Sappo《How to Produce Jungle & Drum and Bass on MPC Sample》8:42–14:13：175 BPM、1/16 量化、Threshold 切 break、疊大鼓補強（社群做法，尚未驗證）',
+    '社群影片 Sappo《How to Produce Jungle & Drum and Bass on MPC Sample》8:42–14:13：175 BPM、1/16 量化、Threshold 切 break、疊大鼓補強（社群做法）',
   ],
   slug: 'jungle',
   title: 'Jungle',
@@ -244,7 +244,7 @@ export const jungle: Genre = {
     { bank: 'B', pad: 'p9', role: '氛圍層', source: '自錄環境音' },
   ],
   drums: [
-    { name: '鼓切片', timing: '刻意不照原順序，每兩小節換一種排法', character: '快、碎', tip: '同一段素材排三種順序，就有三個段落。社群做法：Chop 用 Threshold 切、門檻調低，細小音頭也切得出來，尚未驗證' },
+    { name: '鼓切片', timing: '刻意不照原順序，每兩小節換一種排法', character: '快、碎', tip: '同一段素材排三種順序，就有三個段落。Chop 用 Threshold 切、按住 SHIFT 轉 K3 把門檻調低，細小音頭也切得出來（手冊：門檻越高片數越少）' },
     { name: 'Snare', timing: '第 3 拍附近，位置常被移動', character: '亮、有殘響' },
     { name: 'Ghost note', timing: '十六分音符的縫隙，力度極小', character: '幾乎聽不見', tip: '這些小音符就是速度感的來源' },
     { name: 'Sub 低音', timing: '兩到四小節一個音', character: '極低、極長' },

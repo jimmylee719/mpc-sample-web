@@ -24,7 +24,7 @@ import {
  *
  * 這不是原廠介面的完整複製，而是把課程裡最常用的幾條路線做成可以真的按、真的聽：
  * 敲 pad、進 SAMPLE 修頭尾、Tune／Filter、CHOP 三種切法、SEQ RECORD 錄一段。
- * 按鍵位置、螢幕標籤與操作順序依官方手冊 v1.3.0 與本站課程；
+ * 按鍵位置、螢幕標籤與操作順序依官方手冊 v1.4.0 與本站課程；
  * 實機上更細的畫面與數值，模擬器一律簡化，頁面上照實寫出來。
  */
 
@@ -71,12 +71,12 @@ const MISSIONS: Mission[] = [
   { id: 'drum', title: '敲鼓組', targets: ['p1', 'p2', 'p3', 'p4'], hint: 'PAD 1–8 是鼓，先隨便敲，找手感。電腦鍵盤 Z X C V 也可以。', lesson: { href: '/learn/s1/play-the-factory-project', label: '1-1' } },
   { id: 'sample-pad', title: '聽要剪的樣本', targets: ['p9'], hint: 'PAD 9 放了一段兩小節的練習循環（網站合成，沒有版權問題）。', lesson: { href: '/learn/s2/find-the-drum-break', label: '2-3' } },
   { id: 'trim', title: '進修剪頁', targets: ['sample'], hint: '按 SAMPLE。螢幕上排 Trim／Tune／Filter 對應 B1–B3，下排 Start／End／Loop 對應 K1–K3。' },
-  { id: 'trim-start', title: '修開頭', targets: ['k1'], hint: '按住 K1 上下拖（或點了之後用下方 − ＋）。綠線往右，開頭被剪掉。' },
-  { id: 'trim-end', title: '修結尾，只留第一小節', targets: ['k2', 'p9'], hint: '拖 K2 把結尾拉到波形中間附近，再敲 PAD 9 聽是不是剛好一小節。' },
-  { id: 'tune', title: '變調', targets: ['b2', 'k1'], hint: '按 B2 進 Tune，拖 K1 改半音。按 B1 回到 Trim。', lesson: { href: '/learn/s2/lowpass-filter-drums-and-bass', label: '2-4' } },
+  { id: 'trim-start', title: '修開頭', targets: ['k1'], hint: '按住 K1 順時針轉（繞圈拖、滑鼠滾輪，或點了之後用下方 − ＋）。綠線往右，開頭被剪掉。' },
+  { id: 'trim-end', title: '修結尾，只留第一小節', targets: ['k2', 'p9'], hint: '逆時針轉 K2 把結尾拉到波形中間附近，再敲 PAD 9 聽是不是剛好一小節。' },
+  { id: 'tune', title: '變調', targets: ['b2', 'k1'], hint: '按 B2 進 Tune，轉 K1 改半音。按 B1 回到 Trim。', lesson: { href: '/learn/s2/lowpass-filter-drums-and-bass', label: '2-4' } },
   { id: 'chop', title: '進切片模式', targets: ['chop'], hint: '按 CHOP。下排第三個字從 Loop 變成切法。', lesson: { href: '/learn/s2/three-ways-to-chop', label: '2-6' } },
-  { id: 'reg8', title: '平均切八塊', targets: ['k3', 'p1'], hint: '拖 K3 換到 Reg8，再敲 PAD 1–8，每顆是一塊。' },
-  { id: 'thresh', title: '依音量自動切', targets: ['k3'], shift: true, hint: 'K3 換回 Thresh。先點 SHIFT（模擬按住），再拖 K3 調門檻：值越高切片越少。' },
+  { id: 'reg8', title: '平均切八塊', targets: ['k3', 'p1'], hint: '轉 K3 換到 Reg8，再敲 PAD 1–8，每顆是一塊。' },
+  { id: 'thresh', title: '依音量自動切', targets: ['k3'], shift: true, hint: 'K3 換回 Thresh。一指按住 SHIFT，另一指轉 K3 調門檻（電腦：按住鍵盤 Shift 再轉）。值越高切片越少。' },
   { id: 'manual', title: '手動切', targets: ['k3', 'p1'], hint: 'K3 換到 Manual。敲 PAD 1 開始播放，聽到重音就敲下一顆 pad 下刀。' },
   { id: 'seq', title: '錄一段序列', targets: ['qrec', 'play'], hint: '按 SEQ RECORD 再按 PLAY，先數一小節，然後跟著節拍器敲 pad。按 STOP 停。', lesson: { href: '/learn/s1/make-your-first-beat', label: '1-2' } },
   { id: 'load', title: '換成你自己的音樂', targets: [], hint: '按下方「載入音檔」，你的檔案會放到 PAD 9，再把上面的步驟做一次。實機上這一步是 SAMPLE RECORD 錄進來或從記憶卡載入。', lesson: { href: '/learn/s2/record-external-audio', label: '2-1' } },
@@ -108,7 +108,16 @@ export function Simulator() {
   const [chopType, setChopType] = useState<ChopType>('thresh');
   const [thresh, setThresh] = useState(50);
   const [manualCuts, setManualCuts] = useState<number[]>([]);
-  const [shift, setShift] = useState(false);
+  // SHIFT 跟實機一樣是「按住」：手指／滑鼠按著、或按著鍵盤的 Shift 鍵。
+  // 滑鼠只有一個游標，所以快速點一下 SHIFT 會「鎖住一次」，下一個動作做完自動放開。
+  const [shiftHeld, setShiftHeld] = useState(false);
+  const [shiftLatch, setShiftLatch] = useState(false);
+  const shift = shiftHeld || shiftLatch;
+  const [eraseHeld, setEraseHeld] = useState(false);
+  const holdRef = useRef(new Map<number, { id: ControlId; at: number; used: boolean }>());
+  const keyShiftRef = useRef(false);
+  const [held, setHeld] = useState<Set<string>>(new Set());
+  const [knobAngle, setKnobAngle] = useState<Record<'k1' | 'k2' | 'k3', number>>({ k1: -135, k2: 135, k3: 0 });
   const [activeKnob, setActiveKnob] = useState<'k1' | 'k2' | 'k3' | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const [lit, setLit] = useState<Set<string>>(new Set());
@@ -127,6 +136,12 @@ export function Simulator() {
 
   const mark = useCallback((id: string) => {
     setDone((d) => (d.has(id) ? d : new Set(d).add(id)));
+  }, []);
+
+  /** 動作做完：鎖住的 SHIFT 放開；按住中的 SHIFT 記一筆「有拿來用」 */
+  const consumeShift = useCallback(() => {
+    setShiftLatch(false);
+    for (const h of holdRef.current.values()) if (h.id === 'shift') h.used = true;
   }, []);
 
   const ensureCtx = useCallback((): AudioContext | null => {
@@ -367,6 +382,8 @@ export function Simulator() {
 
   const turn = useCallback(
     (knob: 'k1' | 'k2' | 'k3', d: number, withShift: boolean) => {
+      // 旋鈕是 270° 絕對位置：畫面上的指針跟著轉，到底就停
+      setKnobAngle((a) => ({ ...a, [knob]: Math.max(-135, Math.min(135, a[knob] + d * 270)) }));
       if (page !== 'edit' || !sample) {
         setFlash(page === 'seq' ? '序列頁的旋鈕在模擬器裡沒有做' : '先按 SAMPLE 進編輯頁，旋鈕才有作用');
         return;
@@ -437,26 +454,80 @@ export function Simulator() {
     [chopOn, chopType, curSlice, mark, page, sample, slices, tab],
   );
 
-  const dragRef = useRef<{ knob: 'k1' | 'k2' | 'k3'; y: number; shift: boolean } | null>(null);
+  // 旋鈕拖曳：手指或滑鼠繞著旋鈕畫圈就是轉；在旋鈕上直接上下拖也行
+  const dragRef = useRef<{ knob: 'k1' | 'k2' | 'k3'; id: number; cx: number; cy: number; ang: number; y: number } | null>(null);
+  const shiftRef = useRef(shift);
+  shiftRef.current = shift;
+
+  const releaseHold = useCallback(
+    (pointerId: number) => {
+      const h = holdRef.current.get(pointerId);
+      if (!h) return;
+      holdRef.current.delete(pointerId);
+      const still = (id: ControlId) => [...holdRef.current.values()].some((v) => v.id === id);
+      setHeld(new Set([...holdRef.current.values()].map((v) => v.id)));
+      if (h.id === 'shift') {
+        if (!still('shift') && !keyShiftRef.current) setShiftHeld(false);
+        // 滑鼠快速點一下、中間沒按別的 → 鎖住一次
+        if (!h.used && performance.now() - h.at < 350) setShiftLatch((l) => !l);
+      }
+      if (h.id === 'erase') {
+        if (!still('erase')) setEraseHeld(false);
+        if (!h.used) setFlash('ERASE 要按住不放，再按 pad：刪掉那顆 pad 錄進序列的音');
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     const move = (e: PointerEvent) => {
       const d = dragRef.current;
-      if (!d) return;
-      const delta = (d.y - e.clientY) / 220;
+      if (!d || e.pointerId !== d.id) return;
+      const dx = e.clientX - d.cx;
+      const dy = e.clientY - d.cy;
+      let delta: number;
+      if (Math.hypot(dx, dy) < 14) {
+        delta = (d.y - e.clientY) / 220;
+      } else {
+        const ang = Math.atan2(dy, dx);
+        let da = ang - d.ang;
+        if (da > Math.PI) da -= 2 * Math.PI;
+        if (da < -Math.PI) da += 2 * Math.PI;
+        d.ang = ang;
+        delta = da / ((270 / 180) * Math.PI);
+      }
       d.y = e.clientY;
-      if (delta !== 0) turn(d.knob, delta, d.shift);
+      if (delta !== 0) turn(d.knob, delta, shiftRef.current);
     };
-    const up = () => {
-      if (dragRef.current?.shift) setShift(false);
-      dragRef.current = null;
+    const up = (e: PointerEvent) => {
+      if (dragRef.current?.id === e.pointerId) dragRef.current = null;
+      releaseHold(e.pointerId);
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
     return () => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
     };
+  }, [releaseHold, turn]);
+
+  // 滑鼠滾輪轉旋鈕（游標要停在旋鈕上）；這裡不讓頁面跟著捲
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      const g = (e.target as Element | null)?.closest?.('#c-k1, #c-k2, #c-k3');
+      if (!g) return;
+      e.preventDefault();
+      const knob = g.id.slice(2) as 'k1' | 'k2' | 'k3';
+      setActiveKnob(knob);
+      turn(knob, (e.deltaY < 0 ? 1 : -1) * 0.025, shiftRef.current);
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => el.removeEventListener('wheel', wheel);
   }, [turn]);
 
   /* ───────────────────────── 按鍵 ───────────────────────── */
@@ -464,12 +535,19 @@ export function Simulator() {
   const hitPad = useCallback(
     (pad: number) => {
       light(`p${pad}`);
+      if (eraseHeld) {
+        for (const h of holdRef.current.values()) if (h.id === 'erase') h.used = true;
+        const n = eventsRef.current.filter((e) => e.pad === pad).length;
+        setEvents((evs) => evs.filter((e) => e.pad !== pad));
+        setFlash(n ? `ERASE + PAD ${pad}：刪掉 ${n} 個音` : `PAD ${pad} 在序列裡沒有音可刪`);
+        return;
+      }
       if (shift && pad === 16) {
-        setShift(false);
+        consumeShift();
         setFlash('SAVE PROJECT（模擬器不會真的存檔）');
         return;
       }
-      if (shift) setShift(false);
+      if (shift) consumeShift();
       sound(pad);
       recordHit(pad);
       if (chopOn && sample) {
@@ -503,12 +581,13 @@ export function Simulator() {
         if (page === 'edit' && sample && sample.end - sample.start < sample.buf.duration * 0.7) mark('trim-end');
       }
     },
-    [chopOn, chopType, ensureCtx, light, manualCuts, mark, page, playRegion, recordHit, sample, shift, sound],
+    [chopOn, chopType, consumeShift, eraseHeld, ensureCtx, light, manualCuts, mark, page, playRegion, recordHit, sample, shift, sound],
   );
 
   const onControl = useCallback(
     (id: ControlId, e: React.PointerEvent | React.KeyboardEvent) => {
       setFlash(null);
+      const isPointer = 'pointerId' in e;
       const pad = /^p(\d+)$/.exec(id);
       if (pad) {
         hitPad(Number(pad[1]));
@@ -516,16 +595,33 @@ export function Simulator() {
       }
       if (id === 'k1' || id === 'k2' || id === 'k3') {
         setActiveKnob(id);
-        if ('clientY' in e) dragRef.current = { knob: id, y: e.clientY, shift };
+        if (isPointer) {
+          const cap = (e.currentTarget as Element).querySelector('.cap') ?? (e.currentTarget as Element);
+          const r = cap.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          dragRef.current = { knob: id, id: e.pointerId, cx, cy, ang: Math.atan2(e.clientY - cy, e.clientX - cx), y: e.clientY };
+        }
+        if (shift) for (const h of holdRef.current.values()) if (h.id === 'shift') h.used = true;
         return;
       }
       light(id, 160);
+      if (id === 'shift' || id === 'erase') {
+        if (isPointer) {
+          holdRef.current.set(e.pointerId, { id, at: performance.now(), used: false });
+          setHeld(new Set([...holdRef.current.values()].map((v) => v.id)));
+          if (id === 'shift') setShiftHeld(true);
+          else setEraseHeld(true);
+        } else if (id === 'shift') {
+          setShiftLatch((l) => !l);
+        } else {
+          setFlash('ERASE 要按住不放，再按 pad：刪掉那顆 pad 錄進序列的音');
+        }
+        return;
+      }
       const held = shift;
-      if (id !== 'shift') setShift(false);
+      consumeShift();
       switch (id) {
-        case 'shift':
-          setShift((s) => !s);
-          return;
         case 'sample':
           if (page === 'edit') {
             setPage('main');
@@ -579,24 +675,25 @@ export function Simulator() {
         case 'stop':
           stopSeq();
           return;
-        case 'erase':
-          setEvents([]);
-          setFlash('ERASE：模擬器簡化成一次清掉整段序列');
-          return;
         default:
           setFlash('這顆在模擬器裡還沒有做，請照課程在實機上練');
       }
     },
-    [chopOn, ensureCtx, hitPad, light, mark, page, sample, seqArmed, shift, startSeq, stopSeq, tab],
+    [chopOn, consumeShift, ensureCtx, hitPad, light, mark, page, sample, seqArmed, shift, startSeq, stopSeq, tab],
   );
 
   // 電腦鍵盤也能敲 pad；方向鍵轉目前選中的旋鈕
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
+      if (e.key === 'Shift') {
+        keyShiftRef.current = true;
+        setShiftHeld(true);
+        return;
+      }
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      const n = KEYS[e.key.toLowerCase()];
+      const n = KEYS[e.key.toLowerCase()] ?? KEYS[e.code === 'Digit1' ? '1' : e.code === 'Digit2' ? '2' : e.code === 'Digit3' ? '3' : e.code === 'Digit4' ? '4' : ''];
       if (n) {
         e.preventDefault();
         hitPad(n);
@@ -607,8 +704,26 @@ export function Simulator() {
         turn(activeKnob, e.key === 'ArrowUp' ? 0.02 : -0.02, shift);
       }
     };
+    const upKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Shift') return;
+      keyShiftRef.current = false;
+      if (![...holdRef.current.values()].some((v) => v.id === 'shift')) setShiftHeld(false);
+    };
+    const blur = () => {
+      keyShiftRef.current = false;
+      holdRef.current.clear();
+      setHeld(new Set());
+      setShiftHeld(false);
+      setEraseHeld(false);
+    };
     window.addEventListener('keydown', down);
-    return () => window.removeEventListener('keydown', down);
+    window.addEventListener('keyup', upKey);
+    window.addEventListener('blur', blur);
+    return () => {
+      window.removeEventListener('keydown', down);
+      window.removeEventListener('keyup', upKey);
+      window.removeEventListener('blur', blur);
+    };
   }, [activeKnob, hitPad, shift, turn]);
 
   const onFile = async (file: File | undefined) => {
@@ -752,6 +867,7 @@ export function Simulator() {
 
   const current = MISSIONS.find((m) => !done.has(m.id)) ?? null;
   const litAll = new Set(lit);
+  for (const h of held) litAll.add(h);
   if (seqArmed) litAll.add('qrec');
   if (playing === 'play' || playing === 'rec') litAll.add('play');
   if (playing === 'rec' || playing === 'countin') litAll.add('qrec');
@@ -766,8 +882,13 @@ export function Simulator() {
   return (
     <div className="grid items-start gap-5 split:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] split:gap-7">
       <div className="sticky top-[54px] z-20 -mx-[14px] border-b border-[#2C3036] bg-stage-2 px-[14px] pb-3 pt-2 split:top-[68px] split:mx-0 split:rounded-[14px] split:border split:p-4">
-        <div className="mx-auto w-full max-w-[calc(46svh*0.875)] touch-none select-none split:max-w-[calc((100svh-190px)*0.875)]">
+        <div
+          ref={panelRef}
+          className="sim-panel mx-auto w-full max-w-[calc(46svh*0.875)] touch-none select-none split:max-w-[calc((100svh-190px)*0.875)]"
+          onContextMenu={(e) => e.preventDefault()}
+        >
           <MpcPanel
+            knobAngles={knobAngle}
             targets={current?.targets ?? []}
             shift={shift}
             onControl={onControl}
@@ -778,7 +899,15 @@ export function Simulator() {
         </div>
         <div className="mt-2 flex items-center gap-2">
           <span className="label-mono min-w-0 flex-1 truncate text-[#8D9299]">
-            {knobName ? `旋鈕 ${knobName}：上下拖或用 − ＋` : shift ? 'SHIFT 按住中：下一個動作做完自動放開' : '點面板上的按鍵與 pad'}
+            {knobName
+              ? `旋鈕 ${knobName}：繞圈拖、滾輪或 − ＋`
+              : shiftHeld
+                ? 'SHIFT 按住中：另一隻手指按第二個鍵'
+                : shiftLatch
+                  ? 'SHIFT 鎖住一次：下一個動作做完自動放開'
+                  : eraseHeld
+                    ? 'ERASE 按住中：按 pad 刪掉它的音'
+                    : '一指按住 SHIFT，另一指按鍵'}
           </span>
           <button
             type="button"
@@ -863,10 +992,10 @@ export function Simulator() {
         <section className="rounded-[14px] border border-[#2C3036] p-[18px] text-[13px] leading-relaxed text-[#8D9299]">
           <h2 className="label-mono text-[#B7BDC4]">模擬器跟實機哪裡不一樣</h2>
           <ul className="mt-2 space-y-1">
-            <li>· 按鍵位置、螢幕上下排標籤、Chop 的五種切法依官方手冊 v1.3.0 與本站課程。</li>
-            <li>· 實機要「按住」SHIFT；手機沒辦法同時按兩顆，這裡點一下等於按住。</li>
+            <li>· 按鍵位置、螢幕上下排標籤、Chop 的五種切法依官方手冊 v1.4.0 與本站課程。</li>
+            <li>· SHIFT、ERASE 跟實機一樣要按住：手機用兩隻手指；電腦按住鍵盤 Shift，或快速點一下 SHIFT 鎖住一次。</li>
             <li>· Threshold 的切點是網頁自己算的，位置不會跟實機一模一樣。</li>
-            <li>· ERASE 簡化成清掉整段序列；Loop、Fine、Warp、Reso、Pad FX、Knob FX、16 LEVELS 還沒做。</li>
+            <li>· ERASE 只做了「按住 ERASE＋pad 刪掉那顆 pad 的音」；Loop、Fine、Warp、Reso、Pad FX、Knob FX、16 LEVELS 還沒做。</li>
             <li>· 聲音是瀏覽器合成的，不是機器的原廠音色。</li>
           </ul>
         </section>

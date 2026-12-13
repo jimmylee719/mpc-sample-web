@@ -98,11 +98,11 @@ export function GenreBeat({ pattern, min, max }: { pattern: GenrePattern; min: n
         </label>
       </div>
 
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[330px] border-separate border-spacing-[3px]">
+      <div className="mt-3">
+        <table className="w-full table-fixed border-separate border-spacing-[2px] sm:border-spacing-[3px]">
           <thead>
             <tr>
-              <th />
+              <th className="w-[52px] sm:w-[72px]" />
               {Array.from({ length: 16 }, (_, i) => (
                 <th key={i} className={`font-mono text-[9px] font-normal ${i % 4 === 0 ? 'text-[#B7BDC4]' : 'text-[#4A5058]'}`}>
                   {i % 4 === 0 ? i / 4 + 1 : '·'}
@@ -113,7 +113,7 @@ export function GenreBeat({ pattern, min, max }: { pattern: GenrePattern; min: n
           <tbody>
             {pattern.rows.map((row, r) => (
               <tr key={row.label}>
-                <th scope="row" className="whitespace-nowrap pr-1 text-left text-[11px] font-normal text-[#B7BDC4]">
+                <th scope="row" className="w-[52px] truncate pr-1 text-left text-[10px] font-normal text-[#B7BDC4] sm:w-[72px] sm:text-[11px]">
                   {row.label}
                 </th>
                 {grid[r]!.map((v, i) => (
@@ -123,7 +123,7 @@ export function GenreBeat({ pattern, min, max }: { pattern: GenrePattern; min: n
                       aria-label={`${row.label} 第 ${i + 1} 格${v ? '（有）' : ''}`}
                       aria-pressed={v}
                       onClick={() => toggle(r, i)}
-                      className={`block h-7 w-full min-w-[15px] rounded-[3px] ${
+                      className={`block h-7 w-full rounded-[3px] ${
                         v ? 'bg-[#E8C93A]' : i % 4 === 0 ? 'bg-[#2E343B]' : 'bg-[#23282E]'
                       } ${step === i ? 'outline outline-2 outline-akai' : ''}`}
                     />

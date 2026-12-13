@@ -10,14 +10,15 @@ export const s2_03: Lesson = {
   minutes: 30,
   chapters: ['為什麼先找不用切', '三個最容易找到的位置', '切乾淨', '對齊速度'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s2-02'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Trim 頁 K1 Start／K2 End、SHIFT+K1／K2 為 Zoom、SHIFT+B2 為 Normalize、Tune 頁 K3 Warp 為 Off／50–200%／Seq',
     'Akai 官方影片《Getting Started with MPC Sample | Using Timestretch and Repitch》0:12：Tune 頁 K3 轉到最右變成 Seq，循環鎖定序列速度；1:04：選 pad 後 SHIFT + PAD 15 切換 Repitch 與 Time Stretch；1:37：50% 兩倍快、200% 一半慢',
     'Akai 官方影片《Getting Started with MPC Sample | Sampling From Vinyl》2:12：錄好的段落用旋鈕修起點與終點，放大後再對準',
-    '社群影片 NervousCook$《EP-32 - Warping》：改百分比後要重敲 pad、拉得太極端會出現雜音，尚未驗證',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Warp 50% 為一半長、兩倍快，200% 為兩倍長、一半慢，Seq 鎖定序列速度（已與官方影片說法相符）',
+    '社群影片 NervousCook$《EP-32 - Warping》：改百分比後要重敲 pad、拉得太極端會出現雜音，手冊沒寫，尚未驗證',
     '取樣手法為本站整理',
   ],
   checkpoints: [
@@ -118,8 +119,8 @@ export const s2_03: Lesson = {
       hear: '長度改變',
       note: {
         kind: 'warn',
-        title: '社群說法，尚未驗證',
-        body: '社群影片提到：改了百分比，要重新敲一次 pad 才聽得到新長度。拉得太極端會出現破碎的雜音。',
+        title: '尚未驗證：重敲與雜音',
+        body: '社群影片提到：改了百分比，要重新敲一次 pad 才聽得到新長度。拉得太極端會出現破碎的雜音。這兩點手冊都沒寫。',
       },
     },
     {

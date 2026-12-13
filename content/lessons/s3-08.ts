@@ -10,8 +10,8 @@ export const s3_08: Lesson = {
   minutes: 25,
   chapters: ['自動化是什麼', '錄下來', '哪些參數可以自動化', '改掉與清除'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-09',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s3-07'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：自動化錄製四步驟、可自動化參數清單、SHIFT + −/UNDO 復原、按住 ERASE 加移動旋鈕或推桿清除並以 B3 確認',

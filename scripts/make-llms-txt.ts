@@ -21,6 +21,9 @@ import { genres } from '../content/genres';
 import {
   FIRMWARE_BASELINE,
   MANUAL_REVISION,
+  LATEST_FIRMWARE,
+  LATEST_FIRMWARE_DATE,
+  firmwareReleases,
   openQuestions,
   resolvedQuestions,
 } from '../content/reference/firmware';
@@ -77,7 +80,7 @@ P('- Pad FX 套用於整段序列；能指定單一 pad 的是 Knob FX。方向�
 P('- 本機不支援 plugin 與 AIR 效果，沒有 Mother Ducker；側鏈效果用 Knob FX 的 Pumper');
 P('- Zoom 是 SHIFT + K1/K2/K3，不是 SHIFT + Encoder');
 P('- Chop 有三種切法：Threshold、Regions（4/8/16）、Manual。沒有叫 Transient 的模式');
-P('- 官方功能列表的 lazy-chopping 就是 Chop Type 的 Manual 模式');
+P('- 官方功能列表的 lazy-chopping，手冊內文沒有定義；行為上最接近 Chop Type 的 Manual 模式（邊播邊敲 pad 下刀）');
 P('- 官方功能列表的 fixed-length sampling 就是 Input Config 的 Rec Length 設成 SEQ');
 P('- 全機只有五個選單：Input Config、Fader、Time Correct、MIDI Config、Project。沒有 Preferences');
 P('- 電池為手冊所寫的「約 5 小時連續播放」；官方 FAQ 的 6 小時與手冊不一致');
@@ -87,6 +90,18 @@ P('- 匯出的整首歌音檔存在內建還是記憶卡、什麼格式，官方
 P('- MPC 3.8（2026-04-30）起，其他 MPC 與 MPC 桌面軟體可以載入 MPC Sample 專案；本機讀不了其他 MPC 的專案');
 P('- 盒裝不含變壓器、microSD 卡與 MIDI 轉接線');
 P('- 沒有 Wi-Fi，因此沒有其他 MPC 那種機上 Splice 音色庫整合');
+P();
+
+P('## 韌體 / Firmware');
+P();
+P(`- 最新韌體 ${LATEST_FIRMWARE}，Akai 於 ${LATEST_FIRMWARE_DATE} 發布；版本時間軸與各版新增功能：${SITE.url}/reference/firmware#releases`);
+for (const f of firmwareReleases[0]!.added) P(`- ${f.name}：${f.what}${f.how ? `（按法：${f.how}）` : ''}`);
+P('- 更新方式：USB-C 接電腦，瀏覽器開 mpc-sample.local（或 192.168.155.1）；1.4 官方建議用 MPC Sample Desktop Updater 或 Manual Firmware Upload');
+P();
+
+P('## 網頁模擬器 / Web simulator');
+P();
+P(`- [MPC Sample 網頁模擬器](${SITE.url}/simulator)：在瀏覽器裡按面板練手順。按住 SHIFT／ERASE 再按第二顆（手機兩指、電腦按住鍵盤 Shift）；旋鈕可繞圈拖或滾輪轉；修剪、Tune、Filter、Chop 三種切法、序列錄音；可載入自己的音檔（不上傳）`);
 P();
 
 P('## 課程 / Lessons');

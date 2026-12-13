@@ -10,8 +10,8 @@ export const s1_02: Lesson = {
   minutes: 35,
   chapters: ['認識機器', '錄進來', '切開它', '變成節奏'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s1-01'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：功能名稱與規格數字',

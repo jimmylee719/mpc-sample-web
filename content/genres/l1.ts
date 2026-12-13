@@ -21,7 +21,7 @@ export const boomBap: Genre = {
   sources: [
     ...COMMON.sources,
     'Akai 官方影片《Getting Started with MPC Sample | Making a Hip Hop Beat》0:17–5:57：載入原廠 kit、量化錄鼓、Bank B 人聲切片、16 Levels 貝斯、Vinyl Emulator 與 Flex Beat',
-    '社群影片 Datsunn《MPC Sample + Free Sample Pack! (Making a Boom Bap Beat!)》2:49：94 BPM、4 小節序列（尚未驗證）',
+    '社群影片 Datsunn《MPC Sample + Free Sample Pack! (Making a Boom Bap Beat!)》2:49：94 BPM、4 小節序列（社群做法）',
   ],
   slug: 'boom-bap',
   title: 'Boom Bap 經典嘻哈',
@@ -31,7 +31,7 @@ export const boomBap: Genre = {
   intro: {
     body: 'Boom Bap 的名字就是聲音本身。Boom 是大鼓，Bap 是小鼓。速度不快，但每一下都很重。整首歌通常只有一段循環，靠切片的順序製造變化。',
   },
-  tempo: { bpmMin: 85, bpmMax: 95, grid: '1/16', note: 'Swing 稍微開一點，拍子拖一點才有味道。官方示範錄音時保持量化開啟，序列設成 4 小節。社群示範（Datsunn）用 94 BPM，尚未驗證。' },
+  tempo: { bpmMin: 85, bpmMax: 95, grid: '1/16', note: 'Swing 稍微開一點，拍子拖一點才有味道。官方示範錄音時保持量化開啟，序列設成 4 小節。社群做法：Datsunn 的示範用 94 BPM。' },
   padPlan: [
     { bank: 'A', pad: 'p1', role: 'Kick', source: '自錄或內建 kit' },
     { bank: 'A', pad: 'p2', role: 'Snare', source: '自錄或內建 kit' },

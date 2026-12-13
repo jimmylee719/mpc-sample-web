@@ -17,8 +17,8 @@ export const s1_01: Lesson = {
   minutes: 25,
   chapters: ['開機就有聲音', '換掉一個音色', '把序列排起來'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-09-20',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: [],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA) p.6 Playing Sounds：開機會自動載入示範專案；轉 MAIN VOLUME 調整內建喇叭、PHONES 或 AUDIO OUT 的音量；按 PLAY 播放起始專案的序列，播放時 pad 會隨著每個聲音亮起；按 STOP 停止，快速連按兩下 STOP 可停掉所有聲音',

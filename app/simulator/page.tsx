@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Simulator } from '@/components/sim/Simulator';
 import { withShare } from '@/content/site';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { breadcrumb } from '@/content/seo';
+import { breadcrumb, webApp } from '@/content/seo';
 
 export const metadata: Metadata = withShare({
   title: 'MPC Sample 網頁模擬器 — 不用機器也能練修剪與切片',
@@ -13,6 +13,22 @@ export const metadata: Metadata = withShare({
 export default function SimulatorPage() {
   return (
     <main className="mx-auto max-w-[1240px] px-[14px] pb-[60px] pt-[18px]">
+      <JsonLd
+        data={webApp({
+          name: 'MPC Sample 網頁模擬器',
+          description:
+            '在瀏覽器裡按 Akai MPC Sample 的面板練手順：按住 SHIFT 的組合鍵、轉 K1–K3 旋鈕修剪、Chop 三種切法、序列錄音。可載入自己的音檔，檔案不會上傳。',
+          path: '/simulator',
+          features: [
+            '按住 SHIFT 或 ERASE 再按第二顆鍵（手機用兩指）',
+            '旋鈕可繞圈拖、滑鼠滾輪轉',
+            'SAMPLE 修頭尾、Tune 變調、Filter',
+            'CHOP：Threshold、Regions 4/8/16、Manual',
+            'SEQ RECORD 即時錄音並量化到 1/16',
+            '載入自己的音檔練習（本機處理不上傳）',
+          ],
+        })}
+      />
       <JsonLd
         data={breadcrumb([
           { name: '首頁', path: '/' },

@@ -7,15 +7,16 @@ export const s4_04: Lesson = {
   index: 4,
   title: 'Knob FX 28 種導覽',
   outcome: '一份你自己的常用效果短名單',
-  minutes: 32,
+  minutes: 35,
   chapters: ['怎麼選效果', '七大類走一遍', '一次一個的取捨'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s4-01'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：Knob FX 共 28 種，K1–K3 與 SHIFT+K1–K3 各三個參數，可套用在任意數量的 pad 上',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Knob FX 共 28 種，K1–K3 與 SHIFT+K1–K3 各三個參數，可套用在任意數量的 pad 上',
     '分類方式為本站整理，官方手冊未分類',
+    '官方手冊 v1.4.0：Sample Mode 按住 SHIFT 按 B3 為 Flatten，把目前 pad 透過作用中的 Knob FX 印進樣本；Tail 欄位加尾巴；B3（Do It!）執行、B1（Cancel）取消',
     'Akai 官方影片《Getting Started with MPC Sample | Sidechain Effect using Pumper》0:07：在 Knob FX 選好效果，按下編碼器載入',
     'Akai 官方影片《Getting Started with MPC Sample | Using Effects》4:14：停下序列、進 SAMPLE、SHIFT + RESAMPLE、選 pad，把效果印進樣本，Knob FX 就空出來換下一個',
   ],
@@ -50,7 +51,7 @@ export const s4_04: Lesson = {
       note: {
         kind: 'tip',
         title: '光捲動還沒換',
-        body: '捲到某個效果只是選中，按下去才生效。社群影片提到用 + 鍵移動會直接載入，尚未驗證。',
+        body: '捲到某個效果只是選中，按下去才生效。手冊寫 −/＋ 也只是瀏覽。社群影片說 + 鍵會直接載入，與手冊不同，以手冊為準。',
       },
     },
     {
@@ -143,7 +144,7 @@ export const s4_04: Lesson = {
       note: {
         kind: 'tip',
         title: '怎麼關掉效果',
-        body: '官方影片只說把效果關掉。社群影片是進 FX SELECT 按 B3（Bypass），尚未驗證。',
+        body: '官方影片只說把效果關掉。手冊寫進 FX SELECT 按 B3（Bypass）。所有套用的 pad 都會略過 Knob FX，與社群影片相符。',
       },
     },
     {
@@ -156,14 +157,51 @@ export const s4_04: Lesson = {
     },
     {
       ch: 2,
+      say: '只想印<b>一顆 pad</b>，用 Flatten 更快。按 <b>SAMPLE</b>，敲那顆 pad 選中它。',
+      targets: ['sample', 'pads'],
+      screen: { t1: 'SAMPLE' },
+      hear: '那顆 pad 帶著 Knob FX 的聲音',
+      note: {
+        kind: 'tip',
+        title: '1.4.0 韌體的新功能',
+        body: '那顆 pad 要先在 FX SELECT 裡亮著，Knob FX 才印得進去。',
+      },
+    },
+    {
+      ch: 2,
+      say: '<b>按住 SHIFT 再按 B3</b>（Flatten）。這顆 pad 會透過目前的 Knob FX 重算一次。',
+      targets: ['b3'],
+      shift: true,
+      screen: { t1: 'FLATTEN', tabs: ['Cancel', '', 'Do It!'] },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '用 Tail 留尾巴',
+        body: '殘響、延遲這類效果，在 Tail 欄位多留一段尾巴，聲音才不會被切掉。',
+      },
+    },
+    {
+      ch: 2,
+      say: '按 <b>B3</b>（Do It!）執行，不想做就按 <b>B1</b> 取消。',
+      targets: ['b3', 'b1'],
+      screen: { t1: 'FLATTEN  DONE' },
+      hear: '樣本本身就帶著效果了',
+      note: {
+        kind: 'tip',
+        title: '可以一層一層疊',
+        body: '手冊的例子是小鼓先印上殘響，再換 Vinyl 效果套上去。印完就能換下一個效果。',
+      },
+    },
+    {
+      ch: 2,
       say: '<b>Knob FX 開著時，K1 到 K3 歸它管</b>。要調別的參數，得先讓旋鈕回去。',
       targets: ['k1', 'k2', 'k3'],
       screen: { t1: 'KNOB FX   ACTIVE' },
       hear: '—',
       note: {
         kind: 'warn',
-        title: '燈熄了不代表效果關了',
-        body: '社群做法是再按一次 KNOB FX 讓燈熄掉，旋鈕就回去了。但效果還在跑，要到 FX SELECT 才真的關，尚未驗證。',
+        title: '讓旋鈕回去（手冊這樣寫）',
+        body: '手冊寫再按一次 KNOB FX 就退出，旋鈕回去管別的。退出後效果還在不在跑，手冊沒寫，尚未驗證。要確定關掉，進 FX SELECT 按 B3。',
       },
     },
     {

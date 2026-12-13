@@ -87,9 +87,6 @@ export const module_s1: DigestModule = {
         { t: '5:10', text: '存專案時按住 SHIFT 打大寫，也能選存到記憶卡。', lesson: 's1-05', step: 16 },
         { t: '5:46', text: '按 SEQ RECORD 再按 PLAY 會先數拍，之後可以一路疊錄不必停。', lesson: 's1-02', step: 24 },
       ],
-      conflicts: [
-        '4:37 說 Song 可匯出成 audio mixdown。本站常見錯誤表把 Audio Mixdown 列為桌面軟體功能；本機 Song 頁的匯出音檔是官方示範過的，兩者名稱相同但不是同一件事，請主導者確認錯誤表措辭。',
-      ],
     },
 
     // ── 官方 · How to Update ─────────────────────────────
@@ -159,7 +156,7 @@ export const module_s1: DigestModule = {
       ],
       conflicts: [
         '14:18 把一種切法叫 transients。手冊的名稱是 Threshold，以手冊為準。',
-        '14:45、16:16 說按住 SHIFT 用 ENCODER 放大。本站依手冊寫 SHIFT 加 K1–K3 放大，ENCODER 的做法尚未驗證。',
+        '14:45、16:16 說按住 SHIFT 用 ENCODER 放大。手冊寫的是 SHIFT 加 K1–K3 放大，沒寫 ENCODER 能放大，尚未驗證。',
       ],
     },
 
@@ -186,6 +183,7 @@ export const module_s1: DigestModule = {
       points: [
         { t: '0:38', text: 'SHIFT 加 PAD 16 選 New Project 清空，從記憶卡載入素材。' },
         { t: '3:32', text: '把每顆 pad 想成一個容器，進 Chop 就是在編那顆裡的切片。' },
+        { t: '4:49', text: '每個樣本最多切 16 片，手冊也這樣寫。' },
         { t: '5:12', text: '鼓 loop 用 Threshold 切，再用 SHIFT 加 Extract 把好的放到空 pad。' },
         { t: '6:40', text: '沒有交換 pad 功能，用 SHIFT 加 ERASE（COPY）搬位置。' },
         { t: '7:18', text: 'Mix 頁降 hi-hat 音量，Envelope 頁縮短 Decay 讓鼓更緊。' },
@@ -199,7 +197,6 @@ export const module_s1: DigestModule = {
       conflicts: [
         '27:20 說可以把專案存成 .xpj。.xpj 是 MPC 桌面軟體的格式，本機手冊沒有這個選項，不要照做。',
         '5:12 說用 SHIFT 加「第一顆 Q-Link」放大。本機沒有 Q-Link，那是 K1。',
-        '4:49 說切片上限 16 片，這是社群說法，手冊未查證。',
       ],
     },
 
@@ -319,7 +316,7 @@ export const module_s1: DigestModule = {
   techniques: {
     id: 'video-s1',
     title: '從影片整理 · Season 1',
-    note: '這些技巧出自 Season 1 對照的官方與社群影片，依字幕整理。社群來源的尚未驗證。',
+    note: '這些技巧出自 Season 1 對照的官方與社群影片，依字幕整理。已對照手冊 v1.4.0 的標「已驗證」；其餘社群來源是社群做法，不是規則。',
     items: [
       {
         id: 's1v-note-repeat',
@@ -403,8 +400,8 @@ export const module_s1: DigestModule = {
         title: '把 hi-hat 設成同一個 Mute Group',
         when: '開鈸響太久，跟閉鈸疊在一起很亂。',
         how: '在 SAMPLE 模式按兩次 B2 到 Play 頁，把那幾顆 pad 的 Mute Group 設成同一個號碼。之後敲其中一顆，會把同組正在響的另一顆切掉。',
-        status: 'community',
-        source: '社群做法：Killa Vic《How to start a new beat from the Akai MPC SAMPLE》1:20。Mute Group 的位置對照官方影片《Editing Samples》1:39',
+        status: 'verified',
+        source: 'Akai 官方使用手冊 v1.4.0 (RevA)：B2 在 Tune 與 Play 之間循環，Play 頁 K2 為 Mute Group，同組最後彈的 pad 會停掉同組其他樣本（已與社群影片 Killa Vic《How to start a new beat from the Akai MPC SAMPLE》1:20 說法相符）',
         lesson: 's1-03',
       },
       {
@@ -419,9 +416,9 @@ export const module_s1: DigestModule = {
         id: 's1v-sd-eject',
         title: 'SD Card Access 結束前，先在電腦上退出記憶卡',
         when: '用 SD Card Access 把檔案搬到電腦之後。',
-        how: '傳完先在電腦上把那個磁碟退出，再回機器按 Exit。直接按 Exit 可能讓檔案沒寫完。',
-        status: 'community',
-        source: '社群做法：NervousCook$《MPC Sample EP-06 - Load & Save Projects》2:07，他說機器畫面也有提醒',
+        how: '傳完先在電腦上把那個磁碟安全退出，再回機器按 B1 離開 SD Card Access。',
+        status: 'verified',
+        source: 'Akai 官方使用手冊 v1.4.0 (RevA) Project > SD Card Access：先在電腦上安全退出，再按 B1 離開（已與社群影片 NervousCook$《MPC Sample EP-06 - Load & Save Projects》2:07 說法相符）',
         lesson: 's1-05',
       },
     ],

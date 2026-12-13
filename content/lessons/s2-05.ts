@@ -10,13 +10,14 @@ export const s2_05: Lesson = {
   minutes: 25,
   chapters: ['反過來砍', '殘留是正常的', '把殘留變成味道'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s2-04'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Sample 頁 Filter 的 Type 含 HPF2 與 HPF4；Knob FX 的 Vinyl Emulator 與 Tape Emulator 參數',
     'Akai 官方影片《Getting Started with MPC Sample | Load and Save Samples》0:55：選好樣本，SHIFT + COPY 再敲目的 pad，把樣本複製到另一顆',
-    '社群影片 The Crates Motel（其他 MPC 機型）：同一段素材拆成低通與高通兩份分開處理的老派手法，本機尚未驗證',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：SHIFT + ERASE 為 COPY；SHIFT + PAD 11 Resample 把目前序列錄成新樣本',
+    '社群做法：The Crates Motel（其他 MPC 機型）示範同一段素材拆成低通與高通兩份分開處理的老派手法，屬於做法而非機器規格',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
@@ -114,8 +115,8 @@ export const s2_05: Lesson = {
       hear: '兩顆一起敲，像原曲被拆成上下兩層',
       note: {
         kind: 'warn',
-        title: '社群做法，尚未驗證',
-        body: '這是老派嘻哈常見的分頻手法，社群在其他 MPC 上示範。兩邊截止點之間留一點空隙，中低頻比較不糊。',
+        title: '社群做法',
+        body: '這是老派嘻哈常見的分頻手法，社群影片在其他 MPC 上這樣做。兩邊截止點之間留一點空隙，中低頻比較不糊。',
       },
     },
     {

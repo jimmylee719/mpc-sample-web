@@ -10,16 +10,16 @@ export const s1_04: Lesson = {
   minutes: 25,
   chapters: ['為什麼先做', '更新前的準備', '更新中', '更新之後'],
   needsComputer: true,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s1-02'],
   sources: [
     'Akai 官方支援：MPC Sample Firmware Update（更新方式、Windows 10 例外、Update Mode 組合鍵）',
-    'Akai 官方使用手冊 v1.3.0 (RevA)',
+    'Akai 官方使用手冊 v1.4.0 (RevA) Setup > Firmware Updates：網址 mpc-sample.local，連不上改輸入 192.168.155.1；網頁會自動讀出目前韌體版本；更新到 v1.4 建議用 MPC Sample Desktop Updater，或下載更新檔用網頁的 Manual Firmware Upload；Windows 10 改用 akaipro.com/mpc-sample 下載頁的 MPC Sample Firmware Update 程式；也可用 inMusic Software Center；Project 選單只有 Load／Save／New／SD Card Access',
     'Akai 官方影片《Getting Started with MPC Sample | How to Update MPC Sample》0:10：先開機再接上附的 USB-C 線，到指定網址按 Update，會自動下載最新韌體並更新，完成後自動重開機',
   ],
   checkpoints: [
-    '機器已經更新到官方最新韌體',
+    '機器已經更新到官方最新韌體 1.4.0（2026-11-24）',
     '更新之前的專案已經先存過一次',
     '你知道只用官方韌體，不碰第三方韌體',
     '你知道自己的系統要走瀏覽器還是走桌面程式',
@@ -64,15 +64,15 @@ export const s1_04: Lesson = {
       note: {
         kind: 'warn',
         title: '尚未驗證',
-        body: '更新會不會影響既有專案，我們還沒實測。先存一次比較保險。',
+        body: '更新會不會影響既有專案，手冊沒寫，我們也還沒實測。先存一次比較保險。',
       },
     },
 
     // ── 第 3 段 · 更新中 ────────────────────────────────
     {
       ch: 2,
-      say: '<b>先開機</b>，再用 <b>USB-C</b> 接上電腦或手機。更新是<b>用瀏覽器</b>做的，不必裝軟體。',
-      targets: ['r_usb'],
+      say: '照手冊順序：先用 <b>USB-C</b> 接上電腦，<b>再開機</b>。更新是<b>用瀏覽器</b>做的，不必裝軟體。',
+      targets: ['r_usb', 'r_power'],
       screen: { t1: 'USB' },
       hear: '—',
       note: {
@@ -95,19 +95,19 @@ export const s1_04: Lesson = {
     },
     {
       ch: 2,
-      say: '在網頁上按 <b>Update</b>。它會自己下載最新韌體，再寫進機器。',
+      say: '在網頁上按 <b>Update</b>。它會自己下載最新韌體 1.4.0，再寫進機器。',
       targets: ['r_usb'],
       screen: { t1: 'UPDATING' },
       hear: '—',
       note: {
         kind: 'tip',
-        title: '官方示範就這麼短',
-        body: '官方影片的流程只有開機、接線、開網址、按 Update 四步。其餘交給機器。',
+        title: '更新到 1.4 的提醒',
+        body: '官方影片只示範開機、接線、開網址、按 Update 四步。手冊 v1.4.0 另外建議更新到 1.4 時改用桌面版 Updater。或先下載更新檔，再用網頁的 Manual Firmware Upload。裝了 inMusic Software Center 的話，也能用它檢查與套用更新。',
       },
     },
     {
       ch: 2,
-      say: 'Windows 10 是唯一的例外。要到官方下載頁抓 <b>MPC Sample Updater</b> 桌面程式。',
+      say: 'Windows 10 是唯一的例外。要到官網下載頁抓 <b>MPC Sample Firmware Update</b> 程式。',
       targets: ['r_usb'],
       screen: { t1: 'UPDATING' },
       hear: '—',
@@ -142,15 +142,14 @@ export const s1_04: Lesson = {
     },
     {
       ch: 3,
-      say: '回到 <b>PROJECT</b> 選單確認版本。本站所有課程以韌體 <b>1.3.0</b> 為基準。',
-      targets: ['p16'],
-      shift: true,
-      screen: { t1: 'PROJECT' },
+      say: '再接上電腦打開 <b>mpc-sample.local</b>，網頁會自動讀出目前版本。本站以韌體 <b>1.4.0</b> 為基準。',
+      targets: ['r_usb'],
+      screen: { t1: 'USB' },
       hear: '—',
       note: {
         kind: 'warn',
-        title: '尚未驗證',
-        body: '版本號顯示在哪個畫面，我們還沒實測。確認之後這一課會更新。',
+        title: '版本看更新網頁',
+        body: '手冊寫的是：更新網頁連上後會自動讀出目前韌體版本。手冊列的 Project 選單沒有版本頁。機器螢幕上能不能看版本，手冊沒寫，尚未驗證。',
       },
     },
     {

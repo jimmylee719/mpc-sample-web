@@ -10,13 +10,13 @@ export const s5_01: Lesson = {
   minutes: 20,
   chapters: ['製作與演出的差別', '準備什麼', '第一次上台的規模'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s3-08'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：Sequence Mode、Mute、Pad Bank 操作',
-    'Akai 官方使用手冊 v1.3.0 (RevA)：Play 頁 K2 為 Mute Group，值為 Off 或 1–16，同組最後被彈的 pad 會讓同組其他聲音停止',
-    '社群影片（尚未驗證）：Guitar Center《Demo and Overview with DIBIA$E》21:28 示範把演出用的長循環設同一個 Mute Group，22:36 一個專案放同速的多首 beat；Masta Kraft《How to Assign Pads on MPC for Finger Drumming》17:01 建議演出專案與製作專案分開',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Sequence Mode、Mute、Pad Bank 操作',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Play 頁 K2 為 Mute Group，值為 Off 或 1–16，同組最後被彈的 pad 會讓同組其他聲音停止',
+    '社群做法：Guitar Center《Demo and Overview with DIBIA$E》21:28 示範把演出用的長循環設同一個 Mute Group，22:36 一個專案放同速的多首 beat；Masta Kraft《How to Assign Pads on MPC for Finger Drumming》17:01 建議演出專案與製作專案分開',
     '演出建議為本站整理',
   ],
   checkpoints: [

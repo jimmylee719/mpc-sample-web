@@ -5,7 +5,7 @@ import type { DigestModule } from '@/types/digest';
  *
  * 曲風頁不是線性課程，所以這裡的 point 不填 lesson/step。
  * 官方影片的做法已改寫進對應配方卡的欄位（content/genres/*.ts），
- * 社群影片只以「社群做法，尚未驗證」的語氣放進配方卡或下方的延伸技巧。
+ * 社群影片只以「社群做法」的語氣放進配方卡或下方的延伸技巧；機器行為已對照手冊 v1.4.0，手冊沒寫的標「尚未驗證」。
  */
 export const module_genres: DigestModule = {
   digests: [
@@ -83,7 +83,7 @@ export const module_genres: DigestModule = {
         { t: '6:55', text: '最後把整段匯出留存。' },
       ],
       conflicts: [
-        '「邊錄邊切」是影片的說法，本站還沒查到手冊依據，尚未驗證。',
+        '「邊錄邊切」手冊 v1.4.0 有寫：Sample Record 錄音時可以再敲其他 pad 來切樣本，與影片說法相符。',
         '影片從手機上的取樣服務錄素材。能不能用要看該服務的授權，本站立場見 2-2 課。',
       ],
     },
@@ -128,8 +128,8 @@ export const module_genres: DigestModule = {
         { t: '27:08', text: '序列複製到 2–5 號，用 Step Edit 加 ERASE 清掉鼓做前奏，現場切換段落。' },
       ],
       conflicts: [
-        'Recall 長度：影片說約 25 秒。手冊規格表寫 30 秒、內文寫 25 秒，本站 1-5 課已記錄這個分歧。',
-        'Soft Clipper：影片說三顆旋鈕是 Drive、Shape、Mix。本站效果字典依手冊只列 K1 Drive，尚未核對，以手冊為準。',
+        'Recall 長度：影片說約 25 秒。手冊規格表寫 30 秒、內文寫 25 秒，本站採內文的 25 秒。',
+        'Soft Clipper：影片說三顆旋鈕是 Drive、Shape、Mix。手冊 v1.4.0 寫的正是 K1 Drive、K2 Shape、K3 Mix，與影片相符；本站效果字典已補齊。',
         'Swing：影片猜可以逐 pad 設定。本站 3-7 課依手冊寫 Q 與 Swing 是全域設定，以手冊為準。',
       ],
     },
@@ -161,7 +161,7 @@ export const module_genres: DigestModule = {
   techniques: {
     id: 'video-genres',
     title: '從影片整理 · 曲風',
-    note: '從曲風影片整理出來、不屬於單一課程主線的做法。官方影片依字幕整理；社群做法尚未驗證，動手前先自己試。',
+    note: '從曲風影片整理出來、不屬於單一課程主線的做法。官方影片依字幕整理；按鍵已對照手冊 v1.4.0，社群做法是個人習慣，動手前先自己試。',
     items: [
       {
         id: 'vg-copy-seq-sections',
@@ -185,54 +185,54 @@ export const module_genres: DigestModule = {
         id: 'vg-soft-clipper-all',
         title: 'Knob FX 套在全部 pad 上，當整體的推力',
         when: '整段聽起來太乾淨、不夠有力。',
-        how: '社群做法：SHIFT 加 KNOB FX 選 Soft Clipper，套用到全部 pad，Drive 只開一點。官方手冊說 Knob FX 可以指定 pad，但「當母帶用」是社群的用法。',
+        how: '社群做法：SHIFT 加 KNOB FX 選 Soft Clipper，按 B2 套用到全部 pad，K1 Drive 只開一點。手冊寫 Knob FX 可套指定 pad 或全部 pad；「當母帶用」是社群的用法。',
         status: 'community',
-        source: '社群影片 Datsunn《MPC SAMPLE = BOOM BAP MACHINE!》3:47、Sappo《How to Produce Jungle & Drum and Bass on MPC Sample》16:04，尚未驗證',
+        source: '社群影片 Datsunn《MPC SAMPLE = BOOM BAP MACHINE!》3:47、Sappo《How to Produce Jungle & Drum and Bass on MPC Sample》16:04（社群做法）；B2 All Pads 依官方手冊 v1.4.0 (RevA) p.52',
         lesson: 's4-04',
       },
       {
         id: 'vg-recall-after-fx',
         title: '先用效果處理單顆鼓，再用 Recall 把結果撈成新樣本',
         when: '想把效果「印」進單顆鼓，又不想排一整段 resample。',
-        how: '社群做法：Knob FX 開好效果，敲幾下那顆鼓。接著按住 SHIFT 加 SAMPLE REC（RECALL）撈回剛剛的聲音。再用 Trim 修乾淨，切出單顆來用。',
+        how: '社群做法：Knob FX 開好效果，敲幾下那顆鼓，再按住 SHIFT 加 SAMPLE REC（RECALL）撈回剛剛的聲音，用 Trim 修乾淨。效果會不會一起收進去手冊沒寫，尚未驗證。手冊另有直接的做法：SAMPLE 頁按 SHIFT 加 B3（Flatten），把 Knob FX 印進樣本。',
         status: 'community',
-        source: '社群影片 Sappo《How to Produce Jungle & Drum and Bass on MPC Sample》16:04，尚未驗證',
+        source: '社群影片 Sappo《How to Produce Jungle & Drum and Bass on MPC Sample》16:04；Recall 依官方手冊 v1.4.0 (RevA) p.24',
         lesson: 's3-02',
       },
       {
         id: 'vg-threshold-low',
         title: '切鼓 break 時把 Threshold 門檻調低',
         when: '切出來的片數太少，細小的 ghost note 都黏在別片裡。',
-        how: '社群做法：Chop 選 Threshold，把門檻往下調，細小的音頭也會被切開。片數變多之後，再挑要用的。',
-        status: 'community',
-        source: '社群影片 Sappo《How to Produce Jungle & Drum and Bass on MPC Sample》8:42，尚未驗證',
+        how: 'Chop 選 Threshold，按住 SHIFT 轉 K3 把門檻往下調。手冊寫門檻越高切出的片數越少，所以調低就能切開細小的音頭。片數變多之後，再挑要用的。',
+        status: 'verified',
+        source: '官方手冊 v1.4.0 (RevA) Chop Mode：SHIFT+K3 Threshold，「the higher the threshold, the fewer the resulting slices」（已與社群影片 Sappo 8:42 說法相符）',
         lesson: 's2-06',
       },
       {
         id: 'vg-even-chops',
         title: '鼓 break 切成等長片段，對拍與變化都比較容易',
         when: '整段 break 當循環一直對不準格子。',
-        how: '社群做法：把 break 切成等長的幾片，各放一顆 pad 重新敲進序列。對格子比較容易，也能隨時改順序做變化。',
+        how: '社群做法：Chop 的 K3 選 Regions 4、8 或 16，break 就會切成等長的幾片，各放一顆 pad 重新敲進序列。對格子比較容易，也能隨時改順序做變化。',
         status: 'community',
-        source: '社群影片 SPVIDZ《How I used the MPC SAMPLE to make my new Single》0:56，尚未驗證',
+        source: '社群影片 SPVIDZ《How I used the MPC SAMPLE to make my new Single》0:56（社群做法）；Regions 等分依官方手冊 v1.4.0 (RevA) Chop Mode',
         lesson: 's2-06',
       },
       {
         id: 'vg-mute-arrange',
         title: '用靜音抽掉再放回元素，跳出 8 小節循環',
         when: '整首一直卡在同一段循環，聽起來沒有段落。',
-        how: '社群做法：播放時把某一層靜音、過幾小節再放回來。用耳朵找出哪一層拿掉之後最好聽，那就是新段落。',
+        how: '社群做法：播放時按 MUTE 再敲 pad 把某一層靜音，過幾小節再放回來。手冊寫靜音不會刪掉序列裡的音。用耳朵找出哪一層拿掉之後最好聽，那就是新段落。',
         status: 'community',
-        source: '社群影片 Datsunn《MPC Sample + Free Sample Pack! (Making a Boom Bap Beat!)》6:38，尚未驗證',
+        source: '社群影片 Datsunn《MPC Sample + Free Sample Pack! (Making a Boom Bap Beat!)》6:38（社群做法）；MUTE 依官方手冊 v1.4.0 (RevA)',
         lesson: 's5-03',
       },
       {
         id: 'vg-live-seq-switch',
         title: '錄整首時現場切換序列，邊聽邊決定結構',
         when: 'Song Mode 排好的順序聽起來太死板。',
-        how: '社群做法：把段落做成不同序列，錄音時即時敲序列 pad 切換。新序列會等目前這一輪播完才接上。',
-        status: 'community',
-        source: '社群影片 SPVIDZ《How I used the MPC SAMPLE to make my new Single》8:24、Sappo 27:08，尚未驗證',
+        how: '把段落做成不同序列，播放中敲另一顆序列 pad 排隊，它會閃綠燈，等目前這段播完才接上。錄整首時就這樣即時切換段落。',
+        status: 'verified',
+        source: '官方手冊 v1.4.0 (RevA) Sequence Mode：「The pad for the queued sequence flashes bright green until the end of the current sequence」（已與社群影片 SPVIDZ 8:24、Sappo 27:08 說法相符）',
         lesson: 's5-02',
       },
     ],

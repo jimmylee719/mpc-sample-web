@@ -10,8 +10,8 @@ export const s4_06: Lesson = {
   minutes: 24,
   chapters: ['四台經典取樣機', '黑膠與卡帶', '疊起來會太髒'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s4-04'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Vintage Emulator 的 K1 Type 為 MPC3000、MPC60、SP1200、SP1200Ring；Vinyl Emulator 的 Tone／Crackle／Pitch；Tape Emulator 的 Wow／Noise／Pitch',

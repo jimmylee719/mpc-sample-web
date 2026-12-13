@@ -20,9 +20,9 @@ export const troubles: TroubleEntry[] = [
   {
     id: 'no-sound-mic',
     symptom: '選了麥克風之後，內建喇叭就沒聲音了',
-    cause: '不是故障。選 Mic 當錄音來源時，機器會自動關掉喇叭。',
+    cause: '不是故障。來源選 Mic、Monitor 設 On 或 Auto 時，機器會自動關掉喇叭。',
     fix: '這是防止回授的設計。要監聽請插耳機。',
-    source: '官方手冊 v1.3.0 (RevA)：喇叭在接上耳機或 1/4" 輸出時會自動停用',
+    source: '官方手冊 v1.4.0 (RevA) p.38：選內建麥克風為來源且 Monitor 為 On 或 Auto 時喇叭停用；p.18：用內建麥克風錄音時喇叭自動停用以防回授',
   },
   {
     id: 'fader-no-response',
@@ -30,7 +30,7 @@ export const troubles: TroubleEntry[] = [
     cause: '推桿的 Fader Takeover 預設是 Pickup。位置沒對上之前，它真的不會動。',
     fix: '把推桿慢慢推到跟螢幕上的值同一個位置，對上就接手了。不想每次都這樣，可以到 MIDI Config 把 Fader Takeover 改成 Instant。',
     source:
-      '官方手冊 v1.3.0 (RevA) p.61：「Pickup: Parameters are not editable until the hardware control position matches the parameter position. This is the default behavior for Fader Takeover.」',
+      '官方手冊 v1.4.0 (RevA) p.62：「Pickup: Parameters are not editable until the hardware control position matches the parameter position. This is the default behavior for Fader Takeover.」',
   },
   {
     id: 'knob-scaled-feel',
@@ -39,35 +39,35 @@ export const troubles: TroubleEntry[] = [
       '這是正常的。K1–K3 預設是 Scaled：值會往你轉的方向走，但速率經過縮放，目的是讓兩邊最後合在一起。',
     fix: '繼續轉，值會逐漸追上旋鈕的實際位置。想要一轉就跳到底，到 MIDI Config 把 Parameter Takeover 改成 Instant。',
     source:
-      '官方手冊 v1.3.0 (RevA) p.61：「Scaled: … This is the default behavior for Parameter Takeover and Knob FX Takeover.」',
+      '官方手冊 v1.4.0 (RevA) p.62：「Scaled: … This is the default behavior for Parameter Takeover and Knob FX Takeover.」',
   },
   {
     id: 'takeover-where',
     symptom: '想改 Takeover 行為，但找不到設定在哪',
     cause: '它不在 Fader 選單裡，而是在 MIDI Config。位置不直覺。',
     fix: '按住 SHIFT 再按 PAD 8 打開 MIDI Config，用 ENCODER 往下捲，會看到 Parameter、Knob FX、Fader 三組 Takeover。',
-    source: '官方手冊 v1.3.0 (RevA) p.60–61：Takeover 設定列於 MIDI Configuration 選單',
+    source: '官方手冊 v1.4.0 (RevA) p.61–62：Takeover 設定列於 MIDI Configuration 選單',
   },
   {
     id: 'cant-undo-chop',
     symptom: '切片切壞了，按 UNDO 救不回來',
     cause: '切片編輯不支援復原。',
     fix: '動手切之前先存一次專案。這是唯一的保險。',
-    source: '本站 1-2 課程警示',
+    source: '官方手冊 v1.4.0 (RevA)：「Editing slices also cannot be undone or redone using the UNDO/REDO functions.」',
   },
   {
     id: 'pad-fx-single-pad',
     symptom: '想只對一顆 pad 加效果，但 Pad FX 整段都變了',
     cause: 'Pad FX 是套用在整段序列上的，不能只套一顆。',
     fix: '要指定單一 pad，改用 Knob FX。',
-    source: '官方手冊 v1.3.0 (RevA)：Effects Routes 為 Main Output、Input、Per-Pad；Per-Pad 屬於 Knob FX',
+    source: '官方手冊 v1.4.0 (RevA)：Effects Routes 為 Main Output、Input、Per-Pad；Per-Pad 屬於 Knob FX',
   },
   {
     id: 'computer-cant-see',
     symptom: '用 USB-C 接電腦，電腦看不到機器',
     cause: '有些 USB-C 線只有電源腳位，不能傳資料。',
     fix: '換一條確定能傳資料的 USB-C 線。盒裝內附的那條可以。',
-    source: '官方手冊 v1.3.0 (RevA)：盒裝含 USB-C 線',
+    source: '官方手冊 v1.4.0 (RevA) Box Contents：MPC Sample、USB-C 線、Quickstart Guide',
   },
   {
     id: 'update-windows10',
@@ -81,7 +81,7 @@ export const troubles: TroubleEntry[] = [
     symptom: '做完的歌不知道怎麼拿到電腦上',
     cause: '傳檔要透過 Project 選單的 SD Card Access，而 microSD 卡不含在盒裝內。',
     fix: '先在 Song 頁匯出成音檔，再插上 microSD 卡走 SD Card Access。',
-    source: '官方手冊 v1.3.0 (RevA)：SD Card Access 說明「microSD card (not included)」',
+    source: '官方手冊 v1.4.0 (RevA)：SD Card Access 說明「microSD card (not included)」',
   },
   {
     id: 'turntable-too-quiet',
@@ -89,7 +89,7 @@ export const troubles: TroubleEntry[] = [
     cause: '唱盤輸出的是 phono 訊號，電平遠低於線路電平，而且頻率響應還沒被還原。',
     fix: '中間要接唱頭放大器，或改用內建放大器的唱盤。先進混音器再拉線進來也可以。',
     source:
-      'Akai 官方使用手冊 v1.3.0 (RevA)：AUDIO IN 為 2 個 1/4" TRS 輸入，規格寫明 Mic/Line-Level，適用麥克風、樂器、混音器、合成器、鼓機。唱盤的 phono 訊號比這兩種都低',
+      'Akai 官方使用手冊 v1.4.0 (RevA)：AUDIO IN 為 2 個 1/4" TRS 輸入，規格寫明 Mic/Line-Level，適用麥克風、樂器、混音器、合成器、鼓機。唱盤的 phono 訊號比這兩種都低',
   },
   {
     id: 'no-card-no-transfer',
@@ -97,7 +97,7 @@ export const troubles: TroubleEntry[] = [
     cause: '傳檔掛載到電腦上的是 microSD 卡，不是內建的 8 GB 儲存。沒有卡就沒有東西可以掛。',
     fix: '長遠的解法是買一張 microSD 卡，存專案時目的地選記憶卡，再走 SD Card Access。今天就要拿到整首歌：用 USB-C 接電腦，在電腦上錄機器播出來的聲音，做法在 3-10 第 3 段。',
     source:
-      'Akai 官方使用手冊 v1.3.0 (RevA)：SD Card Access 存取「插在卡槽裡的 microSD（不含在盒裝內）」，且「The microSD card will mount as an external drive on your computer」；背板 USB-C 可接電腦「to send and receive audio and MIDI」',
+      'Akai 官方使用手冊 v1.4.0 (RevA)：SD Card Access 存取「插在卡槽裡的 microSD（不含在盒裝內）」，且「The microSD card will mount as an external drive on your computer」；背板 USB-C 可接電腦「to send and receive audio and MIDI」',
   },
   {
     id: 'midi-adapter-missing',
@@ -105,20 +105,20 @@ export const troubles: TroubleEntry[] = [
     cause: '轉接線本來就沒有附。',
     fix: '自己買一條 1/8" TRS Type A 轉五針 MIDI DIN 的轉接線。認明 Type A，Type B 接上不會壞但不會動。',
     source:
-      'Akai 官方使用手冊 v1.3.0 (RevA)：「1/8" TRS (Type A) to 5-Pin MIDI DIN connectors (not included)」',
+      'Akai 官方使用手冊 v1.4.0 (RevA)：「1/8" TRS (Type A) to 5-Pin MIDI DIN connectors (not included)」',
   },
   {
     id: 'automation-stuck',
     symptom: '某顆 pad 的參數會自己亂動，關不掉',
     cause: '那顆 pad 上錄了自動化。',
     fix: '選中該 pad，按住 ERASE 並移動那個參數的旋鈕或推桿，畫面出現確認後按 B3。',
-    source: '官方手冊 v1.3.0 (RevA)：清除自動化的步驟',
+    source: '官方手冊 v1.4.0 (RevA)：清除自動化的步驟',
   },
   {
     id: 'all-sound-stuck',
     symptom: '有聲音卡住不停，關不掉',
     cause: '可能有 pad 停在持續發聲狀態。',
     fix: '快速連按兩下 STOP，所有聲音會立刻消失。',
-    source: '本站 1-2 課程',
+    source: '官方手冊 v1.4.0 (RevA)：「If you want to stop all sounds at once, quickly double-press the STOP button.」',
   },
 ];

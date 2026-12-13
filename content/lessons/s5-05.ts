@@ -10,12 +10,12 @@ export const s5_05: Lesson = {
   minutes: 20,
   chapters: ['濾波推上去', 'Flex Beat 過門', '轉場序列'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s5-03', 's4-03'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：Pad FX 的 Latch、Flex Beat 的 One Shot 與 Quantize、Knob FX 濾波參數',
-    '社群影片（尚未驗證）：Analog Kitchen《How To Transition Between Tracks And Sequences On A Live Set》3:05–5:46 把一首拆成八段序列、最後一段專門轉場（MPC Live）；RAUL《Akai MPC LIVE - Finger Drumming Basics》8:06 用 crash 與反轉 crash 換段（MPC Live）',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Pad FX 的 Latch、Flex Beat 的 One Shot 與 Quantize、Knob FX 濾波參數',
+    '社群做法：Analog Kitchen《How To Transition Between Tracks And Sequences On A Live Set》3:05–5:46 把一首拆成八段序列、最後一段專門轉場（MPC Live）；RAUL《Akai MPC LIVE - Finger Drumming Basics》8:06 用 crash 與反轉 crash 換段（MPC Live）',
     '轉場手法為本站整理',
   ],
   checkpoints: [

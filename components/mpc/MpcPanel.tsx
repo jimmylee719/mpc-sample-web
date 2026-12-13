@@ -30,6 +30,8 @@ export interface MpcPanelProps {
   screenNode?: React.ReactNode;
   /** 模擬器用：目前被按住或點亮的控制項（例如正在播放的 pad） */
   lit?: ReadonlySet<string>;
+  /** 模擬器用：旋鈕指針角度（度，-135 到 135，0 = 正上方） */
+  knobAngles?: Partial<Record<string, number>>;
 }
 
 /** 按法的先後順序：SHIFT 先按住，其餘照 targets 寫的順序，16 顆 pad 算同一下 */
@@ -49,6 +51,7 @@ export function MpcPanel({
   onControl,
   lit,
   screenNode,
+  knobAngles,
 }: MpcPanelProps) {
   const isRear = view === 'rear' || (view === 'auto' && needsRearView(targets));
   const layout: PanelLayout = isRear ? REAR_PANEL : FRONT_PANEL;
@@ -121,7 +124,16 @@ export function MpcPanel({
               : {})}
           >
             {renderShape(c.halo, `${c.id}-halo`)}
-            {c.parts.map((p, i) => renderShape(p, `${c.id}-${i}`))}
+            {knobAngles?.[c.id] !== undefined && c.halo.s === 'circle' ? (
+              <>
+                <g transform={`rotate(${knobAngles[c.id]} ${c.halo.cx} ${c.halo.cy})`}>
+                  {c.parts.filter((p) => p.s !== 'text').map((p, i) => renderShape(p, `${c.id}-r${i}`))}
+                </g>
+                {c.parts.filter((p) => p.s === 'text').map((p, i) => renderShape(p, `${c.id}-t${i}`))}
+              </>
+            ) : (
+              c.parts.map((p, i) => renderShape(p, `${c.id}-${i}`))
+            )}
           </g>
         );
       })}

@@ -10,14 +10,14 @@ export const s2_06: Lesson = {
   minutes: 35,
   chapters: ['先存檔', 'Threshold 自動切', 'Regions 平均切', 'Manual 手動切', '切完之後'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s2-03'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Chop 頁 K3 為 Chop Type，含 Threshold／Regions 4、8、16／Manual；SHIFT+K3 調 Threshold 值 0–100%，值越高切片越少；Manual 模式敲 PAD 1 開始並加入起點，每個樣本最多 16 個切片；編輯切片會自動把 Chop Type 設成 Manual 且無法復原',
     'Akai 官方影片《Getting Started with MPC Sample | Using Chop Mode》0:44：五種切法；2:08：切片模式可改整組 Tune；2:18：濾波可套在切片上；2:58：關掉 Chop 回到原始樣本',
     'Akai 官方影片《Getting Started with MPC Sample | Chopping Drum Breaks and Loops》1:20：關掉 Chop 回原樣，再開切片回來；1:51：Manual 即時敲 pad 下切點',
-    '社群影片 NervousCook$《EP-39》：切片起訖點連動，尚未驗證',
+    '社群影片 NervousCook$《EP-39》：切片起訖點連動。手冊 v1.4.0 只寫 K1／K2 調切片起點與終點，沒寫兩塊之間是否連動，尚未驗證',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
@@ -141,7 +141,7 @@ export const s2_06: Lesson = {
       note: {
         kind: 'tip',
         title: '改切點的兩個特性',
-        body: '只要動手改過切點，Chop Type 就會自動變成 Manual。社群影片另外提到，前一塊的終點就是下一塊的起點，兩者連動，尚未驗證。',
+        body: '只要動手改過切點，Chop Type 就會自動變成 Manual。社群影片另外提到，前一塊的終點就是下一塊的起點，兩者連動。手冊沒寫這一點，尚未驗證。',
       },
     },
     {

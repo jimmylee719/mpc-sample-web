@@ -10,11 +10,12 @@ export const s1_05: Lesson = {
   minutes: 25,
   chapters: ['專案裝了什麼', '背景存檔不是備份', '記憶卡', '命名習慣'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s1-02'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：容量規格、Project 選單、SD Card Access、Song 匯出',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Recall 內文寫 25 秒（規格表寫 30 秒，本站採內文）；Sequence Recall 撈回最後一圈的事件；命名畫面 −/+ 移動、B1 Cancel、B3 Do It!（已與社群影片說法相符）',
     '操作流程為實機實測後自行撰寫',
     'Akai 官方影片《Getting Started with MPC Sample | Load and Save Projects》0:04：SHIFT + PAD 16 開 Project；載入專案會蓋掉記憶體裡的一切含序列；只載入鼓組會換掉聲音但保留序列；New Project 給你空白專案',
     'Akai 官方影片《Getting Started with MPC Sample | Using the Sequencer》5:10：存專案時按住 SHIFT 打大寫、放開打小寫，可選內建或外接記憶卡',
@@ -123,21 +124,21 @@ export const s1_05: Lesson = {
       hear: '—',
       note: {
         kind: 'warn',
-        title: '尚未驗證',
-        body: '手冊規格表寫 30 秒，內文兩處寫 25 秒。官方 Recall 影片與 Akai 示範者都說 25 秒。實機確認前不寫死。',
+        title: '撈回最近 25 秒',
+        body: '手冊內文兩處都寫撈回最近 25 秒，官方 Recall 影片也這麼說。規格表另寫 30 秒，本站採內文的 25 秒。',
       },
     },
     {
       ch: 1,
-      say: '<b>按住 SHIFT 再按 SEQ RECORD</b> 也是 RECALL。這次撈回的是你剛剛敲過的 pad，直接變成一段序列。',
+      say: '<b>按住 SHIFT 再按 SEQ RECORD</b> 也是 RECALL。它撈回序列播放時最後一圈敲的 pad，寫進序列。',
       targets: ['qrec'],
       shift: true,
       screen: { t1: 'RECALL → SEQ' },
       hear: '—',
       note: {
         kind: 'tip',
-        title: '社群做法，尚未驗證',
-        body: '社群教學實測，它不會幫你算速度。開著節拍器跟著敲，撈回來的序列才對得上。',
+        title: '社群做法：開節拍器跟著敲',
+        body: '手冊寫它撈的是序列播放中最後一圈的事件。社群教學的做法是開著節拍器跟著敲，撈回來才對得上拍子。',
       },
     },
 
@@ -158,7 +159,7 @@ export const s1_05: Lesson = {
       note: {
         kind: 'warn',
         title: '尚未驗證',
-        body: 'microSD 的容量上限與檔案系統格式，官方手冊與 FAQ 都沒寫。買大容量卡前先問官方。',
+        body: 'microSD 的容量上限與檔案系統格式，手冊 v1.4.0 與 FAQ 都沒寫。買大容量卡前先問官方。',
       },
     },
     {
@@ -178,7 +179,7 @@ export const s1_05: Lesson = {
       note: {
         kind: 'warn',
         title: '尚未驗證',
-        body: '沒插卡能不能取出作品，官方手冊兩處說法不一致。這是我們最想確認的一項。',
+        body: '沒插卡能不能把作品傳到電腦，手冊沒寫清楚。一處說 SD Card Access 用的是 microSD 卡。另一處卻寫成「內部 microSD 儲存」。這是我們最想確認的一項。',
       },
     },
 
@@ -206,8 +207,8 @@ export const s1_05: Lesson = {
       hear: '—',
       note: {
         kind: 'tip',
-        title: '社群做法，尚未驗證',
-        body: '游標用加減鍵移動，是社群教學的示範。官方影片沒有講到這一點。',
+        title: '手冊這樣寫',
+        body: '手冊寫命名畫面用 − / + 在字元之間移動，跟社群教學的示範相符。',
       },
     },
     {
@@ -220,9 +221,9 @@ export const s1_05: Lesson = {
     },
     {
       ch: 3,
-      say: '存檔位置選內建或記憶卡，再按螢幕上的 <b>DO IT</b>。它在上排三格裡，看螢幕對位置。',
-      targets: ['b1', 'b2', 'b3'],
-      screen: { t1: 'SAVE  0808_KICK_LOOP_V2', tabs: ['Erase', 'Cancel', 'Do It'], bots: ['', '', ''] },
+      say: '存檔位置選內建或記憶卡，再按 <b>B3</b>（Do It!）開始存。按 <b>B1</b> 是取消。',
+      targets: ['b3'],
+      screen: { t1: 'SAVE  0808_KICK_LOOP_V2', tabs: ['Cancel', 'Erase', 'Do It'], bots: ['', '', ''] },
       hear: '—',
       note: {
         kind: 'win',

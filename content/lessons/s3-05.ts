@@ -10,8 +10,8 @@ export const s3_05: Lesson = {
   minutes: 22,
   chapters: ['它跟 resample 差在哪', '怎麼設', '兩個限制', '實戰：疊一顆大鼓'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s3-02'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Play 頁 SHIFT + K2 設定 Pad Link，數值 Off 或 1–16，限同一個 Pad Bank',

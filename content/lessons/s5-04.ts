@@ -10,12 +10,12 @@ export const s5_04: Lesson = {
   minutes: 20,
   chapters: ['手指怎麼放', 'Note Repeat 是拐杖', '四週練習表'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s5-01'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：NOTE REPEAT 按一下啟用、長按為暫時啟用、用 B1–B3 選時值、啟用中按住 SHIFT 顯示三連音時值',
-    '社群影片（尚未驗證）：T.J. Guardino《weird approach to finger drumming with MPC Sample》0:08 把鼓排成右側一直列；RAUL《Akai MPC LIVE - Finger Drumming Basics》5:33 建議新手先練大鼓一、三拍與小鼓二、四拍（MPC Live）',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：NOTE REPEAT 按一下啟用、長按為暫時啟用、用 B1–B3 選時值、啟用中按住 SHIFT 顯示三連音時值',
+    '社群做法：T.J. Guardino《weird approach to finger drumming with MPC Sample》0:08 把鼓排成右側一直列；RAUL《Akai MPC LIVE - Finger Drumming Basics》5:33 建議新手先練大鼓一、三拍與小鼓二、四拍（MPC Live）',
     '練習方法為本站整理',
   ],
   checkpoints: [

@@ -95,7 +95,7 @@ export default function HomePage() {
           </p>
 
           <p className="label-mono mt-5 text-[#6B7178]">
-            事實基準 · AKAI 官方手冊 V1.3.0 REVA ·{' '}
+            事實基準 · AKAI 官方手冊 V1.4.0 REVA ·{' '}
             <Link href="/reference/firmware#releases" className="underline hover:text-white">
               最新韌體 {LATEST_FIRMWARE}（{LATEST_FIRMWARE_DATE}）
             </Link>

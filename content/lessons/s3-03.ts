@@ -10,8 +10,8 @@ export const s3_03: Lesson = {
   minutes: 22,
   chapters: ['為什麼要先規劃', '四個區塊的配額', '寫成表', '照表放上 pad'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s3-02'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：每專案 16 樣本乘以 8 個 Bank',

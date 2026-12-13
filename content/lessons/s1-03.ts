@@ -10,8 +10,8 @@ export const s1_03: Lesson = {
   minutes: 30,
   chapters: ['三種顏色', '紅字的世界', '旋鈕的脾氣', '螢幕在教你'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s1-02'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：按鍵名稱與第二功能',
@@ -96,7 +96,7 @@ export const s1_03: Lesson = {
       note: {
         kind: 'warn',
         title: '尚未驗證',
-        body: '手冊規格寫「3 瓦內建喇叭」，用的是單數。是不是單聲道，官方沒有明寫。',
+        body: '手冊規格寫「3 瓦內建喇叭」，用的是單數。是不是單聲道，手冊沒寫。',
       },
     },
     {

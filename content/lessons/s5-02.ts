@@ -10,13 +10,14 @@ export const s5_02: Lesson = {
   minutes: 28,
   chapters: ['亮暗就是地圖', '複製出段落', '切換序列', 'Bank 的記憶法'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s5-01'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：Sequence Mode 中有內容的 pad 亮、空的暗；播放中按另一顆 pad 會閃亮綠代表排隊，等目前序列結束才切換；PAD BANK 按一下循環 A–H，按住它再按 PADS 1–8 可直接跳到該 Bank，目前 Bank 顯示在 MAIN VOLUME 旁',
-    'Akai 官方使用手冊 v1.3.0 (RevA)：COPY（SHIFT + ERASE）以目前選取的 pad 為來源，可複製樣本或序列；按住 SHIFT 與 COPY 不放點選目的地 pad（變紅，再點取消），放開兩鍵完成',
-    '社群影片（尚未驗證）：NervousCook$《EP-17 Sequence Settings》0:26 與 Tubedigga《MPC SAMPLE FULL TUTORIAL》16:02 示範 BPM 可切成全部序列共用；NervousCook$《EP-19 Editing A Sequence》1:24 與 Tubedigga 44:14 示範用 COPY 複製序列做出主歌與副歌',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Sequence Mode 中有內容的 pad 亮、空的暗；播放中按另一顆 pad 會閃亮綠代表排隊，等目前序列結束才切換；PAD BANK 按一下循環 A–H，按住它再按 PADS 1–8 可直接跳到該 Bank，目前 Bank 顯示在 MAIN VOLUME 旁',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：COPY（SHIFT + ERASE）以目前選取的 pad 為來源，可複製樣本或序列；按住 SHIFT 與 COPY 不放點選目的地 pad（變紅，再點取消），放開兩鍵完成',
+    '官方使用手冊 v1.4.0：序列頁 B2 切換 SEQ／GBL，GBL 時所有序列共用同一個 BPM；錄音預備時按住 ERASE 再按 pad 清掉該 pad 所有錄音事件（已與社群影片 NervousCook$《EP-17 Sequence Settings》0:26、Tubedigga《MPC SAMPLE FULL TUTORIAL》16:02 相符）',
+    '社群做法：NervousCook$《EP-19 Editing A Sequence》1:24 與 Tubedigga 44:14 示範用 COPY 複製序列做出主歌與副歌',
     '演出配置建議為本站整理',
   ],
   checkpoints: [
@@ -30,12 +31,12 @@ export const s5_02: Lesson = {
       ch: 0,
       say: '按 <b>SEQ</b> 進 Sequence Mode。現在 pad 不發聲，是用來選段落的。',
       targets: ['seq'],
-      screen: { t1: 'SEQ 01', tabs: ['Seq', 'BPM', 'Rec Q'] },
+      screen: { t1: 'SEQ 01', tabs: ['BPM', 'SEQ', 'Rec Q'] },
       hear: '—',
       note: {
         kind: 'tip',
-        title: '社群做法：整場用同一個速度',
-        body: '兩支社群影片示範把 BPM 切成 Global，所有序列共用一個速度。官方說明本站尚未核對，先自己試。',
+        title: '整場用同一個速度（手冊這樣寫）',
+        body: '手冊寫序列頁按 B2 可在 SEQ 與 GBL 間切換。GBL 時所有序列共用一個速度，與社群影片相符。',
       },
     },
     {
@@ -93,8 +94,8 @@ export const s5_02: Lesson = {
       hear: '同一段骨架，少了一層',
       note: {
         kind: 'tip',
-        title: '社群做法：整個聲部一次刪掉',
-        body: '要刪音可以用 3-7 課的 Step Edit。社群影片另示範錄音中按住 ERASE 再敲 pad，整個聲部一次刪掉。這招尚未驗證，先在副本上試。',
+        title: '整個聲部一次刪掉（手冊這樣寫）',
+        body: '要刪音可以用 3-7 課的 Step Edit。手冊寫錄音預備中按住 ERASE 再按 pad，會清掉那顆 pad 所有錄過的音。先在副本上試。',
       },
     },
     {

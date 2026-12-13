@@ -10,13 +10,13 @@ export const s4_07: Lesson = {
   minutes: 23,
   chapters: ['先說做不到什麼', '做得到的三件事', '什麼時候該收手'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s4-05'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：Knob FX 的 Limiter 與 Bus Compressor、Sample 頁的 Filter 功能、四個效果引擎清單',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Knob FX 的 Limiter 與 Bus Compressor、Sample 頁的 Filter 功能、四個效果引擎清單',
     '取捨建議為本站整理，不是官方說法',
-    '社群影片 NervousCook$《EP-12 - Sample Mix》與《EP-04 - Audio Out》、loopop《Does it BEAT the Competition?》9:25：音量平衡與監聽方式，尚未驗證',
+    '官方使用手冊 v1.4.0：Mix 頁 K1 Volume、K3 Pan、SHIFT+K2 Kit Volume；PHONES 或 AUDIO OUT 有接東西時喇叭不出聲（已與社群影片 NervousCook$《EP-12 - Sample Mix》《EP-04 - Audio Out》、loopop《Does it BEAT the Competition?》9:25 的說法相符）',
   ],
   checkpoints: [
     '你知道這台沒有專用的母帶等化器',
@@ -59,8 +59,8 @@ export const s4_07: Lesson = {
       hear: '各層音量變平衡',
       note: {
         kind: 'tip',
-        title: '社群的做法',
-        body: '社群教學在 Mix 頁用 K1 調音量、K3 調左右，推桿也能調音量。按住 SHIFT 可調整個 kit，尚未驗證。',
+        title: '手冊這樣寫',
+        body: 'Sample 頁的 Mix 用 K1 調音量、K3 調左右，推桿預設也是調音量。整個 kit 要按住 SHIFT 轉 K2。',
       },
     },
     {
@@ -117,7 +117,7 @@ export const s4_07: Lesson = {
       note: {
         kind: 'tip',
         title: '插上之後喇叭會停',
-        body: '社群教學指出插上耳機或主輸出後，機身喇叭就不出聲，VOL 改管輸出音量。尚未驗證。',
+        body: '手冊寫 PHONES 或 AUDIO OUT 有接東西時，機身喇叭就不出聲。MAIN VOLUME 同時管喇叭、耳機與主輸出。',
       },
     },
     {

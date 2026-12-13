@@ -16,10 +16,33 @@ import { withShare } from '@/content/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumb, faqPage } from '@/content/seo';
 
+const latest = firmwareReleases[0]!;
+/** 答案引擎最常被問的四題，頁面上「快速回答」區塊顯示同一份內容 */
+const QUICK = [
+  {
+    question: 'MPC Sample 最新的韌體是哪一版？',
+    answer: `${LATEST_FIRMWARE}，Akai 在 ${LATEST_FIRMWARE_DATE} 發布，同時發布使用手冊 ${MANUAL_REVISION}。`,
+  },
+  {
+    question: `MPC Sample ${LATEST_FIRMWARE} 新增了什麼？`,
+    answer: latest.added.map((f) => f.name).join('、') + '。',
+  },
+  {
+    question: 'MPC Sample 怎麼更新韌體？',
+    answer:
+      '用隨附的 USB-C 線接電腦並開機，瀏覽器打開 mpc-sample.local（連不上就輸入 192.168.155.1），網頁會自動檢查版本並引導更新。官方建議 1.4 用 MPC Sample Desktop Updater，或下載更新檔後在網頁的 Manual Firmware Upload 上傳；Windows 10 請改用官網的 Firmware Update 程式。',
+  },
+  {
+    question: '更新韌體會不會讓舊專案不能用？',
+    answer:
+      '官方沒有寫會影響既有專案，但也沒保證。更新前先按 SHIFT + PAD 16 存檔，重要專案用 SD Card Access 複製一份到電腦。',
+  },
+];
+
 export const metadata: Metadata = withShare({
-  title: '韌體對照 — Akai 取樣機',
+  title: 'MPC Sample 韌體版本與更新內容 — 最新版、發行日期、怎麼更新',
   description:
-    'MPC Sample 的事實查核基準：依據的韌體與官方手冊版本、每一課的查核日期，以及本站公開列出的尚未驗證項目與已查清疑問的依據。',
+    `MPC Sample 最新韌體是 ${LATEST_FIRMWARE}（${LATEST_FIRMWARE_DATE}）。各版本新增功能與按法、更新方式，以及本站依據的官方手冊版本、尚未驗證項目與已查清疑問的依據。`,
 });
 
 export default function Page() {
@@ -32,6 +55,7 @@ export default function Page() {
       */}
       <JsonLd
         data={faqPage([
+          ...QUICK,
           ...resolvedQuestions.map((q) => ({
             question: `MPC Sample：${q.question}`,
             answer: `${q.answer}（依據：${q.evidence}）`,
@@ -59,14 +83,33 @@ export default function Page() {
           本站的事實從哪裡來、哪些還沒驗證。看到「尚未驗證」就代表還沒實測，不要當成定論。
         </p>
       </header>
-      <section>
+      <section aria-labelledby="quick">
+        <h2 id="quick" className="label-mono text-akai">快速回答</h2>
+        <dl className="mt-3 grid gap-3 split:grid-cols-2">
+          {QUICK.map((q) => (
+            <div key={q.question} className="card p-4">
+              <dt className="text-[15px] font-semibold text-white">{q.question}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-[#B7BDC4]">{q.answer}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-2 text-[13px] text-[#8D9299]">
+          完整更新步驟見{' '}
+          <Link href="/learn/s1/firmware-update" className="underline hover:text-white">
+            1-4 開機第一件事：韌體更新
+          </Link>
+          。
+        </p>
+      </section>
+
+      <section className="mt-8">
         <h2 className="label-mono text-akai">目前基準</h2>
         <p className="mt-2 text-sm leading-relaxed text-[#B7BDC4]">
           課程查核依據：韌體 {FIRMWARE_BASELINE}｜官方使用手冊 {MANUAL_REVISION}
         </p>
         <p className="mt-1 text-sm leading-relaxed text-[#B7BDC4]">
           Akai 目前最新：<b className="text-white">{LATEST_FIRMWARE}</b>（{LATEST_FIRMWARE_DATE} 釋出）。
-          新版沒有拿掉舊功能，課程照樣適用；新增的功能整理在下面。
+          1.4.0 手冊與 1.3.0 逐句比對過，舊章節完全沒改，只多了新功能；新增的功能與按法整理在下面。
         </p>
       </section>
 

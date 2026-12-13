@@ -10,14 +10,15 @@ export const s2_08: Lesson = {
   minutes: 30,
   chapters: ['命名規範', '存單一樣本', '搬到記憶卡', '備份習慣', '把素材載回 pad'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s2-07'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：SHIFT + SAMPLE SEL 為 Save Sample；Project 選單的 SD Card Access 會把 microSD 掛載成電腦的外接磁碟，手冊註明 microSD 不含在盒裝內',
     'Akai 官方影片《Getting Started with MPC Sample | Load and Save Samples》0:00：選 pad 再按 Sample Select 進內建音色庫，按下旋鈕載入；0:39：External 是記憶卡；0:55：SHIFT + COPY 複製到別顆 pad；1:04：按住 ERASE 敲 pad 清掉樣本；1:12：SHIFT + Sample Select 存樣本，旋鈕改名，選 Internal 或 External 後 Do It',
     'Akai 官方影片《Getting Started with MPC Sample | Transferring Sounds from Mac and PC》0:16：SHIFT + PAD 16 選 SD Card Access，記憶卡掛到電腦桌面，拖拉樣本與專案，完成後按 Exit',
-    '社群影片（Sarah2ill、Bolo Da Producer）：B2 切換 Internal／External、自己的資料夾在 External 的 User 底下，尚未驗證',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Sample Select 中按 B2 切換 Internal 與 External（有插 microSD 時），已與社群影片 Sarah2ill、Bolo Da Producer 說法相符；External 預設進入自動建立的 MPC-Sample/Samples 資料夾',
+    '社群影片（Sarah2ill、Bolo Da Producer）：自己的資料夾在 External 的 User 底下。與手冊寫法不同，本站以手冊為準',
     '命名與備份規範為本站整理',
   ],
   checkpoints: [
@@ -168,14 +169,14 @@ export const s2_08: Lesson = {
     },
     {
       ch: 4,
-      say: '切到 <b>External</b> 就是記憶卡。你自己整理的資料夾都在這裡。',
-      targets: ['ssel'],
+      say: '按 <b>B2</b> 切到 <b>External</b> 就是記憶卡。你自己整理的資料夾都在這裡。',
+      targets: ['b2'],
       screen: { t1: 'EXTERNAL' },
       hear: '—',
       note: {
         kind: 'warn',
-        title: '社群說法，尚未驗證',
-        body: '社群影片示範按 B2 在 Internal 與 External 之間切換。自己的資料夾出現在 External 底下的 User 裡。',
+        title: '手冊這樣寫',
+        body: '手冊寫 B2 在 Internal 與 External 之間切換。要有插卡才有 External。切過去預設是自動建立的 MPC-Sample/Samples 資料夾。社群影片說在 User 底下，跟手冊不同，以手冊為準。',
       },
     },
     {

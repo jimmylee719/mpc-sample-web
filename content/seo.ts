@@ -1,4 +1,8 @@
 import { COMPANY, SITE } from '@/content/site';
+import { lessons } from '@/content/lessons';
+
+const LESSON_COUNT = lessons.length;
+const STEP_COUNT = lessons.reduce((n, l) => n + l.steps.length, 0);
 
 /**
  * 結構化資料（JSON-LD）。
@@ -79,7 +83,7 @@ export function webSite() {
         name: SITE.name,
         alternateName: 'Akai MPC Sample Traditional Chinese Tutorial',
         description:
-          '繁體中文的 Akai MPC Sample 取樣機教學。36 課、456 個步驟，每一步都寫清楚按哪裡、螢幕變成什麼、會聽到什麼。全程不需要電腦。',
+          `繁體中文的 Akai MPC Sample 取樣機教學。${LESSON_COUNT} 課、${STEP_COUNT} 個步驟，每一步都寫清楚按哪裡、螢幕變成什麼、會聽到什麼。全程不需要電腦。`,
         inLanguage: 'zh-Hant',
         keywords: KEYWORDS.join(', '),
         publisher: { '@id': `${SITE.url}/#organization` },
@@ -193,5 +197,28 @@ export function definedTermSet(terms: Term[]) {
       alternateName: t.zh,
       description: t.what,
     })),
+  };
+}
+
+/**
+ * 網頁模擬器。描述成一個免費的教學用網頁程式，
+ * 讓「MPC Sample 模擬器」「線上試玩取樣機」這類查詢對得到這一頁。
+ */
+export function webApp(o: { name: string; description: string; path: string; features: string[] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: o.name,
+    description: o.description,
+    url: `${SITE.url}${o.path}`,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Any (web browser)',
+    browserRequirements: 'Requires JavaScript and Web Audio',
+    inLanguage: 'zh-Hant',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' },
+    featureList: o.features,
+    about: { '@type': 'Product', name: 'Akai MPC Sample', brand: { '@type': 'Brand', name: 'Akai Professional' } },
+    publisher: { '@id': `${SITE.url}/#organization` },
   };
 }

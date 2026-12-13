@@ -654,3 +654,12 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* 模擬器：長按不要跳出系統選單、不要選取文字，兩指同時按才不會被打斷 */
+.sim-panel,
+.sim-panel * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}

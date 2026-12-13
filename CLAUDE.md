@@ -332,7 +332,7 @@ interface MpcPanelProps {
 
 ## 8. 事實準確性規範
 
-**唯一權威：Akai 官方使用手冊 v1.3.0 (RevA)。**
+**唯一權威：Akai 官方使用手冊 v1.4.0 (RevA)**（2026-12-13 起；與 v1.3.0 逐句比對，既有章節未改，只新增 1.4 功能）。
 
 來源優先序：官方手冊技術規格 > 官方支援知識庫 > 官方 FAQ > 媒體評測（僅限使用感受）> 社群與影片（**可用於交叉比對與延伸觀看，不可單獨作為事實依據**）。
 
@@ -355,7 +355,7 @@ interface MpcPanelProps {
 | Chop 模式叫 Transient | **Threshold** |
 | 有 Preferences / Showroom Mode | 全機只有五個選單：Input Config、Fader、Time Correct、MIDI Config、Project |
 | 電池 5–6 小時 | 手冊為**約 5 小時** |
-| 可用 .xpj / Audio Mixdown / Explode Tracks | 那是 MPC 桌面軟體，本機沒有 |
+| 可用 .xpj / Explode Tracks | 那是 MPC 桌面軟體，本機沒有。（2026-12-13 更正：手冊 v1.4.0 寫本機 Song 頁可以「export your song as an audio mixdown」，所以 Audio Mixdown 本機有，但檔案存哪裡、什麼格式手冊沒寫） |
 | Track Mute、Q-Link、EXIT 鍵 | 本機沒有這些 |
 
 ### 未驗證項目處理

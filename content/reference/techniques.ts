@@ -5,10 +5,10 @@
  * 這些組合會讓你快很多」。
  *
  * 兩種來源分得很清楚：
- * - `verified`：官方使用手冊 v1.3.0 (RevA) 白紙黑字寫過的功能，`source` 附上依據
+ * - `verified`：官方使用手冊 v1.4.0 (RevA) 白紙黑字寫過的功能，`source` 附上依據
  * - `community`：社群普遍這樣做，但官方沒寫。前台會標示，不可以寫成肯定語氣
  *
- * 依 CLAUDE.md §8，只有影片或論壇支持的內容一律標「尚未驗證」。
+ * 依 CLAUDE.md §8，只有影片或論壇支持的機器行為標「尚未驗證」；純工作流程建議標「社群做法」。
  */
 
 /** official-video：Akai 官方頻道影片示範過（依字幕整理），手冊沒寫或寫得較簡略 */
@@ -49,7 +49,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         how: '在 Sample Record 頁把 Rec Length 從 FREE 改成 SEQ，錄音長度就會鎖成目前序列的長度。如果按下錄音時序列正在播，錄音會等到這一輪跑完才開始。官方規格表寫的 fixed-length sampling 指的就是這個設定。',
         status: 'verified',
         source:
-          '官方手冊 v1.3.0 (RevA)：「When set to SEQ, the recording length is locked to the Sequence length. If SEQ is selected and playback is active, recording begins at the end of the current loop.」',
+          '官方手冊 v1.4.0 (RevA)：「When set to SEQ, the recording length is locked to the Sequence length. If SEQ is selected and playback is active, recording begins at the end of the current loop.」',
         lesson: 's2-01',
       },
       {
@@ -59,7 +59,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         how: 'Sample Record 頁把 Threshold 設在 -96 到 0 dB 之間的某個值。輸入音量超過那條線，錄音就自動開始。',
         status: 'verified',
         source:
-          '官方手冊 v1.3.0 (RevA)：「This setting determines the minimum audio level (-96 – 0 dB) from the selected audio input Source that must be reached to automatically trigger recording.」',
+          '官方手冊 v1.4.0 (RevA)：「This setting determines the minimum audio level (-96 – 0 dB) from the selected audio input Source that must be reached to automatically trigger recording.」',
         lesson: 's2-01',
       },
       {
@@ -69,7 +69,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         how: '設成 ON，錄音當下觸發的 Knob FX 會變成樣本的一部分，之後拿不掉。設成 Off，效果只是監聽用，錄進去的是乾的。',
         status: 'verified',
         source:
-          '官方手冊 v1.3.0 (RevA)：「This setting determines whether Knob FX triggered during recording are recorded as part of the audio sample (ON) or are excluded from the recording (Off).」',
+          '官方手冊 v1.4.0 (RevA)：「This setting determines whether Knob FX triggered during recording are recorded as part of the audio sample (ON) or are excluded from the recording (Off).」',
         lesson: 's2-01',
       },
       {
@@ -79,7 +79,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         how: '訊號從 AUDIO IN 進來，效果路由本來就支援 Input，也就是即時處理外部輸入。不按錄音就只是過音。',
         status: 'verified',
         source:
-          '官方手冊 v1.3.0 (RevA) 規格表：Effects Routes 含 Input，並明列「Real-time processing of External Inputs」',
+          '官方手冊 v1.4.0 (RevA) 規格表：Effects Routes 含 Input，並明列「Real-time processing of External Inputs」',
         lesson: 's4-01',
       },
     ],
@@ -96,7 +96,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         how: '在 Chop 模式選好切片，按住 SHIFT 再按 B1。那一片會匯出成新樣本，自動放到下一個空 pad。原始樣本完全不受影響。',
         status: 'verified',
         source:
-          '官方手冊 v1.3.0 (RevA)：「The selected area is exported as a new sample and automatically added to the next available pad. This is a non-destructive edit, so the original sample remains fully intact.」',
+          '官方手冊 v1.4.0 (RevA)：「The selected area is exported as a new sample and automatically added to the next available pad. This is a non-destructive edit, so the original sample remains fully intact.」',
         lesson: 's2-07',
       },
       {
@@ -105,7 +105,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         when: '自動切出來的那一片包了兩個音，你只要後面那個。',
         how: '選好切片，按住 SHIFT 再按 B2。那一片會從正中間切成兩片，後面所有切片的編號各加一。',
         status: 'verified',
-        source: '官方手冊 v1.3.0 (RevA)：「This automatically cuts the selected area in half, creating two slices in place of one.」',
+        source: '官方手冊 v1.4.0 (RevA)：「This automatically cuts the selected area in half, creating two slices in place of one.」',
         lesson: 's2-06',
       },
       {
@@ -114,7 +114,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         when: '切得太碎，兩片其實是同一個音。',
         how: '選好切片，按住 SHIFT 再按 B3。它會併進前一片，後面的編號各減一。八片的樣本併掉第 2 片就剩七片，原本的第 3 片變成第 2 片。',
         status: 'verified',
-        source: '官方手冊 v1.3.0 (RevA)：Merge 的說明與八片併第 2 片的例子',
+        source: '官方手冊 v1.4.0 (RevA)：Merge 的說明與八片併第 2 片的例子',
         lesson: 's2-06',
       },
       {
@@ -123,7 +123,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         when: '那一片完全不要。',
         how: '按住 ERASE，敲那片對應的 pad。效果跟 Merge 一樣：它會併進前一片，後面編號往前遞補。',
         status: 'verified',
-        source: '官方手冊 v1.3.0 (RevA)：「Press and hold the ERASE button and tap a PAD to remove a slice.」',
+        source: '官方手冊 v1.4.0 (RevA)：「Press and hold the ERASE button and tap a PAD to remove a slice.」',
         lesson: 's2-06',
       },
       {
@@ -133,7 +133,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         how: '先選好來源 pad，按住 SHIFT 再按 ERASE 進入複製。兩顆都不要放開，接著點你要的目的地 pad，選到的會變紅，再點一次可以取消。最後把 SHIFT 與 ERASE 一起放開才算完成。序列也是同一套做法。',
         status: 'verified',
         source:
-          '官方手冊 v1.3.0 (RevA)：「The currently selected pad determines the sample or sequence that is being copied. While still holding SHIFT and COPY, press a pad or pads to select the destination(s)… Selected pads turn red, and can be pressed again to deselect. Finally, release SHIFT and COPY to complete the copy process.」',
+          '官方手冊 v1.4.0 (RevA)：「The currently selected pad determines the sample or sequence that is being copied. While still holding SHIFT and COPY, press a pad or pads to select the destination(s)… Selected pads turn red, and can be pressed again to deselect. Finally, release SHIFT and COPY to complete the copy process.」',
         lesson: 's3-03',
       },
       {
@@ -143,7 +143,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         how: '在 Sample Mode 按住 SHIFT 再按 B1 切換 Loop Lock。開著的時候循環起點被鎖在樣本起點；關掉之後，Sample Start 與 Loop Start 就可以各自設在不同位置。',
         status: 'verified',
         source:
-          '官方手冊 v1.3.0 (RevA)：「SHIFT+B1 Loop Lock: Activate or deactivate loop lock. When activated, loop start is locked to the sample start.」以及「When disengaged, the Sample Start point and Loop Start point can be set independently.」',
+          '官方手冊 v1.4.0 (RevA)：「SHIFT+B1 Loop Lock: Activate or deactivate loop lock. When activated, loop start is locked to the sample start.」以及「When disengaged, the Sample Start point and Loop Start point can be set independently.」',
         lesson: 's1-02',
       },
       {
@@ -153,7 +153,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         how: '按住 SHIFT 再按 PAD 16 存專案。切片編輯不吃 UNDO 也不吃 REDO，切壞了只能重新載入專案。另外只要你動手改過切點，Chop Type 就會自動變成 Manual。',
         status: 'verified',
         source:
-          '官方手冊 v1.3.0 (RevA)：「Editing slices automatically sets the Chop Type to Manual. Editing slices also cannot be undone or redone using the UNDO/REDO functions.」',
+          '官方手冊 v1.4.0 (RevA)：「Editing slices automatically sets the Chop Type to Manual. Editing slices also cannot be undone or redone using the UNDO/REDO functions.」',
         lesson: 's2-06',
       },
     ],
@@ -169,7 +169,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         when: '出事的時候。這是你唯一必須記住的動作。',
         how: '快速連按兩下 STOP。所有還在響的東西會立刻停掉，包含卡住的 pad。',
         status: 'verified',
-        source: '官方手冊 v1.3.0 (RevA)：連按兩下 STOP 為 All Sound Off',
+        source: '官方手冊 v1.4.0 (RevA)：連按兩下 STOP 為 All Sound Off',
         lesson: 's5-05',
       },
       {
@@ -178,7 +178,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         when: '現場換段落。',
         how: '播放中按另一顆序列 pad，那顆會閃綠燈排隊，等目前這輪跑完才真的切過去。所以可以提早按，不用抓在正拍上。',
         status: 'verified',
-        source: '官方手冊 v1.3.0 (RevA)：序列切換於目前循環結束時生效，等待中的序列閃爍',
+        source: '官方手冊 v1.4.0 (RevA)：序列切換於目前循環結束時生效，等待中的序列閃爍',
         lesson: 's5-02',
       },
       {
@@ -187,7 +187,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         when: '你想讓某一顆聲音變，其他不動。',
         how: '用 Knob FX，它的路由支援 Per-Pad。Pad FX 做不到，它是套在整段序列上的，這是最多人搞反的一件事。',
         status: 'verified',
-        source: '官方手冊 v1.3.0 (RevA) 規格表：Effects Routes 為 Main Output、Input、Per-Pad，Per-Pad 屬於 Knob FX',
+        source: '官方手冊 v1.4.0 (RevA) 規格表：Effects Routes 為 Main Output、Input、Per-Pad，Per-Pad 屬於 Knob FX',
         lesson: 's4-04',
       },
       {
@@ -197,7 +197,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         how: '按住 SHIFT 再按 PAD 8 進 MIDI Config，往下捲找 Takeover。Parameter 與 Knob FX 預設是 Scaled，Fader 預設是 Pickup，三組都可以各自改成 Instant，一碰就跳到旋鈕的實際位置。',
         status: 'verified',
         source:
-          '官方手冊 v1.3.0 (RevA) p.61：「Instant: As soon as a hardware control is adjusted, the parameter jumps to match the knob position.」三組 Takeover 列於 MIDI Configuration 選單',
+          '官方手冊 v1.4.0 (RevA) p.62：「Instant: As soon as a hardware control is adjusted, the parameter jumps to match the knob position.」三組 Takeover 列於 MIDI Configuration 選單',
         lesson: 's1-03',
       },
       {
@@ -215,7 +215,7 @@ export const techniqueGroups: TechniqueGroup[] = [
         when: '你不確定哪一種切法適合這首。',
         how: '社群常見做法：把同一段素材用不同切法各做一版，聽過再把最好的那版 resample 收成一顆 pad。這是工作流程建議，不是機器功能。',
         status: 'community',
-        source: '社群普遍做法（論壇與影片），非機器功能，尚未驗證',
+        source: '社群做法（論壇與影片），是工作流程建議，不是機器功能',
         lesson: 's3-02',
       },
     ],

@@ -10,8 +10,8 @@ export const s5_06: Lesson = {
   minutes: 35,
   chapters: ['MIDI 二選一', '同步設定', '把合成器錄進來', '電力與備援', '上台檢查表'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s5-05'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：MIDI Config 的 MIDI Port 為 External 或 USB 二選一、MIDI Sync In/Out 為 Off／MIDI Clock／MTC、MIDI Thru 設定；背板 MIDI 為 1/8" TRS Type A；電源可由 USB-C 匯流排、變壓器或行動電源（5V 2A，另購）供電；電池約 5 小時連續播放',

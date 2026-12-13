@@ -10,8 +10,8 @@ export const s2_01: Lesson = {
   minutes: 40,
   chapters: ['八個來源', '接上你的音源', '錄音前的四個設定', '開始錄', '錄完與救援', '進階：手機 App 當合成器'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-10-10',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s1-02', 's1-03'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Input Configuration 的 Source 八個選項、Rec Length 的 FREE 與 SEQ、Rec Input Effects、Threshold；Sample Record 頁 K1 選來源、K3 調 Threshold、B1 切換 Monitor 三段；錄音以敲 pad 開始、錄音中可再敲 pad 切片、三種停止方式的差別；SHIFT + SAMPLE RECORD 撈回最後 25 秒',
@@ -20,7 +20,8 @@ export const s2_01: Lesson = {
     'Akai 官方支援文件 MPC Sample Firmware Update：Lightning 接頭的 iOS 裝置需使用 Apple 的轉接器；手冊全文沒有出現 Bluetooth 與 Wi-Fi',
     'Akai 官方影片《Getting Started with MPC Sample | Sampling with Smart Device using USB-C》0:16：Source 從預設的 Mic 改成 USB 就能錄手機；0:23：敲 pad 後機器等手機訊號進來；0:52：錄完用推桿調樣本音量',
     'Akai 官方影片《Getting Started with MPC Sample | Using USB-C Audio and MIDI》0:20：Input Config 選 USB；0:28：SHIFT + PAD 8 進 MIDI Config，Port 改 USB；0:36：Pad Out 設 Empty，只有空 pad 送 MIDI；1:03：切到 bank B 彈 App；1:48：Rec Length 設 SEQ 把 App 的聲音錄回 pad',
-    '社群影片（NervousCook$ EP-24／EP-26／EP-43、Sarah2ill、Bolo Da Producer）：Threshold 的用途、換 bank 改變八度、電腦端裝置名稱、手機取樣需先更新韌體等說法，僅供參考，尚未驗證',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Threshold 是自動開始錄音所需的最低音量（-96 – 0 dB），已與社群影片說法相符；Recall 內文寫 25 秒（規格表寫 30 秒，本站採內文）；Pad MIDI Out 的值為 Never／Always／Empty，未寫預設值',
+    '社群影片（NervousCook$ EP-24／EP-26／EP-43、Sarah2ill、Bolo Da Producer）：換 bank 改變八度、電腦端裝置名稱、Pad Out 預設 Always、手機取樣需先更新韌體等說法，手冊都沒寫，尚未驗證',
   ],
   videos: [
     {
@@ -105,7 +106,7 @@ export const s2_01: Lesson = {
       note: {
         kind: 'warn',
         title: '社群提醒：先更新韌體',
-        body: '官方示範影片裡，接上線、把 Source 改成 USB 就開錄。影片沒提到手機要另外設定。社群影片說機器要先更新到最新韌體才行，尚未驗證。',
+        body: '官方示範影片裡，接上線、把 Source 改成 USB 就開錄。影片沒提到手機要另外設定。社群影片說機器要先更新到最新韌體才行。手冊沒寫這一點，尚未驗證。',
       },
     },
     {
@@ -124,7 +125,7 @@ export const s2_01: Lesson = {
       note: {
         kind: 'warn',
         title: '尚未驗證',
-        body: '官方在韌體更新說明提過這個轉接器。拿來取樣行不行，我們還沒實測。',
+        body: '手冊沒提到轉接器，只有官方韌體更新說明提過。拿來取樣行不行，我們還沒實測。',
       },
     },
     {
@@ -148,7 +149,7 @@ export const s2_01: Lesson = {
       note: {
         kind: 'warn',
         title: '尚未驗證',
-        body: '走 USB 時手機音量會不會影響錄音大小，各家手機不一定一樣。以試錄結果為準。',
+        body: '走 USB 時手機音量會不會影響錄音大小，手冊沒寫，各家手機也不一定一樣。以試錄結果為準。',
       },
     },
     {
@@ -198,7 +199,7 @@ export const s2_01: Lesson = {
       note: {
         kind: 'warn',
         title: '尚未驗證',
-        body: '電腦需不需要另外裝驅動，官方沒有寫。社群影片在聲音設定裡選的裝置名稱是 MPC Sample Audio。選單裡看不到機器，先換一條確定能傳資料的線。',
+        body: '電腦需不需要另外裝驅動，手冊沒寫。社群影片在聲音設定裡選的裝置名稱是 MPC Sample Audio。選單裡看不到機器，先換一條確定能傳資料的線。',
       },
     },
     {
@@ -398,8 +399,8 @@ export const s2_01: Lesson = {
       hear: '剛剛沒錄到的那一段',
       note: {
         kind: 'warn',
-        title: '尚未驗證：25 或 30 秒',
-        body: '官方手冊內文寫 25 秒，規格表寫 30 秒，同一份文件自相矛盾。實測前不寫死。',
+        title: '手冊內文寫 25 秒',
+        body: '手冊內文兩處都寫最後 25 秒，官方 Recall 影片也這麼說。規格表另寫 30 秒，本站採內文的 25 秒。',
       },
     },
     {
@@ -474,7 +475,7 @@ export const s2_01: Lesson = {
       note: {
         kind: 'tip',
         title: '為什麼選 Empty',
-        body: '放了樣本的 pad 照常放樣本，空 pad 才去彈 App，兩邊不會打架。社群影片說預設值是 Always，尚未驗證。',
+        body: '放了樣本的 pad 照常放樣本，空 pad 才去彈 App，兩邊不會打架。手冊只列 Never、Always、Empty 三個值，沒寫預設值。社群影片說預設是 Always，尚未驗證。',
       },
     },
     {
@@ -485,8 +486,8 @@ export const s2_01: Lesson = {
       hear: 'App 合成器的聲音',
       note: {
         kind: 'warn',
-        title: '社群說法，尚未驗證',
-        body: '社群影片示範換 bank 會換八度。G、H 兩個 bank 反而比 A 更低。',
+        title: '尚未驗證：換 bank 換八度',
+        body: '社群影片示範換 bank 會換八度，G、H 兩個 bank 反而比 A 更低。手冊沒寫每個 bank 送哪些音符。',
       },
     },
     {

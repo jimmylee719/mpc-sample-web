@@ -10,13 +10,13 @@ export const s3_06: Lesson = {
   minutes: 20,
   chapters: ['四顆 pad 的分工', '改長度', '改速度', '拿來做什麼'],
   needsComputer: false,
-  firmwareVerified: '1.3.0',
-  verifiedDate: '2026-08-08',
+  firmwareVerified: '1.4.0',
+  verifiedDate: '2026-12-13',
   prerequisites: ['s3-02'],
   sources: [
-    'Akai 官方使用手冊 v1.3.0 (RevA)：PAD 2 Half Seq 長度砍半、PAD 3 Double Seq 長度加倍並複製已錄事件、PAD 6 Half Speed 讓事件以半速播放',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：PAD 2 Half Seq 長度砍半、PAD 3 Double Seq 長度加倍並複製已錄事件、PAD 6 Half Speed 讓事件以半速播放',
     '操作流程為實機實測後自行撰寫',
-    '社群影片（NervousCook$ EP-19）示範 SHIFT + PAD 2/3/6/7 的效果與本課一致；長度是否改變尚未驗證',
+    '官方使用手冊 v1.4.0：Half Speed 讓事件「taking twice as much space in the sequence」，手冊沒說序列會變長（已與社群影片 NervousCook$ EP-19 的示範相符）',
   ],
   checkpoints: [
     '你能說出 Half Seq 與 Half Speed 的差別',
@@ -94,8 +94,8 @@ export const s3_06: Lesson = {
       hear: '整段慢下來，音符之間變寬',
       note: {
         kind: 'warn',
-        title: '長度會不會跟著變，影片說法不一',
-        body: 'MPC 桌面軟體做半速時循環會變長。社群在本機示範時說小節數不變。尚未驗證，先存檔再試。',
+        title: '長度會不會跟著變（手冊這樣寫）',
+        body: '手冊寫事件會在序列裡佔兩倍空間，沒說序列會變長。要加長用 Double Seq。社群在本機的示範也是小節數不變。先存檔再試。',
       },
     },
     {
