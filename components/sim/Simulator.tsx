@@ -18,19 +18,39 @@ import {
   renderPracticeLoop,
   thresholdSlices,
 } from './sim-audio';
+import {
+  KNOB_FX_LIST,
+  LEVELS_LABEL,
+  LEVELS_TYPES,
+  SCALES,
+  buildFx,
+  fxDefaults,
+  hasSound,
+  levelCutoff,
+  levelGain,
+  levelSemis,
+  paramName,
+  showValue,
+  type FxChain,
+  type FxVals,
+  type LevelsType,
+} from './sim-fx';
 
 /**
  * 網頁版練習模擬器。
  *
  * 這不是原廠介面的完整複製，而是把課程裡最常用的幾條路線做成可以真的按、真的聽：
- * 敲 pad、進 SAMPLE 修頭尾、Tune／Filter、CHOP 三種切法、SEQ RECORD 錄一段。
+ * 敲 pad、進 SAMPLE 修頭尾、Tune／Filter、CHOP 三種切法、SEQ RECORD 錄一段、
+ * KNOB FX（選效果、選 pad、B2 全部、B3 Bypass）、16 LEVELS（三種類型與 1.4 的音階）。
  * 按鍵位置、螢幕標籤與操作順序依官方手冊 v1.4.0 與本站課程；
  * 實機上更細的畫面與數值，模擬器一律簡化，頁面上照實寫出來。
  */
 
 const SAMPLE_PAD = 9;
 type Tab = 0 | 1 | 2;
-type Page = 'main' | 'edit' | 'seq';
+type Page = 'main' | 'edit' | 'seq' | 'fxsel';
+type KnobOrEnc = 'k1' | 'k2' | 'k3' | 'enc';
+const DEFAULT_FX = Math.max(0, KNOB_FX_LIST.findIndex((f) => f.id === 'kf-lp-filter'));
 type ChopType = 'thresh' | 'reg4' | 'reg8' | 'reg16' | 'manual';
 const CHOP_TYPES: ChopType[] = ['thresh', 'reg4', 'reg8', 'reg16', 'manual'];
 const CHOP_LABEL: Record<ChopType, string> = {
@@ -78,6 +98,10 @@ const MISSIONS: Mission[] = [
   { id: 'reg8', title: '平均切八塊', targets: ['k3', 'p1'], hint: '轉 K3 換到 Reg8，再敲 PAD 1–8，每顆是一塊。' },
   { id: 'thresh', title: '依音量自動切', targets: ['k3'], shift: true, hint: 'K3 換回 Thresh。一指按住 SHIFT，另一指轉 K3 調門檻（電腦：按住鍵盤 Shift 再轉）。值越高切片越少。' },
   { id: 'manual', title: '手動切', targets: ['k3', 'p1'], hint: 'K3 換到 Manual。敲 PAD 1 開始播放，聽到重音就敲下一顆 pad 下刀。' },
+  { id: 'knobfx', title: '開 Knob FX', targets: ['knobfx', 'k1'], hint: '按 KNOB FX，燈亮代表開了。現在 K1–K3 改成控制效果（模擬器預設 LP Filter）。邊敲 PAD 9 邊轉 K1，聲音一下悶一下亮。', lesson: { href: '/learn/s4/knob-fx-tour', label: '4-4' } },
+  { id: 'fxsel', title: '換效果、選哪些 pad 套', targets: ['knobfx', 'enc'], shift: true, hint: '一指按住 SHIFT，另一指按 KNOB FX 進選單。轉 ENCODER 或按 − ＋ 找 Delay，按一下 ENCODER 載入。按 pad 切換套不套（亮＝套），B2 全部套、B3 Bypass。再按 KNOB FX 回去。' },
+  { id: 'lev16', title: '16 LEVELS：一顆音變十六顆', targets: ['lev16', 'p4'], hint: '按 16 LEVELS，PAD 9 的樣本鋪滿 16 顆 pad。一指按住 SHIFT 再按 16 LEVELS 換類型：Velocity、Filter、Tune。', lesson: { href: '/learn/s3/play-bass-with-16-levels', label: '3-4' } },
+  { id: 'scale', title: '音階模式（1.4 新功能）', targets: ['lev16', 'enc'], hint: '一指按住 16 LEVELS，另一指轉 ENCODER 選音階，放開就選定，類型會自動變 Tune。PAD 4 是原音高。電腦：滑鼠按住 16 LEVELS 不放，同時滾滾輪。' },
   { id: 'seq', title: '錄一段序列', targets: ['qrec', 'play'], hint: '按 SEQ RECORD 再按 PLAY，先數一小節，然後跟著節拍器敲 pad。按 STOP 停。', lesson: { href: '/learn/s1/make-your-first-beat', label: '1-2' } },
   { id: 'load', title: '換成你自己的音樂', targets: [], hint: '按下方「載入音檔」，你的檔案會放到 PAD 9，再把上面的步驟做一次。實機上這一步是 SAMPLE RECORD 錄進來或從記憶卡載入。', lesson: { href: '/learn/s2/record-external-audio', label: '2-1' } },
 ];
@@ -117,8 +141,27 @@ export function Simulator() {
   const holdRef = useRef(new Map<number, { id: ControlId; at: number; used: boolean }>());
   const keyShiftRef = useRef(false);
   const [held, setHeld] = useState<Set<string>>(new Set());
-  const [knobAngle, setKnobAngle] = useState<Record<'k1' | 'k2' | 'k3', number>>({ k1: -135, k2: 135, k3: 0 });
-  const [activeKnob, setActiveKnob] = useState<'k1' | 'k2' | 'k3' | null>(null);
+  const [knobAngle, setKnobAngle] = useState<Record<KnobOrEnc, number>>({ k1: -135, k2: 135, k3: 0, enc: 0 });
+  const [activeKnob, setActiveKnob] = useState<KnobOrEnc | null>(null);
+
+  // Knob FX：一次一個效果，可以只套在部分 pad 上
+  const [knobFxOn, setKnobFxOn] = useState(false);
+  const [fxIdx, setFxIdx] = useState(DEFAULT_FX);
+  const [fxBrowse, setFxBrowse] = useState(DEFAULT_FX);
+  const [fxVals, setFxVals] = useState<FxVals>(() => fxDefaults(KNOB_FX_LIST[DEFAULT_FX]!.id));
+  const [fxPads, setFxPads] = useState<Set<number>>(() => new Set(Array.from({ length: 16 }, (_, i) => i + 1)));
+  const [fxBypass, setFxBypass] = useState(false);
+  const [fxNote, setFxNote] = useState<string | null>(null);
+  const fxInRef = useRef<GainNode | null>(null);
+  const fxChainRef = useRef<FxChain | null>(null);
+  const prevPageRef = useRef<Page>('main');
+  const fx = KNOB_FX_LIST[fxIdx]!;
+
+  // 16 LEVELS
+  const [lev16On, setLev16On] = useState(false);
+  const [levType, setLevType] = useState<LevelsType>('velocity');
+  const [scale, setScale] = useState(0);
+  const encAcc = useRef(0);
   const [flash, setFlash] = useState<string | null>(null);
   const [lit, setLit] = useState<Set<string>>(new Set());
   const [playhead, setPlayhead] = useState<number | null>(null);
@@ -137,6 +180,7 @@ export function Simulator() {
   const mark = useCallback((id: string) => {
     setDone((d) => (d.has(id) ? d : new Set(d).add(id)));
   }, []);
+  const markRef = useRef(mark);
 
   /** 動作做完：鎖住的 SHIFT 放開；按住中的 SHIFT 記一筆「有拿來用」 */
   const consumeShift = useCallback(() => {
@@ -157,6 +201,8 @@ export function Simulator() {
         master.connect(comp).connect(ctx.destination);
         ctxRef.current = ctx;
         outRef.current = master;
+        const fxIn = ctx.createGain();
+        fxInRef.current = fxIn;
       }
       void ctxRef.current.resume();
       return ctxRef.current;
@@ -177,6 +223,43 @@ export function Simulator() {
       alive = false;
     };
   }, []);
+
+  const fxValsRef = useRef(fxVals);
+  fxValsRef.current = fxVals;
+
+  // 載入的效果一換，就重接效果鏈：fxIn → 效果 → 輸出
+  const fxId = fx.id;
+  useEffect(() => {
+    const ctx = ctxRef.current;
+    const fxIn = fxInRef.current;
+    if (!ctx || !fxIn || !outRef.current) return;
+    fxIn.disconnect();
+    fxChainRef.current?.dispose();
+    const chain = buildFx(ctx, fxId, outRef.current);
+    fxIn.connect(chain.input);
+    fxChainRef.current = chain;
+    chain.set(fxValsRef.current);
+  }, [fxId]);
+  useEffect(() => {
+    fxChainRef.current?.set(fxVals);
+  }, [fxVals]);
+
+  /** 這顆 pad 的聲音要不要走 Knob FX */
+  const destFor = useCallback(
+    (pad: number): AudioNode | null => {
+      if (knobFxOn && !fxBypass && fxPads.has(pad) && fxInRef.current) {
+        if (!fxChainRef.current && ctxRef.current && outRef.current) {
+          const chain = buildFx(ctxRef.current, fxId, outRef.current);
+          fxInRef.current.connect(chain.input);
+          chain.set(fxValsRef.current);
+          fxChainRef.current = chain;
+        }
+        return fxInRef.current;
+      }
+      return outRef.current;
+    },
+    [fxBypass, fxId, fxPads, knobFxOn],
+  );
 
   /** 目前的切點（秒） */
   const slices = useMemo(() => {
@@ -211,7 +294,15 @@ export function Simulator() {
 
   /** 播一段樣本，回傳播放長度 */
   const playRegion = useCallback(
-    (ctx: AudioContext, at: number, pad: number, from: number, to: number, s: SampleState) => {
+    (
+      ctx: AudioContext,
+      at: number,
+      pad: number,
+      from: number,
+      to: number,
+      s: SampleState,
+      o: { semis?: number; cutoff?: number; gain?: number; dest?: AudioNode | null } = {},
+    ) => {
       for (const src of voiceRef.current.get(pad) ?? []) {
         try {
           src.stop(at);
@@ -221,14 +312,14 @@ export function Simulator() {
       }
       const src = ctx.createBufferSource();
       src.buffer = s.buf;
-      const rate = 2 ** (s.semis / 12);
+      const rate = 2 ** ((o.semis ?? s.semis) / 12);
       src.playbackRate.value = rate;
       const lp = ctx.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.value = cutoffHz(s.cutoff);
+      lp.frequency.value = cutoffHz(o.cutoff ?? s.cutoff);
       const g = ctx.createGain();
-      g.gain.value = 0.9;
-      src.connect(lp).connect(g).connect(outRef.current!);
+      g.gain.value = o.gain ?? 0.9;
+      src.connect(lp).connect(g).connect(o.dest ?? outRef.current!);
       const dur = Math.max(0.01, to - from);
       src.start(at, from, dur);
       voiceRef.current.set(pad, [src]);
@@ -244,16 +335,28 @@ export function Simulator() {
       const ctx = ensureCtx();
       if (!ctx || !outRef.current) return;
       const t = at ?? ctx.currentTime + 0.005;
+      const dest = destFor(pad);
+      if (lev16On && sample) {
+        // 16 LEVELS：同一段樣本鋪滿 16 顆，依類型改力度、濾波或音高
+        const o =
+          levType === 'velocity'
+            ? { gain: levelGain(pad) }
+            : levType === 'filter'
+              ? { cutoff: levelCutoff(pad, sample.cutoff) }
+              : { semis: sample.semis + levelSemis(pad, scale) };
+        playRegion(ctx, t, 100, sample.start, sample.end, sample, { ...o, dest });
+        return;
+      }
       if (chopOn && sample) {
         const i = pad - 1;
         if (i >= slices.length) return;
         const from = slices[i]!;
         const to = slices[i + 1] ?? sample.end;
-        playRegion(ctx, t, 100, from, to, sample);
+        playRegion(ctx, t, 100, from, to, sample, { dest });
         return;
       }
       if (pad === SAMPLE_PAD && sample) {
-        playRegion(ctx, t, pad, sample.start, sample.end, sample);
+        playRegion(ctx, t, pad, sample.start, sample.end, sample, { dest });
         return;
       }
       const def = PADS[pad - 1];
@@ -267,10 +370,10 @@ export function Simulator() {
           }
         }
       }
-      const srcs = def.voice(ctx, t, 0.9, outRef.current);
+      const srcs = def.voice(ctx, t, 0.9, dest ?? outRef.current);
       if (def.mute) voiceRef.current.set(-def.mute, srcs);
     },
-    [chopOn, ensureCtx, playRegion, sample, slices],
+    [chopOn, destFor, ensureCtx, lev16On, levType, playRegion, sample, scale, slices],
   );
 
   // 播放頭動畫：只在樣本播放時跑
@@ -380,10 +483,64 @@ export function Simulator() {
 
   const knobAcc = useRef(0);
 
+  /** ENCODER 是無限旋轉的：每轉一格做一件事 */
+  const encStep = useCallback(
+    (dir: number) => {
+      for (const h of holdRef.current.values()) if (h.id === 'lev16') h.used = true;
+      if ([...holdRef.current.values()].some((h) => h.id === 'lev16')) {
+        setScale((sc) => {
+          const n = Math.min(SCALES.length - 1, Math.max(0, sc + dir));
+          setFlash(`音階：${SCALES[n]!.name}（放開 16 LEVELS 選定）`);
+          return n;
+        });
+        setLevType('tune');
+        mark('scale');
+        return;
+      }
+      if (page === 'fxsel') {
+        setFxBrowse((i) => Math.min(KNOB_FX_LIST.length - 1, Math.max(0, i + dir)));
+        return;
+      }
+      setFlash('ENCODER 在這一頁的功能模擬器沒有做；選效果、選音階時才用得到');
+    },
+    [mark, page],
+  );
+
   const turn = useCallback(
-    (knob: 'k1' | 'k2' | 'k3', d: number, withShift: boolean) => {
+    (knob: KnobOrEnc, d: number, withShift: boolean) => {
+      if (knob === 'enc') {
+        setKnobAngle((a) => ({ ...a, enc: a.enc + d * 270 }));
+        encAcc.current += d;
+        const steps = Math.trunc(encAcc.current / 0.04);
+        if (steps !== 0) {
+          encAcc.current -= steps * 0.04;
+          encStep(Math.sign(steps));
+        }
+        return;
+      }
       // 旋鈕是 270° 絕對位置：畫面上的指針跟著轉，到底就停
       setKnobAngle((a) => ({ ...a, [knob]: Math.max(-135, Math.min(135, a[knob] + d * 270)) }));
+      if (knobFxOn) {
+        // Knob FX 開著時，K1–K3 只控制效果（手冊：這時不能拿來調 Start／End）
+        const name = paramName(fx, knob, withShift);
+        if (withShift) consumeShift();
+        if (!name) {
+          setFxNote(`${fx.name} 的 ${withShift ? 'SHIFT + ' : ''}${knob.toUpperCase()} 沒有參數`);
+          return;
+        }
+        if (withShift || !hasSound(fx.id)) {
+          setFxNote(`${withShift ? 'SHIFT + ' : ''}${knob.toUpperCase()} ${name}：模擬器沒做這個參數的聲音`);
+          return;
+        }
+        setFxVals((v) => {
+          const n = { ...v, [knob]: Math.min(1, Math.max(0, v[knob] + d)) };
+          const shown = showValue(fx.id, knob, n[knob]);
+          setFxNote(shown ? `${name} ${shown}` : `${name}：模擬器沒做這個參數的聲音`);
+          return n;
+        });
+        mark('knobfx');
+        return;
+      }
       if (page !== 'edit' || !sample) {
         setFlash(page === 'seq' ? '序列頁的旋鈕在模擬器裡沒有做' : '先按 SAMPLE 進編輯頁，旋鈕才有作用');
         return;
@@ -451,11 +608,11 @@ export function Simulator() {
       if (knob === 'k1') setSample((s) => s && { ...s, cutoff: Math.min(1, Math.max(0, s.cutoff + d)) });
       else setFlash('Reso 與 Type 在模擬器裡沒有做');
     },
-    [chopOn, chopType, curSlice, mark, page, sample, slices, tab],
+    [chopOn, chopType, consumeShift, curSlice, encStep, fx, knobFxOn, mark, page, sample, slices, tab],
   );
 
   // 旋鈕拖曳：手指或滑鼠繞著旋鈕畫圈就是轉；在旋鈕上直接上下拖也行
-  const dragRef = useRef<{ knob: 'k1' | 'k2' | 'k3'; id: number; cx: number; cy: number; ang: number; y: number } | null>(null);
+  const dragRef = useRef<{ knob: KnobOrEnc; id: number; cx: number; cy: number; ang: number; y: number; moved: number; near: boolean } | null>(null);
   const shiftRef = useRef(shift);
   shiftRef.current = shift;
 
@@ -470,6 +627,13 @@ export function Simulator() {
         if (!still('shift') && !keyShiftRef.current) setShiftHeld(false);
         // 滑鼠快速點一下、中間沒按別的 → 鎖住一次
         if (!h.used && performance.now() - h.at < 350) setShiftLatch((l) => !l);
+      }
+      if (h.id === 'lev16' && !h.used) {
+        setLev16On((on) => {
+          setFlash(on ? '16 LEVELS 關閉，pad 回到原本的聲音' : '16 LEVELS 開啟：PAD 9 的樣本鋪滿 16 顆 pad');
+          return !on;
+        });
+        markRef.current('lev16');
       }
       if (h.id === 'erase') {
         if (!still('erase')) setEraseHeld(false);
@@ -486,10 +650,16 @@ export function Simulator() {
       const dx = e.clientX - d.cx;
       const dy = e.clientY - d.cy;
       let delta: number;
+      const ang = Math.atan2(dy, dx);
       if (Math.hypot(dx, dy) < 14) {
         delta = (d.y - e.clientY) / 220;
+        d.near = true;
+      } else if (d.near) {
+        // 剛從中心拖出來：中心點的角度不準，先記下現在的角度，不算轉動
+        d.ang = ang;
+        d.near = false;
+        delta = 0;
       } else {
-        const ang = Math.atan2(dy, dx);
         let da = ang - d.ang;
         if (da > Math.PI) da -= 2 * Math.PI;
         if (da < -Math.PI) da += 2 * Math.PI;
@@ -497,10 +667,16 @@ export function Simulator() {
         delta = da / ((270 / 180) * Math.PI);
       }
       d.y = e.clientY;
+      d.moved += Math.abs(delta);
       if (delta !== 0) turn(d.knob, delta, shiftRef.current);
     };
     const up = (e: PointerEvent) => {
-      if (dragRef.current?.id === e.pointerId) dragRef.current = null;
+      const d = dragRef.current;
+      if (d?.id === e.pointerId) {
+        dragRef.current = null;
+        // ENCODER 沒有轉、只是按一下 → 當作按下 ENCODER
+        if (d.knob === 'enc' && d.moved < 0.03) encPressRef.current();
+      }
       releaseHold(e.pointerId);
     };
     window.addEventListener('pointermove', move);
@@ -512,6 +688,7 @@ export function Simulator() {
       window.removeEventListener('pointercancel', up);
     };
   }, [releaseHold, turn]);
+  const encPressRef = useRef<() => void>(() => undefined);
 
   // 滑鼠滾輪轉旋鈕（游標要停在旋鈕上）；這裡不讓頁面跟著捲
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -519,12 +696,14 @@ export function Simulator() {
     const el = panelRef.current;
     if (!el) return;
     const wheel = (e: WheelEvent) => {
-      const g = (e.target as Element | null)?.closest?.('#c-k1, #c-k2, #c-k3');
-      if (!g) return;
+      const g = (e.target as Element | null)?.closest?.('#c-k1, #c-k2, #c-k3, #c-enc');
+      // 按住 16 LEVELS 時，滑鼠沒辦法同時去轉 ENCODER，所以滾輪直接當 ENCODER
+      const levHeld = [...holdRef.current.values()].some((h) => h.id === 'lev16');
+      if (!g && !levHeld) return;
       e.preventDefault();
-      const knob = g.id.slice(2) as 'k1' | 'k2' | 'k3';
+      const knob = (levHeld ? 'enc' : g!.id.slice(2)) as KnobOrEnc;
       setActiveKnob(knob);
-      turn(knob, (e.deltaY < 0 ? 1 : -1) * 0.025, shiftRef.current);
+      turn(knob, (e.deltaY < 0 ? 1 : -1) * (knob === 'enc' ? 0.04 : 0.025), shiftRef.current);
     };
     el.addEventListener('wheel', wheel, { passive: false });
     return () => el.removeEventListener('wheel', wheel);
@@ -535,6 +714,18 @@ export function Simulator() {
   const hitPad = useCallback(
     (pad: number) => {
       light(`p${pad}`);
+      if (page === 'fxsel') {
+        // 選單裡按 pad：切換這顆要不要套 Knob FX（亮＝套）
+        setFxPads((ps) => {
+          const n = new Set(ps);
+          if (n.has(pad)) n.delete(pad);
+          else n.add(pad);
+          setFlash(`PAD ${pad} ${n.has(pad) ? '套用' : '不套'} Knob FX（共 ${n.size} 顆）`);
+          return n;
+        });
+        mark('fxsel');
+        return;
+      }
       if (eraseHeld) {
         for (const h of holdRef.current.values()) if (h.id === 'erase') h.used = true;
         const n = eventsRef.current.filter((e) => e.pad === pad).length;
@@ -593,25 +784,46 @@ export function Simulator() {
         hitPad(Number(pad[1]));
         return;
       }
-      if (id === 'k1' || id === 'k2' || id === 'k3') {
+      if (id === 'enc' && !isPointer) {
+        encPressRef.current();
+        return;
+      }
+      if (id === 'k1' || id === 'k2' || id === 'k3' || id === 'enc') {
         setActiveKnob(id);
         if (isPointer) {
           const cap = (e.currentTarget as Element).querySelector('.cap') ?? (e.currentTarget as Element);
           const r = cap.getBoundingClientRect();
           const cx = r.left + r.width / 2;
           const cy = r.top + r.height / 2;
-          dragRef.current = { knob: id, id: e.pointerId, cx, cy, ang: Math.atan2(e.clientY - cy, e.clientX - cx), y: e.clientY };
+          dragRef.current = { knob: id, id: e.pointerId, cx, cy, ang: Math.atan2(e.clientY - cy, e.clientX - cx), y: e.clientY, moved: 0, near: Math.hypot(e.clientX - cx, e.clientY - cy) < 14 };
         }
         if (shift) for (const h of holdRef.current.values()) if (h.id === 'shift') h.used = true;
         return;
       }
       light(id, 160);
-      if (id === 'shift' || id === 'erase') {
+      if (id === 'lev16' && shift) {
+        // SHIFT + 16 LEVELS = TYPE：在 Velocity、Filter、Tune 之間輪流換
+        consumeShift();
+        setLevType((t) => {
+          const n = LEVELS_TYPES[(LEVELS_TYPES.indexOf(t) + 1) % LEVELS_TYPES.length]!;
+          setFlash(`16 LEVELS 類型：${LEVELS_LABEL[n]}`);
+          return n;
+        });
+        mark('lev16');
+        return;
+      }
+      if (id === 'lev16' && !isPointer) {
+        setLev16On((on) => !on);
+        mark('lev16');
+        return;
+      }
+      if (id === 'shift' || id === 'erase' || id === 'lev16') {
         if (isPointer) {
           holdRef.current.set(e.pointerId, { id, at: performance.now(), used: false });
           setHeld(new Set([...holdRef.current.values()].map((v) => v.id)));
           if (id === 'shift') setShiftHeld(true);
-          else setEraseHeld(true);
+          else if (id === 'erase') setEraseHeld(true);
+          else setActiveKnob('enc');
         } else if (id === 'shift') {
           setShiftLatch((l) => !l);
         } else {
@@ -622,6 +834,34 @@ export function Simulator() {
       const held = shift;
       consumeShift();
       switch (id) {
+        case 'knobfx':
+          if (held) {
+            // SHIFT + KNOB FX = FX SELECT
+            if (page === 'fxsel') {
+              setPage(prevPageRef.current);
+              return;
+            }
+            prevPageRef.current = page;
+            setFxBrowse(fxIdx);
+            setPage('fxsel');
+            return;
+          }
+          if (page === 'fxsel') {
+            setPage(prevPageRef.current);
+            return;
+          }
+          ensureCtx();
+          setKnobFxOn((on) => {
+            setFxNote(on ? null : `KNOB FX：${fx.name}`);
+            setFlash(on ? 'KNOB FX 關閉，K1–K3 回到原本的功能' : null);
+            return !on;
+          });
+          return;
+        case 'minus':
+        case 'plus':
+          if (page === 'fxsel') setFxBrowse((i) => Math.min(KNOB_FX_LIST.length - 1, Math.max(0, i + (id === 'plus' ? 1 : -1))));
+          else setFlash(held ? `${id === 'plus' ? 'REDO' : 'UNDO'}：模擬器沒有做` : '− ＋ 在這一頁的功能模擬器沒有做；選效果時才用得到');
+          return;
         case 'sample':
           if (page === 'edit') {
             setPage('main');
@@ -645,6 +885,12 @@ export function Simulator() {
           if (page === 'edit') setTab(0);
           return;
         case 'b2':
+          if (page === 'fxsel') {
+            setFxPads(new Set(Array.from({ length: 16 }, (_, i) => i + 1)));
+            setFlash('B2 All Pads：16 顆 pad 都套 Knob FX');
+            mark('fxsel');
+            return;
+          }
           if (page !== 'edit') return;
           if (held && tab === 0 && !chopOn && sample) {
             const ctx = ensureCtx();
@@ -657,6 +903,13 @@ export function Simulator() {
           setTab(1);
           return;
         case 'b3':
+          if (page === 'fxsel') {
+            setFxBypass((b) => {
+              setFlash(b ? 'Bypass 關閉，效果回來了' : 'B3 Bypass：暫時不套效果');
+              return !b;
+            });
+            return;
+          }
           if (page === 'edit') setTab(2);
           return;
         case 'seq':
@@ -679,8 +932,24 @@ export function Simulator() {
           setFlash('這顆在模擬器裡還沒有做，請照課程在實機上練');
       }
     },
-    [chopOn, consumeShift, ensureCtx, hitPad, light, mark, page, sample, seqArmed, shift, startSeq, stopSeq, tab],
+    [chopOn, consumeShift, ensureCtx, fx, fxIdx, hitPad, light, mark, page, sample, seqArmed, shift, startSeq, stopSeq, tab],
   );
+
+  /** 按一下 ENCODER：在效果選單裡就是載入反白的效果 */
+  encPressRef.current = () => {
+    light('enc', 160);
+    if (page === 'fxsel') {
+      const next = KNOB_FX_LIST[fxBrowse]!;
+      setFxIdx(fxBrowse);
+      setFxVals(fxDefaults(next.id));
+      setFxNote(`KNOB FX  ${next.name.toUpperCase()}`);
+      setFlash(`載入 ${next.name}${hasSound(next.id) ? '' : '（模擬器沒做這個效果的聲音）'}`);
+      if (next.id !== KNOB_FX_LIST[DEFAULT_FX]!.id) mark('fxsel');
+      return;
+    }
+    setFlash('按 ENCODER 在這一頁的功能模擬器沒有做');
+  };
+  markRef.current = mark;
 
   // 電腦鍵盤也能敲 pad；方向鍵轉目前選中的旋鈕
   useEffect(() => {
@@ -780,9 +1049,22 @@ export function Simulator() {
       const st =
         playing === 'countin' ? '● COUNT-IN' : playing === 'rec' ? '● REC' : playing === 'play' ? '▶ PLAY' : seqArmed ? '● READY' : '■ STOP';
       title = `SEQ01 ${PRACTICE_BPM}BPM ${st}`;
+    } else if (page === 'fxsel') {
+      tabs = ['', 'All Pads', 'Bypass'];
+      bots = ['', '', ''];
+      activeTab = fxBypass ? 2 : -1;
+      title = `FX SELECT  ${fxBrowse + 1}/${KNOB_FX_LIST.length}${fxBypass ? '  BYPASS' : ''}`;
     } else {
       title = sample ? `PAD ${SAMPLE_PAD}  ${sample.name}` : 'LOADING…';
     }
+    if (lev16On && page !== 'fxsel' && page !== 'seq' && !(page === 'edit' && tab === 0 && chopOn)) {
+      title = `16 LEVELS ${LEVELS_LABEL[levType]}${levType === 'tune' ? ` ${SCALES[scale]!.name.toUpperCase()}` : ''}`;
+    }
+    if (knobFxOn && page !== 'fxsel') {
+      bots = [paramName(fx, 'k1', shift), paramName(fx, 'k2', shift), paramName(fx, 'k3', shift)];
+      title = fxNote ?? `KNOB FX  ${fx.name.toUpperCase()}`;
+    }
+    if (held.has('lev16')) title = `SCALE ▸ ${SCALES[scale]!.name.toUpperCase()}`;
 
     const W = 186;
     const X0 = SCREEN.wave.x0;
@@ -816,7 +1098,22 @@ export function Simulator() {
         <text x={SCREEN.title.x} y={SCREEN.title.y} fill={SCREEN.title.fill} fontFamily="ui-monospace, monospace" fontSize={8}>
           {title}
         </text>
-        {page !== 'seq' &&
+        {page === 'fxsel' &&
+          [-2, -1, 0, 1, 2].map((o) => {
+            const f = KNOB_FX_LIST[fxBrowse + o];
+            if (!f) return null;
+            const y = 152 + (o + 2) * 11;
+            const cur = o === 0;
+            return (
+              <g key={`fx${o}`}>
+                {cur && <rect x={X0 - 3} y={y - 8.5} width={W + 6} height={11} rx={1.5} fill="#E8C93A" />}
+                <text x={X0} y={y} fill={cur ? '#0C130F' : '#E8C93A'} opacity={cur ? 1 : 0.6} fontFamily="ui-monospace, monospace" fontSize={8}>
+                  {`${fxBrowse + o + 1 < 10 ? ' ' : ''}${fxBrowse + o + 1} ${f.name}${fxBrowse + o === fxIdx ? '  ●' : ''}`}
+                </text>
+              </g>
+            );
+          })}
+        {page !== 'seq' && page !== 'fxsel' &&
           pk.map((p, i) => {
             const h = Math.max(1, p * H);
             return (
@@ -838,7 +1135,7 @@ export function Simulator() {
               </text>
             </g>
           ))}
-        {playhead !== null && page !== 'seq' && (
+        {playhead !== null && page !== 'seq' && page !== 'fxsel' && (
           <line x1={X0 + playhead * W} x2={X0 + playhead * W} y1={CY - H - 4} y2={CY + H + 4} stroke="#E2483F" strokeWidth={1.2} />
         )}
         {page === 'seq' && (
@@ -861,7 +1158,7 @@ export function Simulator() {
         ))}
       </g>
     );
-  }, [activeKnob, chopOn, chopType, curSlice, events, page, playhead, playing, sample, seqArmed, seqStep, shift, slices, tab, thresh, totalSteps]);
+  }, [activeKnob, chopOn, chopType, curSlice, events, fx, fxBrowse, fxBypass, fxIdx, fxNote, held, knobFxOn, lev16On, levType, page, playhead, playing, sample, scale, seqArmed, seqStep, shift, slices, tab, thresh, totalSteps]);
 
   /* ───────────────────────── 版面 ───────────────────────── */
 
@@ -874,13 +1171,16 @@ export function Simulator() {
   if (chopOn) litAll.add('chop');
   if (page === 'edit') litAll.add('sample');
   if (page === 'seq') litAll.add('seq');
+  if (knobFxOn || page === 'fxsel') litAll.add('knobfx');
+  if (lev16On) litAll.add('lev16');
+  if (page === 'fxsel') for (const p of fxPads) litAll.add(`p${p}`);
 
   const knobName =
     activeKnob &&
-    (({ k1: 'K1', k2: 'K2', k3: shift ? 'SHIFT + K3' : 'K3' }) as const)[activeKnob];
+    (activeKnob === 'enc' ? 'ENCODER' : `${shift ? 'SHIFT + ' : ''}${activeKnob.toUpperCase()}`);
 
   return (
-    <div className="grid items-start gap-5 split:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] split:gap-7">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 split:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] split:gap-7">
       <div className="sticky top-[54px] z-20 -mx-[14px] border-b border-[#2C3036] bg-stage-2 px-[14px] pb-3 pt-2 split:top-[68px] split:mx-0 split:rounded-[14px] split:border split:p-4">
         <div
           ref={panelRef}
@@ -899,8 +1199,10 @@ export function Simulator() {
         </div>
         <div className="mt-2 flex items-center gap-2">
           <span className="label-mono min-w-0 flex-1 truncate text-[#8D9299]">
-            {knobName
-              ? `旋鈕 ${knobName}：繞圈拖、滾輪或 − ＋`
+            {held.has('lev16')
+              ? '16 LEVELS 按住中：另一指轉 ENCODER 選音階（滑鼠：直接滾滾輪）'
+              : knobName
+              ? `${knobName}：繞圈拖、滾輪或 − ＋${activeKnob === 'enc' ? '，點一下是按下' : ''}`
               : shiftHeld
                 ? 'SHIFT 按住中：另一隻手指按第二個鍵'
                 : shiftLatch
@@ -913,7 +1215,7 @@ export function Simulator() {
             type="button"
             aria-label="旋鈕往左"
             disabled={!activeKnob}
-            onClick={() => activeKnob && turn(activeKnob, -0.03, shift)}
+            onClick={() => activeKnob && turn(activeKnob, activeKnob === 'enc' ? -0.04 : -0.03, shift)}
             className="grid h-10 w-10 place-items-center rounded-full border border-[#3A3F46] text-lg text-white disabled:opacity-30"
           >
             −
@@ -922,7 +1224,7 @@ export function Simulator() {
             type="button"
             aria-label="旋鈕往右"
             disabled={!activeKnob}
-            onClick={() => activeKnob && turn(activeKnob, 0.03, shift)}
+            onClick={() => activeKnob && turn(activeKnob, activeKnob === 'enc' ? 0.04 : 0.03, shift)}
             className="grid h-10 w-10 place-items-center rounded-full border border-[#3A3F46] text-lg text-white disabled:opacity-30"
           >
             ＋
@@ -995,7 +1297,9 @@ export function Simulator() {
             <li>· 按鍵位置、螢幕上下排標籤、Chop 的五種切法依官方手冊 v1.4.0 與本站課程。</li>
             <li>· SHIFT、ERASE 跟實機一樣要按住：手機用兩隻手指；電腦按住鍵盤 Shift，或快速點一下 SHIFT 鎖住一次。</li>
             <li>· Threshold 的切點是網頁自己算的，位置不會跟實機一模一樣。</li>
-            <li>· ERASE 只做了「按住 ERASE＋pad 刪掉那顆 pad 的音」；Loop、Fine、Warp、Reso、Pad FX、Knob FX、16 LEVELS 還沒做。</li>
+            <li>· Knob FX 的 28 種效果名稱與 K1–K3 參數名稱照手冊；聲音只做了 Delay、三種 Filter、三種 Reverb、Tube Drive、Soft Clipper、Pumper、Auto-Pan，SHIFT 那排參數沒做聲音。模擬器預設 16 顆 pad 都套。</li>
+            <li>· 16 LEVELS 的三種類型、19 種音階、PAD 4 是原音高照手冊；音階的音程是一般樂理定義，手冊沒列。</li>
+            <li>· ERASE 只做了「按住 ERASE＋pad 刪掉那顆 pad 的音」；Loop、Fine、Warp、Reso、Pad FX、Flex Beat 還沒做。</li>
             <li>· 聲音是瀏覽器合成的，不是機器的原廠音色。</li>
           </ul>
         </section>

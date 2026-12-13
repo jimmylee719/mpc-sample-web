@@ -15,6 +15,7 @@ export const s3_02: Lesson = {
   prerequisites: ['s3-01'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：SHIFT + PAD 11 RESAMPLE 會把目前序列的全部聲音錄成新樣本',
+    'Akai 官方使用手冊 v1.4.0 (RevA) Updates in v1.4：用 Sequence Length 錄樣本，錄完會在序列開頭自動加一個事件，新樣本立刻接著播',
     'Akai 官方使用手冊 v1.3.0 (RevA)：Sample Record 頁 K1 選來源（含 Resample）、K2 Rec Length 的 FREE 與 SEQ；SHIFT + SAMPLE RECORD 撈回最近錄音（Recall）',
     'Akai 官方影片《Getting Started with MPC Sample | Resampling》0:28：SAMPLE REC 把來源改成 Resample、長度設 Sequence、敲 pad 待命後按 PLAY 會自己停',
     'Akai 官方影片《Getting Started with MPC Sample | Resampling》1:59：SHIFT + PAD 11 再敲空 pad 直接收進去',
@@ -247,6 +248,11 @@ export const s3_02: Lesson = {
       targets: ['play'],
       screen: { t1: '● REC   SEQ LENGTH', wave: 91 },
       hear: '序列播一輪，同時被錄進 PAD 15',
+      note: {
+        kind: 'tip',
+        title: '1.4：錄完馬上接著播',
+        body: '韌體 1.4.0 起，用 Seq 長度錄完，序列開頭會自動放一個 PAD 15 的音。新樣本下一輪就跟著播，像 looper 一樣。',
+      },
     },
     {
       ch: 5,

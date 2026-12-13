@@ -101,7 +101,7 @@ P();
 
 P('## 網頁模擬器 / Web simulator');
 P();
-P(`- [MPC Sample 網頁模擬器](${SITE.url}/simulator)：在瀏覽器裡按面板練手順。按住 SHIFT／ERASE 再按第二顆（手機兩指、電腦按住鍵盤 Shift）；旋鈕可繞圈拖或滾輪轉；修剪、Tune、Filter、Chop 三種切法、序列錄音；可載入自己的音檔（不上傳）`);
+P(`- [MPC Sample 網頁模擬器](${SITE.url}/simulator)：在瀏覽器裡按面板練手順。按住 SHIFT／ERASE 再按第二顆（手機兩指、電腦按住鍵盤 Shift）；旋鈕可繞圈拖或滾輪轉；修剪、Tune、Filter、Chop 三種切法、Knob FX（SHIFT + KNOB FX 選效果與 pad）、16 LEVELS（按住 16 LEVELS 轉 ENCODER 選 19 種音階）、序列錄音；可載入自己的音檔（不上傳）。頁面下方有韌體更新接線練習：電腦網頁、Updater 程式、iPhone／iPad（USB-C 與 Lightning）`);
 P();
 
 P('## 課程 / Lessons');

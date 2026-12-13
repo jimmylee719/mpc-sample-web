@@ -18,6 +18,20 @@ export interface TroubleEntry {
 
 export const troubles: TroubleEntry[] = [
   {
+    id: 'ram-warning',
+    symptom: '螢幕跳出記憶體（RAM）快滿的警告',
+    cause: '韌體 1.4.0 起，RAM 用量超過 80% 會跳警告。通常是專案裡載了太多、太長的樣本。',
+    fix: '到 MIDI Config 選 Usage Monitor，看 CPU、RAM、內建與記憶卡用量。把用不到的樣本從 pad 清掉，長樣本先修短再存。',
+    source: '官方手冊 v1.4.0 (RevA) Updates in v1.4：System Usage Monitor 在 MIDI Configuration 選單；RAM 用量超過 80% 會出現警告',
+  },
+  {
+    id: 'update-page-wont-open',
+    symptom: '接上電腦或手機，mpc-sample.local 打不開',
+    cause: '瀏覽器還沒找到機器，或用的線只能充電、不能傳資料。',
+    fix: '先接 USB-C 再開機；接著線把機器關掉重開。還不行就輸入 192.168.155.1。換一條能傳資料的線。Windows 10 改用官網的 Updater 程式。',
+    source: '官方手冊 v1.4.0 (RevA) Firmware Updates；Akai 支援文章〈MPC Sample Firmware Update〉（備用網址 192.168.155.1、iOS 要用能傳資料的線、Windows 10 用 Updater 程式）',
+  },
+  {
     id: 'no-sound-mic',
     symptom: '選了麥克風之後，內建喇叭就沒聲音了',
     cause: '不是故障。來源選 Mic、Monitor 設 On 或 Auto 時，機器會自動關掉喇叭。',

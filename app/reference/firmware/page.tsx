@@ -30,7 +30,7 @@ const QUICK = [
   {
     question: 'MPC Sample 怎麼更新韌體？',
     answer:
-      '用隨附的 USB-C 線接電腦並開機，瀏覽器打開 mpc-sample.local（連不上就輸入 192.168.155.1），網頁會自動檢查版本並引導更新。官方建議 1.4 用 MPC Sample Desktop Updater，或下載更新檔後在網頁的 Manual Firmware Upload 上傳；Windows 10 請改用官網的 Firmware Update 程式。',
+      '電腦：用隨附的 USB-C 線接上再開機，瀏覽器打開 mpc-sample.local（連不上就輸入 192.168.155.1），網頁會自動檢查版本。1.4 官方建議用 MPC Sample Updater 程式（開機時按住 CHOP、MUTE、SAMPLE SELECT），Windows 10 只能用程式。iPhone／iPad：先下載韌體檔，用 USB-C 線接（Lightning 機型要相機轉接器＋20W 電源），瀏覽器開 mpc-sample.local 按 Manual Firmware Upload。Android 官方沒寫。',
   },
   {
     question: '更新韌體會不會讓舊專案不能用？',

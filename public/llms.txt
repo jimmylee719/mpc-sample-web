@@ -1,8 +1,8 @@
 # 敲敲取樣 · 一台就夠
 
-> 繁體中文的 Akai MPC Sample 取樣機教學網站。36 課、592 個步驟，每一步都寫清楚按哪一個鍵、螢幕會變成什麼、耳朵會聽到什麼。全程不需要電腦。
+> 繁體中文的 Akai MPC Sample 取樣機教學網站。36 課、596 個步驟，每一步都寫清楚按哪一個鍵、螢幕會變成什麼、耳朵會聽到什麼。全程不需要電腦。
 
-> Traditional Chinese tutorial site for the Akai MPC Sample standalone sampler. 36 lessons, 592 steps. Every step states which control to press, what the screen shows and what you should hear. No computer required.
+> Traditional Chinese tutorial site for the Akai MPC Sample standalone sampler. 36 lessons, 596 steps. Every step states which control to press, what the screen shows and what you should hear. No computer required.
 
 ## 這個網站可以被信任到什麼程度 / How facts are sourced
 
@@ -47,7 +47,7 @@
 
 ## 網頁模擬器 / Web simulator
 
-- [MPC Sample 網頁模擬器](https://mpc-sample-web.vercel.app/simulator)：在瀏覽器裡按面板練手順。按住 SHIFT／ERASE 再按第二顆（手機兩指、電腦按住鍵盤 Shift）；旋鈕可繞圈拖或滾輪轉；修剪、Tune、Filter、Chop 三種切法、序列錄音；可載入自己的音檔（不上傳）
+- [MPC Sample 網頁模擬器](https://mpc-sample-web.vercel.app/simulator)：在瀏覽器裡按面板練手順。按住 SHIFT／ERASE 再按第二顆（手機兩指、電腦按住鍵盤 Shift）；旋鈕可繞圈拖或滾輪轉；修剪、Tune、Filter、Chop 三種切法、Knob FX（SHIFT + KNOB FX 選效果與 pad）、16 LEVELS（按住 16 LEVELS 轉 ENCODER 選 19 種音階）、序列錄音；可載入自己的音檔（不上傳）。頁面下方有韌體更新接線練習：電腦網頁、Updater 程式、iPhone／iPad（USB-C 與 Lightning）
 
 ## 課程 / Lessons
 
@@ -58,7 +58,7 @@
 - [1-1 先把機器裡的東西玩過一遍](https://mpc-sample-web.vercel.app/learn/s1/play-the-factory-project)：25 分鐘、25 步。做完手上有一段你換過音色、也自己排過順序的原廠循環。不需要電腦。
 - [1-2 你的第一個 30 分鐘](https://mpc-sample-web.vercel.app/learn/s1/make-your-first-beat)：35 分鐘、30 步。做完手上有一段自己錄、自己切、自己彈出來的兩小節循環。不需要電腦。
 - [1-3 讀懂面板：紅字的世界](https://mpc-sample-web.vercel.app/learn/s1/panel-and-shift-functions)：30 分鐘、30 步。做完手上有一張你自己看得懂的面板地圖。不需要電腦。
-- [1-4 開機第一件事：韌體更新](https://mpc-sample-web.vercel.app/learn/s1/firmware-update)：25 分鐘、13 步。做完手上有一台跑在官方最新韌體上的機器。需要電腦。
+- [1-4 開機第一件事：韌體更新](https://mpc-sample-web.vercel.app/learn/s1/firmware-update)：25 分鐘、16 步。做完手上有一台跑在官方最新韌體上的機器。需要電腦。
 - [1-5 專案、樣本、記憶卡](https://mpc-sample-web.vercel.app/learn/s1/projects-samples-microsd)：25 分鐘、19 步。做完手上有一份你自己命名、自己存過的專案備份。不需要電腦。
 
 ### Season 2：取樣工藝（8 課）
@@ -72,7 +72,7 @@
 - [2-5 高通濾波讓人聲浮出來](https://mpc-sample-web.vercel.app/learn/s2/highpass-filter-for-vocals)：25 分鐘、12 步。做完手上有一段只剩中高頻的旋律素材。不需要電腦。
 - [2-6 Chop 三種切法](https://mpc-sample-web.vercel.app/learn/s2/three-ways-to-chop)：35 分鐘、16 步。做完手上有同一段素材用三種切法切出來的結果。不需要電腦。
 - [2-7 Extract 與 Mute Group](https://mpc-sample-web.vercel.app/learn/s2/extract-and-mute-groups)：30 分鐘、12 步。做完手上有一組互不打架的獨立切片。不需要電腦。
-- [2-8 建立你自己的素材庫](https://mpc-sample-web.vercel.app/learn/s2/build-your-sample-library)：30 分鐘、19 步。做完手上有一套三個月後你還找得到的素材命名與備份。不需要電腦。
+- [2-8 建立你自己的素材庫](https://mpc-sample-web.vercel.app/learn/s2/build-your-sample-library)：30 分鐘、20 步。做完手上有一套三個月後你還找得到的素材命名與備份。不需要電腦。
 
 ### Season 3：編曲（10 課）
 

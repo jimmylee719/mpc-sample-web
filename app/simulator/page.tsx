@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { Simulator } from '@/components/sim/Simulator';
+import { FirmwareUpdateSim } from '@/components/sim/FirmwareUpdateSim';
 import { withShare } from '@/content/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumb, webApp } from '@/content/seo';
 
 export const metadata: Metadata = withShare({
-  title: 'MPC Sample 網頁模擬器 — 不用機器也能練修剪與切片',
+  title: 'MPC Sample 網頁模擬器 — 練修剪、切片、Knob FX、16 Levels 與韌體更新',
   description:
-    '在瀏覽器裡直接按 MPC Sample 的面板：敲 pad、進 SAMPLE 修頭尾、Tune 與 Filter、CHOP 三種切法、SEQ RECORD 錄一段。可以載入自己的音檔練習，檔案不會上傳。',
+    '在瀏覽器裡直接按 MPC Sample 的面板：敲 pad、修頭尾、CHOP 三種切法、Knob FX 換效果、16 Levels 與 1.4 音階、SEQ RECORD 錄一段，還有接電腦或 iPhone 更新韌體的步驟練習。檔案不會上傳。',
 });
 
 export default function SimulatorPage() {
@@ -17,14 +18,17 @@ export default function SimulatorPage() {
         data={webApp({
           name: 'MPC Sample 網頁模擬器',
           description:
-            '在瀏覽器裡按 Akai MPC Sample 的面板練手順：按住 SHIFT 的組合鍵、轉 K1–K3 旋鈕修剪、Chop 三種切法、序列錄音。可載入自己的音檔，檔案不會上傳。',
+            '在瀏覽器裡按 Akai MPC Sample 的面板練手順：按住 SHIFT 的組合鍵、轉 K1–K3 旋鈕修剪、Chop 三種切法、Knob FX、16 Levels 音階、序列錄音，以及韌體更新的接線步驟。可載入自己的音檔，檔案不會上傳。',
           path: '/simulator',
           features: [
             '按住 SHIFT 或 ERASE 再按第二顆鍵（手機用兩指）',
             '旋鈕可繞圈拖、滑鼠滾輪轉',
             'SAMPLE 修頭尾、Tune 變調、Filter',
             'CHOP：Threshold、Regions 4/8/16、Manual',
+            'Knob FX：SHIFT + KNOB FX 選 28 種效果、選 pad、B2 All Pads、B3 Bypass',
+            '16 LEVELS：Velocity／Filter／Tune，按住 16 LEVELS 轉 ENCODER 選 19 種音階',
             'SEQ RECORD 即時錄音並量化到 1/16',
+            '韌體更新步驟：電腦網頁、Updater 程式、iPhone／iPad',
             '載入自己的音檔練習（本機處理不上傳）',
           ],
         })}
@@ -45,6 +49,7 @@ export default function SimulatorPage() {
         </p>
       </header>
       <Simulator />
+      <FirmwareUpdateSim />
     </main>
   );
 }

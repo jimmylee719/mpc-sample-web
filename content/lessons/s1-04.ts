@@ -14,7 +14,7 @@ export const s1_04: Lesson = {
   verifiedDate: '2026-12-13',
   prerequisites: ['s1-02'],
   sources: [
-    'Akai 官方支援：MPC Sample Firmware Update（更新方式、Windows 10 例外、Update Mode 組合鍵）',
+    'Akai 官方支援：MPC Sample Firmware Update（2026-12-13 重新查核）：1.4 建議 Windows 10／11 與 macOS 用 MPC Sample Updater 程式，開機時按住 CHOP、MUTE、SAMPLE SELECT，接 USB-C 後按 UPDATE MPC SAMPLE；iOS 用 Manual Firmware Upload；USB-C 孔的 iPhone／iPad 用隨附線，Lightning 孔要 Lightning 對 USB 3 相機轉接器＋20W USB-C 電源＋能傳資料的 USB-A 對 USB-C 線；未提及 Android',
     'Akai 官方使用手冊 v1.4.0 (RevA) Setup > Firmware Updates：網址 mpc-sample.local，連不上改輸入 192.168.155.1；網頁會自動讀出目前韌體版本；更新到 v1.4 建議用 MPC Sample Desktop Updater，或下載更新檔用網頁的 Manual Firmware Upload；Windows 10 改用 akaipro.com/mpc-sample 下載頁的 MPC Sample Firmware Update 程式；也可用 inMusic Software Center；Project 選單只有 Load／Save／New／SD Card Access',
     'Akai 官方影片《Getting Started with MPC Sample | How to Update MPC Sample》0:10：先開機再接上附的 USB-C 線，到指定網址按 Update，會自動下載最新韌體並更新，完成後自動重開機',
   ],
@@ -77,8 +77,8 @@ export const s1_04: Lesson = {
       hear: '—',
       note: {
         kind: 'tip',
-        title: '所以不挑系統',
-        body: 'Mac、Linux 都可以。有 USB-C 埠的 iOS 裝置也行，官方明說支援。',
+        title: '手機也能更新',
+        body: 'iPhone、iPad 也可以，下一段有手機的接法。Android 官方沒寫，尚未驗證。',
       },
     },
     {
@@ -107,17 +107,53 @@ export const s1_04: Lesson = {
     },
     {
       ch: 2,
-      say: 'Windows 10 是唯一的例外。要到官網下載頁抓 <b>MPC Sample Firmware Update</b> 程式。',
+      say: '更新到 1.4，官方建議用 <b>MPC Sample Updater</b> 程式。Windows 10 只能走這條。',
       targets: ['r_usb'],
       screen: { t1: 'UPDATING' },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '去哪裡下載',
+        body: '到 akaipro.com 的 MPC Sample 下載頁。Mac、Windows 10、Windows 11 都有。',
+      },
+    },
+    {
+      ch: 2,
+      say: '用程式更新要進 Update Mode。<b>開機同時按住 CHOP、MUTE、SAMPLE SELECT</b>。',
+      targets: ['chop', 'mute', 'ssel'],
+      screen: { t1: 'UPDATE MODE' },
       hear: '—',
     },
     {
       ch: 2,
-      say: 'Windows 10 還要進 Update Mode。<b>開機同時按住 CHOP、MUTE、SAMPLE SELECT</b>。',
-      targets: ['chop', 'mute', 'ssel'],
-      screen: { t1: 'UPDATE MODE' },
+      say: '再用 <b>USB-C</b> 接電腦，打開程式按 <b>UPDATE MPC SAMPLE</b>，等它跑完。',
+      targets: ['r_usb'],
+      screen: { t1: 'UPDATING' },
       hear: '—',
+      note: {
+        kind: 'tip',
+        title: '想先在網頁上練一遍',
+        body: '模擬器頁最下面有「韌體更新練習」，電腦、iPhone 三種接法都能一步一步點。',
+      },
+    },
+    {
+      ch: 2,
+      say: '用手機更新：先在手機下載韌體檔。USB-C 孔的 iPhone、iPad 用隨附的 <b>USB-C</b> 線直接接。',
+      targets: ['r_usb'],
+      screen: { t1: 'USB' },
+      hear: '—',
+    },
+    {
+      ch: 2,
+      say: '手機瀏覽器開 <b>mpc-sample.local</b>。按 <b>Manual Firmware Upload</b>，選剛下載的檔案。',
+      targets: ['r_usb'],
+      screen: { t1: 'UPDATING' },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: 'Lightning 孔的 iPhone',
+        body: '要 Apple 的 Lightning 對 USB 3 相機轉接器。充電孔插 20W USB-C 電源。再用能傳資料的 USB-A 對 USB-C 線接機器。',
+      },
     },
     {
       ch: 2,

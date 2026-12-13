@@ -17,6 +17,7 @@ export const s2_08: Lesson = {
     'Akai 官方使用手冊 v1.3.0 (RevA)：SHIFT + SAMPLE SEL 為 Save Sample；Project 選單的 SD Card Access 會把 microSD 掛載成電腦的外接磁碟，手冊註明 microSD 不含在盒裝內',
     'Akai 官方影片《Getting Started with MPC Sample | Load and Save Samples》0:00：選 pad 再按 Sample Select 進內建音色庫，按下旋鈕載入；0:39：External 是記憶卡；0:55：SHIFT + COPY 複製到別顆 pad；1:04：按住 ERASE 敲 pad 清掉樣本；1:12：SHIFT + Sample Select 存樣本，旋鈕改名，選 Internal 或 External 後 Do It',
     'Akai 官方影片《Getting Started with MPC Sample | Transferring Sounds from Mac and PC》0:16：SHIFT + PAD 16 選 SD Card Access，記憶卡掛到電腦桌面，拖拉樣本與專案，完成後按 Exit',
+    'Akai 官方使用手冊 v1.4.0 (RevA)：Sample Select 中按住 SHIFT 轉 K3 調試聽音量（1.4 新增 Preview Volume）',
     'Akai 官方使用手冊 v1.4.0 (RevA)：Sample Select 中按 B2 切換 Internal 與 External（有插 microSD 時），已與社群影片 Sarah2ill、Bolo Da Producer 說法相符；External 預設進入自動建立的 MPC-Sample/Samples 資料夾',
     '社群影片（Sarah2ill、Bolo Da Producer）：自己的資料夾在 External 的 User 底下。與手冊寫法不同，本站以手冊為準',
     '命名與備份規範為本站整理',
@@ -185,6 +186,19 @@ export const s2_08: Lesson = {
       targets: ['enc'],
       screen: { t1: 'DRUMS/KICK_SOFT_01' },
       hear: '敲那顆 pad，聽到剛載入的聲音',
+    },
+    {
+      ch: 4,
+      say: '試聽太大聲或太小聲？<b>按住 SHIFT 轉 K3</b>，調的是試聽音量。',
+      targets: ['k3'],
+      shift: true,
+      screen: { t1: 'PREVIEW VOLUME' },
+      hear: '瀏覽時的試聽聲變大或變小',
+      note: {
+        kind: 'tip',
+        title: '1.4 才有',
+        body: '韌體 1.4.0 新增。只改試聽，不改樣本本身的音量。',
+      },
     },
     {
       ch: 4,
