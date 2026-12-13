@@ -7,7 +7,7 @@ export const s4_07: Lesson = {
   index: 7,
   title: '機上母帶能做到哪裡',
   outcome: '一首音量夠、但你知道極限在哪的成品',
-  minutes: 20,
+  minutes: 23,
   chapters: ['先說做不到什麼', '做得到的三件事', '什麼時候該收手'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -16,6 +16,7 @@ export const s4_07: Lesson = {
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Knob FX 的 Limiter 與 Bus Compressor、Sample 頁的 Filter 功能、四個效果引擎清單',
     '取捨建議為本站整理，不是官方說法',
+    '社群影片 NervousCook$《EP-12 - Sample Mix》與《EP-04 - Audio Out》、loopop《Does it BEAT the Competition?》9:25：音量平衡與監聽方式，尚未驗證',
   ],
   checkpoints: [
     '你知道這台沒有專用的母帶等化器',
@@ -52,6 +53,18 @@ export const s4_07: Lesson = {
     },
     {
       ch: 1,
+      say: '動 Limiter 之前，先把<b>各顆 pad 的音量</b>排好。母帶救不回失衡的混音。',
+      targets: ['fader'],
+      screen: { t1: 'PAD LEVEL' },
+      hear: '各層音量變平衡',
+      note: {
+        kind: 'tip',
+        title: '社群的做法',
+        body: '社群教學在 Mix 頁用 K1 調音量、K3 調左右，推桿也能調音量。按住 SHIFT 可調整個 kit，尚未驗證。',
+      },
+    },
+    {
+      ch: 1,
       say: '做得到的第一件：<b>用 Limiter 把整體音量拉齊</b>。這是最有效的一步。',
       targets: ['knobfx'],
       screen: { t1: 'LIMITER', bots: ['Gain', 'Ceiling', 'Release'] },
@@ -85,10 +98,27 @@ export const s4_07: Lesson = {
     },
     {
       ch: 2,
-      say: '判斷標準很簡單。<b>用手機喇叭聽一次</b>，聽得清楚就夠了。',
+      say: '判斷標準很簡單。先用<b>機身喇叭</b>聽一次，再用手機喇叭聽，聽得清楚就夠了。',
       targets: ['vol'],
-      screen: { t1: 'CHECK ON PHONE' },
+      screen: { t1: 'CHECK ON SPEAKER' },
       hear: '在小喇叭上的樣子',
+      note: {
+        kind: 'tip',
+        title: '小喇叭聽不到低音',
+        body: '社群評測指出機身喇叭是單聲道，200 Hz 以下幾乎聽不到。低頻要靠耳機判斷。',
+      },
+    },
+    {
+      ch: 2,
+      say: '<b>插上耳機</b>再聽一次低頻。大鼓和貝斯要分得開。',
+      targets: ['r_phones'],
+      screen: { t1: 'PHONES' },
+      hear: '低頻的真實樣子',
+      note: {
+        kind: 'tip',
+        title: '插上之後喇叭會停',
+        body: '社群教學指出插上耳機或主輸出後，機身喇叭就不出聲，VOL 改管輸出音量。尚未驗證。',
+      },
     },
     {
       ch: 2,

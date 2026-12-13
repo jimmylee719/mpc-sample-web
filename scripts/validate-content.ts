@@ -9,6 +9,8 @@ import { officialVideos, communityVideos } from '../content/videos';
 import { officialTutorial, officialChapters } from '../content/reference/official-order';
 import { validateLessons, validateGenres, validateVideoRegistry } from './lib/validate';
 import { printIssues } from './lib/report';
+import { allDigests, digestModules } from '../content/digests/index';
+import { allVideos } from '../content/videos';
 
 function main(): void {
   console.log('內容驗證開始…');
@@ -38,6 +40,50 @@ function main(): void {
             detail: `對照到不存在的課程「${id}」`,
           });
         }
+      }
+    }
+  }
+
+  // ── 影片重點（types/digest.ts）──────────────────────────
+  // 法律紅線：這是自己的話寫的重點，不是逐字稿。所以字數與點數有硬上限。
+  const lessonSteps = new Map(lessons.map((l) => [l.id, l.steps.length]));
+  const knownVideoIds = new Set([
+    ...allVideos.map((v) => v.youtubeId),
+    ...lessons.flatMap((l) => (l.videos ?? []).map((v) => v.youtubeId)),
+    ...genres.flatMap((g) => (g.videos ?? []).map((v) => v.youtubeId)),
+  ]);
+  const seenDigest = new Set<string>();
+  for (const d of allDigests) {
+    const where = `digest · ${d.youtubeId}`;
+    const bad = (detail: string) => issues.push({ code: 'BAD_VIDEO', where, detail });
+    if (seenDigest.has(d.youtubeId)) bad('同一支影片整理了兩次');
+    seenDigest.add(d.youtubeId);
+    if (!knownVideoIds.has(d.youtubeId)) bad('這支影片沒有登記在 content/videos.ts 或任何課程／曲風，前台不會顯示');
+    if (d.source !== 'captions') bad('source 必須是 captions');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.digestedDate)) bad('digestedDate 必須是 YYYY-MM-DD');
+    if (!d.gist || [...d.gist].length > 60) bad('gist 必填且 ≤ 60 字');
+    if (d.points.length === 0 || d.points.length > 12) bad(`points 要 1–12 點，現在 ${d.points.length} 點`);
+    let total = 0;
+    for (const p of d.points) {
+      const len = [...p.text.replace(/\s/g, '')].length;
+      total += len;
+      if (len > 60) bad(`重點「${p.text.slice(0, 12)}…」有 ${len} 字，超過 60 字`);
+      if (!/^(\d+:)?\d{1,2}:\d{2}$/.test(p.t)) bad(`時間「${p.t}」格式不對，要 m:ss`);
+      if (p.lesson !== undefined) {
+        const n = lessonSteps.get(p.lesson);
+        if (n === undefined) bad(`指向不存在的課程「${p.lesson}」`);
+        else if (p.step !== undefined && (p.step < 1 || p.step > n)) bad(`${p.lesson} 只有 ${n} 步，沒有第 ${p.step} 步`);
+      } else if (p.step !== undefined) bad('有 step 就必須寫 lesson');
+    }
+    if (total > 600) bad(`重點總長 ${total} 字，超過 600 字。這是摘要，不是文字版`);
+    for (const banned of ['transcript', 'captionsText', 'subtitles']) {
+      if (banned in (d as unknown as Record<string, unknown>)) bad(`出現 ${banned} 欄位：逐字稿是紅線`);
+    }
+  }
+  for (const m of digestModules) {
+    for (const t of m.techniques?.items ?? []) {
+      if (t.lesson && !lessonSteps.has(t.lesson)) {
+        issues.push({ code: 'BAD_PREREQUISITE', where: `technique · ${t.id}`, detail: `指向不存在的課程「${t.lesson}」` });
       }
     }
   }

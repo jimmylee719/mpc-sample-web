@@ -7,7 +7,7 @@ export const s4_02: Lesson = {
   index: 2,
   title: 'Pad FX 16 種實戰',
   outcome: '一段用手指即時做出效果變化的循環',
-  minutes: 25,
+  minutes: 28,
   chapters: ['十六顆 pad 十六種效果', '力度就是控制量', '四個的上限', 'Latch 鎖住'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -16,6 +16,7 @@ export const s4_02: Lesson = {
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Pad FX 用 PADS 1–16 觸發、力道越大效果越重、同時最多四個、B1 為 Latch',
     '操作流程為實機實測後自行撰寫',
+    'Akai 官方影片《Getting Started with MPC Sample | Using Effects》0:18：壓 pad 觸發、壓越重效果越明顯；0:51：按住 pad 再按 Latch 鎖住；0:58：同時最多四個',
   ],
   videos: [
     {
@@ -47,6 +48,11 @@ export const s4_02: Lesson = {
       targets: ['padfx'],
       screen: { t1: 'PAD FX', tabs: ['Latch', '', ''], bots: ['', '', ''] },
       hear: '—',
+      note: {
+        kind: 'warn',
+        title: '這時候 pad 敲不出鼓聲',
+        body: '社群影片提醒：Pad FX 模式下 pad 是效果開關，不會播樣本。再按一次 PAD FX 讓燈熄掉就回來了，尚未驗證。',
+      },
     },
     {
       ch: 0,
@@ -87,6 +93,11 @@ export const s4_02: Lesson = {
       targets: ['k1', 'k2', 'k3'],
       screen: { t1: 'LP FILTER', bots: ['Freq', 'Reso', 'Mix'] },
       hear: '效果的個性改變',
+      note: {
+        kind: 'tip',
+        title: '旋鈕跟著最後壓的那一個',
+        body: '社群評測指出：旋鈕調的是你最後壓的那個效果。每個 Pad FX 最多三個參數，沒有 SHIFT 第二層，尚未驗證。',
+      },
     },
     {
       ch: 2,
@@ -102,10 +113,23 @@ export const s4_02: Lesson = {
     },
     {
       ch: 3,
-      say: '想讓效果一直開著，按 <b>B1</b> 就是 <b>Latch</b>，把它鎖在目前的量。',
-      targets: ['b1'],
+      say: '<b>按住那顆 pad</b> 壓到想要的量，再按 <b>B1</b>（Latch）鎖住。',
+      targets: ['p6', 'b1'],
       screen: { t1: 'LATCH ON', tabs: ['Latch', '', ''] },
       hear: '手放開效果還在',
+    },
+    {
+      ch: 3,
+      say: '想把效果留下來，用 <b>SHIFT + PAD 11</b>（RESAMPLE），再敲一顆<b>空 pad</b>。',
+      targets: ['p11'],
+      shift: true,
+      screen: { t1: 'RESAMPLE' },
+      hear: '新 pad 裡是帶著效果的整段',
+      note: {
+        kind: 'warn',
+        title: '效果不會記進序列',
+        body: '社群影片指出：Pad FX 只能現場玩，序列不會記住。下次開機就沒了，要留就 resample。尚未驗證。',
+      },
     },
     {
       ch: 3,

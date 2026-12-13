@@ -15,6 +15,7 @@ export const s5_04: Lesson = {
   prerequisites: ['s5-01'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：NOTE REPEAT 按一下啟用、長按為暫時啟用、用 B1–B3 選時值、啟用中按住 SHIFT 顯示三連音時值',
+    '社群影片（尚未驗證）：T.J. Guardino《weird approach to finger drumming with MPC Sample》0:08 把鼓排成右側一直列；RAUL《Akai MPC LIVE - Finger Drumming Basics》5:33 建議新手先練大鼓一、三拍與小鼓二、四拍（MPC Live）',
     '練習方法為本站整理',
   ],
   checkpoints: [
@@ -37,6 +38,11 @@ export const s5_04: Lesson = {
       targets: ['p3', 'p4'],
       screen: { t1: 'HATS' },
       hear: 'hi-hat 兩種',
+      note: {
+        kind: 'tip',
+        title: '社群做法：鼓排成一直列',
+        body: '有人把四個鼓聲排在最右邊一直列，一隻手就打得完。另一手空出來打過門與鬼音。',
+      },
     },
     {
       ch: 0,
@@ -90,6 +96,11 @@ export const s5_04: Lesson = {
       targets: ['p1', 'p2'],
       screen: { t1: 'WEEK 1' },
       hear: '大鼓小鼓交替',
+      note: {
+        kind: 'tip',
+        title: '社群建議的第一個節奏',
+        body: '大鼓打一、三拍，小鼓打二、四拍。穩了再加一顆樣本一起打，再加 hi-hat。',
+      },
     },
     {
       ch: 2,

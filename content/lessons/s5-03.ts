@@ -15,6 +15,8 @@ export const s5_03: Lesson = {
   prerequisites: ['s5-02'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：按 MUTE 啟用靜音功能，長按可暫時啟用、放開解除；靜音的 pad 亮紅，未靜音亮黃；SHIFT + MUTE 為 UNMUTE ALL',
+    '社群影片（尚未驗證）：NervousCook$《EP-20 Basic Mute Functions》0:16–0:56 示範 MUTE、紅燈代表靜音、SHIFT + MUTE 全部解除，與手冊一致',
+    'Akai 官方影片《Getting Started with MPC Sample | Using External MIDI and Synths》0:59：與外部合成器同步播放時照樣用 MUTE 拿掉鼓',
     '編排手法為本站整理',
   ],
   checkpoints: [

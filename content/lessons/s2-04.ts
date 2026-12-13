@@ -15,6 +15,7 @@ export const s2_04: Lesson = {
   prerequisites: ['s2-03'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Sample 頁 Filter 的 K1 Cutoff 0–127、K2 Reso 0–127、K3 Type 為 Off／Classic／LPF2／LPF4／HPF2／HPF4 等',
+    '社群影片 NervousCook$《EP-16 - Filters & Filter Envelope》：濾波設定以 pad 為單位、Type 清單含帶通；The Crates Motel（其他 MPC 機型）：低通加少量 Reso 的老派做法。均尚未在本機驗證',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
@@ -49,6 +50,11 @@ export const s2_04: Lesson = {
       targets: ['b3', 'k3'],
       screen: { t1: 'TYPE   LPF2', tabs: ['Trim', 'Tune', 'Filter'], bots: ['Cutoff', 'Reso', 'Type'], wave: 31 },
       hear: '—',
+      note: {
+        kind: 'tip',
+        title: '社群說法，尚未驗證',
+        body: '社群影片示範：濾波設定跟著 pad 走，每顆各調各的。Type 清單裡還有帶通類型。',
+      },
     },
     {
       ch: 1,

@@ -7,7 +7,7 @@ export const s5_01: Lesson = {
   index: 1,
   title: '表演思維',
   outcome: '一份你自己的演出素材準備清單',
-  minutes: 15,
+  minutes: 20,
   chapters: ['製作與演出的差別', '準備什麼', '第一次上台的規模'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -15,11 +15,14 @@ export const s5_01: Lesson = {
   prerequisites: ['s3-08'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Sequence Mode、Mute、Pad Bank 操作',
+    'Akai 官方使用手冊 v1.3.0 (RevA)：Play 頁 K2 為 Mute Group，值為 Off 或 1–16，同組最後被彈的 pad 會讓同組其他聲音停止',
+    '社群影片（尚未驗證）：Guitar Center《Demo and Overview with DIBIA$E》21:28 示範把演出用的長循環設同一個 Mute Group，22:36 一個專案放同速的多首 beat；Masta Kraft《How to Assign Pads on MPC for Finger Drumming》17:01 建議演出專案與製作專案分開',
     '演出建議為本站整理',
   ],
   checkpoints: [
     '你說得出製作與演出在心態上的差別',
     '你準備了至少四段可以互相接的序列',
+    '長循環的 pad 設了同一個 Mute Group，換段時不會疊在一起',
     '你知道第一次上台不該做太多',
   ],
   steps: [
@@ -78,11 +81,35 @@ export const s5_01: Lesson = {
     },
     {
       ch: 1,
-      say: '第四件：<b>存成一個專門的演出專案</b>，不要用製作用的那一個。',
+      say: '第四件：<b>長循環的 pad 設同一個 Mute Group</b>。在 Play 頁轉 <b>K2</b>，例如都設成 2。',
+      targets: ['k2'],
+      screen: { t1: 'MUTE GROUP   2', tabs: ['Play', '', ''], bots: ['', 'Group', ''] },
+      hear: '—',
+    },
+    {
+      ch: 1,
+      say: '試一次：敲一顆循環，再敲另一顆。<b>後敲的接手，前一顆自己停</b>。',
+      targets: ['p9', 'p10'],
+      screen: { t1: 'MUTE GROUP   2' },
+      hear: '新的循環進來，舊的立刻停掉',
+      note: {
+        kind: 'tip',
+        title: '社群做法：換 beat 不會疊成一團',
+        body: '有職業製作人在影片裡這樣備演出。同組一次只響一顆是手冊寫的，套到演出是社群經驗。',
+      },
+    },
+    {
+      ch: 1,
+      say: '第五件：<b>存成一個專門的演出專案</b>，不要用製作用的那一個。',
       targets: ['p16'],
       shift: true,
       screen: { t1: 'SAVE  LIVE_SET_01' },
       hear: '—',
+      note: {
+        kind: 'tip',
+        title: '社群做法：一個速度一個專案',
+        body: '有人把同速的七、八首 beat 放進同一個專案。下一個專案再快幾 BPM，整場就這樣往上排。',
+      },
     },
     {
       ch: 2,

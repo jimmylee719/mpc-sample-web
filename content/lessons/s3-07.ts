@@ -7,7 +7,7 @@ export const s3_07: Lesson = {
   index: 7,
   title: 'Step Edit 與 Swing',
   outcome: '一段聽起來像人彈的循環',
-  minutes: 30,
+  minutes: 35,
   chapters: ['逐格檢查', '推桿是人味來源', 'Swing 與整體推移', '推桿還能做什麼'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -15,6 +15,10 @@ export const s3_07: Lesson = {
   prerequisites: ['s3-02'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Step Edit 的 K1 長度、K2 量化值、K3 力度、SHIFT+K2 拍號、推桿推移事件；Time Correct 的 K1 Q、K2 Shift、K3 Swing、B3 套用',
+    'Akai 官方影片《Getting Started with MPC Sample | How to Step Edit》0:28：用 ENCODER 走時間軸、推桿推移小鼓、旋鈕改 hi-hat 力度、ERASE 刪音再用 SEQ RECORD 補回',
+    'Akai 官方影片《Getting Started with MPC Sample | Using Swing and Quantize》0:18：SEQ 頁的 Rec Q 開關、量化值、播放中即時調 Swing',
+    'Akai 官方影片《Getting Started with MPC Sample | Using Swing and Quantize》2:08：Time Correct 選單一顆 pad，把拍手往前、小鼓往後推',
+    'Akai 官方影片《Getting Started with MPC Sample | Using The Legacy Fader》0:08：推桿預設控制選中 pad 的音量；SHIFT + PAD 9 換參數，按下 ENCODER 確認；也能控制整組 kit 音量',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
@@ -22,6 +26,7 @@ export const s3_07: Lesson = {
     '你用推桿把某個音前後推移過',
     '你試過 Time Correct 的 Swing 並聽出差別',
     '你知道 Q 與 Swing 是全域設定',
+    '你播放中轉過 Swing，聽出即時的變化',
   ],
   steps: [
     {
@@ -52,6 +57,11 @@ export const s3_07: Lesson = {
       targets: ['b3'],
       screen: { t1: 'ERASE EVENT' },
       hear: '那個音消失了',
+      note: {
+        kind: 'tip',
+        title: '刪錯了想補回來',
+        body: '官方影片的做法是回到開頭、按 SEQ RECORD，在那個位置再敲一次 pad。',
+      },
     },
     {
       ch: 1,
@@ -81,6 +91,30 @@ export const s3_07: Lesson = {
     },
     {
       ch: 2,
+      say: '按 <b>SEQ</b> 回序列頁。錄之前先看 <b>B3</b> 的 Rec Q 是開還是關。',
+      targets: ['b3'],
+      screen: { t1: 'SEQ 01', tabs: ['Seq', 'BPM', 'Rec Q'], bots: ['2 bars', '1/16', '50%'] },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: 'Rec Q 開與關',
+        body: '關掉是你彈在哪就錄在哪。開著會自動對齊格子，格子大小從 1/8 到 1/32 三連音可選。',
+      },
+    },
+    {
+      ch: 2,
+      say: '按 <b>PLAY</b>，邊播邊轉序列頁下排的 <b>Swing</b>。拍子會即時搖起來。',
+      targets: ['play'],
+      screen: { t1: 'SEQ 01  ▶  SWING 58%', tabs: ['Seq', 'BPM', 'Rec Q'], bots: ['2 bars', '1/16', '58%'] },
+      hear: '同一段鼓，越轉越搖擺',
+      note: {
+        kind: 'tip',
+        title: '轉到底再退回來',
+        body: '官方影片先轉到最大，再慢慢退到剛好的位置。Swing 在 K3 是社群教學的說法，尚未驗證。',
+      },
+    },
+    {
+      ch: 2,
       say: '整段一起處理用 Time Correct。<b>按住 SHIFT 再按 PAD 14</b>。',
       targets: ['p14'],
       shift: true,
@@ -107,6 +141,11 @@ export const s3_07: Lesson = {
       targets: ['k2'],
       screen: { t1: 'SHIFT   +2', tabs: ['Q', 'Shift', 'Swing'], bots: ['1/16', '+2', '56%'] },
       hear: '整組音一起偏移',
+      note: {
+        kind: 'tip',
+        title: '官方的用法',
+        body: '只選拍手那顆往前推，再只選小鼓往後推。兩種偏移疊在一起，律動就出來了。',
+      },
     },
     {
       ch: 2,
@@ -130,14 +169,26 @@ export const s3_07: Lesson = {
     },
     {
       ch: 3,
-      say: '轉 <b>ENCODER</b> 選推桿要控制什麼：音量、聲相、音高、濾波都可以。',
+      say: '轉 <b>ENCODER</b> 選推桿要控制什麼，再<b>按下 ENCODER</b> 確認。音量、聲相、音高、濾波都可以。',
       targets: ['enc'],
       screen: { t1: 'FADER   PAD FILTER' },
       hear: '推桿推動時音色改變',
       note: {
+        kind: 'tip',
+        title: '預設是音量',
+        body: '沒改過的話，推桿控制的是選中那顆 pad 的音量。混音時敲一顆、推一下，最快。',
+      },
+    },
+    {
+      ch: 3,
+      say: '清單裡還有 <b>Kit 音量</b>。選它之後，<b>推桿</b>一推就是整組一起變大變小。',
+      targets: ['fader'],
+      screen: { t1: 'FADER   KIT LEVEL' },
+      hear: '整組聲音一起變大或變小',
+      note: {
         kind: 'win',
         title: '第 7 課完成',
-        body: '推桿跟 K 旋鈕一樣是絕對位置，也需要接手。燈的亮度就是目前的值。',
+        body: '推桿預設是 Pickup：要先推過目前的值才會接手。K1–K3 預設是 Scaled，行為不同。',
       },
     },
   ],

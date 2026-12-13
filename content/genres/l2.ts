@@ -13,6 +13,10 @@ const COMMON = {
 
 export const house: Genre = {
   ...COMMON,
+  sources: [
+    ...COMMON.sources,
+    'Akai 官方影片《Getting Started with MPC Sample | Making a House Track》0:55–8:37：量化 1/16、載入 Deep House Oxygen、Note Repeat 錄 hi-hat、16 Levels 貝斯、LP Filter 指定 pad、推桿調音量、複製序列做段落、Song 模式排整首並匯出',
+  ],
   slug: 'house',
   title: 'House 浩室',
   titleEn: 'House',
@@ -21,25 +25,28 @@ export const house: Genre = {
   intro: {
     body: 'House 的大鼓落在每一拍，這件事從頭到尾不變。真正決定好不好聽的，是大鼓之間的 Hi-hat 與 Clap。段落靠濾波推上去，不靠加音符。',
   },
-  tempo: { bpmMin: 120, bpmMax: 128, grid: '1/16', note: '不加 swing，或只加一點點' },
+  tempo: { bpmMin: 120, bpmMax: 128, grid: '1/16', note: '不加 swing，或只加一點點。官方示範把量化設在 1/16，序列設成 4 小節。' },
   padPlan: [
     { bank: 'A', pad: 'p1', role: 'Kick', source: '內建 kit' },
     { bank: 'A', pad: 'p2', role: 'Clap', source: '內建 kit' },
     { bank: 'A', pad: 'p3', role: 'Closed Hat', source: '內建 kit' },
     { bank: 'A', pad: 'p4', role: 'Open Hat', source: '內建 kit' },
     { bank: 'A', pad: 'p5', role: '和弦 Stab', source: '自錄電鋼琴，短促地彈' },
-    { bank: 'A', pad: 'p9', role: 'Bass', source: '自錄或把和弦調低八度' },
+    { bank: 'A', pad: 'p9', role: 'Bass', source: '原廠音色把 Tune 調到 −3，開 16 Levels 彈（官方示範）；或自錄' },
     { bank: 'B', pad: 'p1', role: '第一次 resample 的鼓組', source: 'Resample 產物' },
+    { bank: 'B', pad: 'p5', role: 'Rhodes、吉他 stab、弦樂、人聲切片', source: '原廠音色庫，用 SAMPLE SELECT 載入（官方示範放在 Bank B）' },
   ],
   drums: [
     { name: 'Kick', timing: '每一拍都有，共四下', character: '緊、短、低頻集中', tip: '這是 House 的地基，不要動它' },
     { name: 'Clap', timing: '第 2 拍與第 4 拍', character: '寬、有空間感' },
     { name: 'Open Hat', timing: '每一拍的後半，也就是反拍', character: '略長', tip: '這一顆是 House 的靈魂，比 Clap 還重要' },
-    { name: 'Closed Hat', timing: '十六分音符，力度做出強弱', character: '很短' },
+    { name: 'Closed Hat', timing: '十六分音符，力度做出強弱', character: '很短', tip: '官方示範：錄音時按住 NOTE REPEAT 再按 hat 的 pad，連打會自動對拍' },
+    { name: '打擊（Percussion）', timing: '反拍上的點綴', character: '短，帶律動', tip: '官方示範在大鼓、Clap、Open Hat 之後才加' },
   ],
   samples: [
     { kind: 'self-record', what: '短促的和弦 stab', how: '彈下去馬上放開，用 Trim 把尾巴切掉' },
-    { kind: 'built-in', what: '鼓組', how: '原廠 kit 的 kick 與 clap 直接可用' },
+    { kind: 'built-in', what: '鼓組', how: '原廠 kit 直接可用。官方示範：SHIFT + PAD 16 進 Project 選 Load，在 Kits 載入「Deep House Oxygen」，會放進 Bank A' },
+    { kind: 'built-in', what: 'Rhodes、吉他、弦樂、人聲切片', how: '原廠音色庫都有。按 SAMPLE SELECT 進資料夾挑，按 ENCODER 載入' },
     { kind: 'cc0', what: '人聲片段', how: '一律用 CC0 或自己錄，不要從串流平台錄' },
   ],
   resamples: [
@@ -51,12 +58,17 @@ export const house: Genre = {
     { engine: 'knobfx', name: 'Reverb Medium', setting: 'K1 Pre-Delay 給一點', why: '讓 Clap 有空間感，不要貼在臉上' },
     { engine: 'knobfx', name: 'Bus Compressor', setting: 'K1 Attack 偏快', why: '把整體黏成一塊，推力才出得來' },
     { engine: 'padfx', name: 'Delay', setting: '過門時輕點', why: '段落交接處丟一個回聲' },
+    { engine: 'knobfx', name: 'LP Filter', setting: 'SHIFT + KNOB FX 選它，敲 Rhodes 與人聲的 pad 指定套用；K1 Frequency 先壓到底再慢慢打開', why: '官方示範只悶住和弦與人聲，鼓不受影響' },
+    { engine: 'flexbeat', name: 'Flex Beat', setting: '整首排好之後即時加', why: '官方示範把它當現場表演的即興效果' },
   ],
   checkpoints: [
     '大鼓每一拍都有，沒有漏',
     'Open Hat 落在反拍上',
     '有一段用濾波做出來的 build-up',
     'Resample 之後 pad 還有剩',
+    '每顆音色的音量都用推桿調過',
+    '複製序列並拿掉鼓，做出前奏',
+    '用 Song 模式把段落排成整首',
   ],
 };
 

@@ -7,7 +7,7 @@ export const s4_01: Lesson = {
   index: 1,
   title: '四套效果系統的分工',
   outcome: '一張你分得清楚的效果選擇表',
-  minutes: 15,
+  minutes: 18,
   chapters: ['四個引擎', '最常搞反的一組', '怎麼選'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -16,6 +16,18 @@ export const s4_01: Lesson = {
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：四個效果引擎與 Effects Routes 為 Main Output、Input、Per-Pad',
     '操作流程為實機實測後自行撰寫',
+    'Akai 官方影片《Getting Started with MPC Sample | Using Effects》0:00：四套引擎、60 種效果、最多同時七個；3:58：選 pad 就只套用到那些 pad',
+    'Akai 官方影片《Getting Started with MPC Sample | Sidechain Effect using Pumper》0:14：敲 pad 讓它亮起，沒亮的 pad 跳過效果',
+  ],
+  videos: [
+    {
+      youtubeId: '1wt1Vx3-_0k',
+      title: 'Akai MPC SAMPLE // Does it BEAT the Competition? + 5 Power Tips // Review & Tutorial',
+      channel: 'loopop',
+      why: '46 分鐘的完整評測。四套效果哪些套整段、哪些能挑 pad，加上 Recall 與 resample 的進階用法。',
+      lang: 'en',
+      reviewed: false,
+    },
   ],
   checkpoints: [
     '你說得出四個引擎各自套用在什麼範圍',
@@ -25,10 +37,15 @@ export const s4_01: Lesson = {
   steps: [
     {
       ch: 0,
-      say: '這台機器有<b>四套效果系統</b>。搞清楚分工，比記住六十種效果重要得多。',
+      say: '這台機器有<b>四套效果系統</b>，加起來六十種。搞清楚分工，比全部記住重要得多。',
       targets: ['padfx', 'knobfx'],
       screen: { t1: 'FX ENGINES' },
       hear: '—',
+      note: {
+        kind: 'tip',
+        title: '同時最多七個',
+        body: '官方影片說最多七個效果可以同時跑。Pad FX 最多四個。Flex Beat、Knob FX、壓縮器各一個，剛好七個。',
+      },
     },
     {
       ch: 0,
@@ -78,6 +95,19 @@ export const s4_01: Lesson = {
       targets: ['knobfx'],
       screen: { t1: 'KNOB FX  →  PER PAD' },
       hear: '只有指定的 pad 改變',
+    },
+    {
+      ch: 1,
+      say: '<b>按住 SHIFT 再按 KNOB FX</b> 進 FX SELECT，再<b>敲要套用的 pad</b>。被選中的會亮起來。',
+      targets: ['knobfx', 'pads'],
+      shift: true,
+      screen: { t1: 'FX SELECT  PADS' },
+      hear: '只有亮起的 pad 帶效果，其他是原音',
+      note: {
+        kind: 'tip',
+        title: '沒亮的就不吃效果',
+        body: '官方影片說沒亮的 pad 會直接跳過效果。要全部套用，官方影片說用螢幕上排的按鍵全選。社群影片指出是中間那顆 B2，尚未驗證。',
+      },
     },
     {
       ch: 1,

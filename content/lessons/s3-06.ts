@@ -16,6 +16,7 @@ export const s3_06: Lesson = {
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：PAD 2 Half Seq 長度砍半、PAD 3 Double Seq 長度加倍並複製已錄事件、PAD 6 Half Speed 讓事件以半速播放',
     '操作流程為實機實測後自行撰寫',
+    '社群影片（NervousCook$ EP-19）示範 SHIFT + PAD 2/3/6/7 的效果與本課一致；長度是否改變尚未驗證',
   ],
   checkpoints: [
     '你能說出 Half Seq 與 Half Speed 的差別',
@@ -91,6 +92,11 @@ export const s3_06: Lesson = {
       shift: true,
       screen: { t1: 'HALF SPEED' },
       hear: '整段慢下來，音符之間變寬',
+      note: {
+        kind: 'warn',
+        title: '長度會不會跟著變，影片說法不一',
+        body: 'MPC 桌面軟體做半速時循環會變長。社群在本機示範時說小節數不變。尚未驗證，先存檔再試。',
+      },
     },
     {
       ch: 2,

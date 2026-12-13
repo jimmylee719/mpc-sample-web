@@ -7,20 +7,24 @@ export const s3_05: Lesson = {
   index: 5,
   title: 'Pad Link：免 resample 疊層',
   outcome: '一顆 pad 同時觸發兩個聲音的設定',
-  minutes: 15,
-  chapters: ['它跟 resample 差在哪', '怎麼設', '兩個限制'],
+  minutes: 22,
+  chapters: ['它跟 resample 差在哪', '怎麼設', '兩個限制', '實戰：疊一顆大鼓'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
   verifiedDate: '2026-08-08',
   prerequisites: ['s3-02'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Play 頁 SHIFT + K2 設定 Pad Link，數值 Off 或 1–16，限同一個 Pad Bank',
+    'Akai 官方影片《Getting Started with MPC Sample | Layering Samples using Pad Link》0:10：切到 Play 頁、按住 SHIFT 設 Pad Link，再用 Offset 讓被連的聲音晚一點響',
+    'Akai 官方影片《Getting Started with MPC Sample | Layering Samples using Pad Link》1:02：大鼓分成點擊聲與低頻兩顆連起來，各自用濾波器只留自己那一段',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
     '你設好了一組 Pad Link 並聽到兩個聲音同時響',
     '你知道連結值要設在被觸發的那一顆上',
     '你知道 Pad Link 只能連同一個 Bank',
+    '你用 Offset 讓連結的兩個聲音錯開過',
+    '你把一顆大鼓拆成點擊聲與低頻兩層連起來',
   ],
   steps: [
     {
@@ -79,6 +83,18 @@ export const s3_05: Lesson = {
       hear: '鼓與旋律同時響',
     },
     {
+      ch: 1,
+      say: '想讓兩個聲音<b>錯開一點</b>，就在 Play 頁轉 <b>K3</b> 調 <b>Offset</b>。',
+      targets: ['k3'],
+      screen: { t1: 'OFFSET   +12', tabs: ['Play', '', ''], bots: ['', 'Link 6', 'Offset'] },
+      hear: '第二個聲音晚一點才進來',
+      note: {
+        kind: 'tip',
+        title: '官方拿它做慵懶感',
+        body: '官方影片讓響指晚小鼓一點點，整段立刻鬆下來。Offset 在 K3 是社群教學的說法，官方影片沒講是哪顆旋鈕。',
+      },
+    },
+    {
       ch: 2,
       say: '限制一：<b>只能連同一個 Pad Bank</b>。跨 Bank 連不了。',
       targets: ['bank'],
@@ -104,6 +120,42 @@ export const s3_05: Lesson = {
       shift: true,
       screen: { t1: 'PAD LINK   OFF' },
       hear: '只剩鼓的循環',
+    },
+
+    // ── 第 4 段 · 實戰：疊一顆大鼓（官方影片示範）──────────
+    {
+      ch: 3,
+      say: 'Pad Link 最常見的用法是疊鼓。<b>PAD 1</b> 放大鼓的低頻，<b>PAD 2</b> 放它的點擊聲。',
+      targets: ['p1', 'p2'],
+      screen: { t1: 'A01 Low / A02 Click' },
+      hear: '一個悶的低音，一個清脆的點擊',
+    },
+    {
+      ch: 3,
+      say: '敲 <b>PAD 2</b> 選中點擊聲，<b>按住 SHIFT 再轉 K2</b>，把 Pad Link 設成 <b>1</b>。',
+      targets: ['p2', 'k2'],
+      shift: true,
+      screen: { t1: 'PAD LINK   1', tabs: ['Play', '', ''], bots: ['', 'Link 1', ''] },
+      hear: '—',
+    },
+    {
+      ch: 3,
+      say: '低頻那顆進 <b>Filter</b> 頁把高頻切掉。點擊那顆反過來，只留高頻。',
+      targets: ['b3'],
+      screen: { t1: 'FILTER', tabs: ['Trim', 'Tune', 'Filter'] },
+      hear: '兩顆各自只剩自己那一段',
+      note: {
+        kind: 'tip',
+        title: '為什麼要分開濾',
+        body: '兩層各管一段頻率，就能單獨調大鼓的「咚」和「喀」。這是 resample 做不到的。',
+      },
+    },
+    {
+      ch: 3,
+      say: '敲 <b>PAD 2</b>。一下就是一顆完整的大鼓，兩層還能隨時分開調。',
+      targets: ['p2'],
+      screen: { t1: 'A02 + A01' },
+      hear: '點擊聲加低頻，一顆厚實的大鼓',
       note: {
         kind: 'win',
         title: '第 5 課完成',

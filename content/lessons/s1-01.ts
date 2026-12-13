@@ -14,7 +14,7 @@ export const s1_01: Lesson = {
   index: 1,
   title: '先把機器裡的東西玩過一遍',
   outcome: '一段你換過音色、也自己排過順序的原廠循環',
-  minutes: 20,
+  minutes: 25,
   chapters: ['開機就有聲音', '換掉一個音色', '把序列排起來'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -24,6 +24,8 @@ export const s1_01: Lesson = {
     'Akai 官方使用手冊 v1.3.0 (RevA) p.6 Playing Sounds：開機會自動載入示範專案；轉 MAIN VOLUME 調整內建喇叭、PHONES 或 AUDIO OUT 的音量；按 PLAY 播放起始專案的序列，播放時 pad 會隨著每個聲音亮起；按 STOP 停止，快速連按兩下 STOP 可停掉所有聲音',
     'Akai 官方使用手冊 v1.3.0 (RevA) p.7 Exploring Samples：敲 pad 後按 SAMPLE SELECT；轉 ENCODER 瀏覽素材資料夾；按下 ENCODER 開啟資料夾後再轉動瀏覽，每選到一個樣本就會先試聽；按 ENCODER 載入到該 pad；再按一次 SAMPLE SELECT 回到 Sample Mode',
     'Akai 官方使用手冊 v1.3.0 (RevA) p.8 Playing Sequences：按 SEQ 進入 Sequence Mode，此時 pad 用來選擇與觸發序列；播放中敲另一顆 pad 會排隊並閃爍，等目前序列結束才切換，切換後該 pad 恆亮',
+    'Akai 官方影片《Getting Started with MPC Sample | Navigation and Sounds》0:18：開機自動載入示範專案，A 到 H 八個 Bank 各有一套不同風格的鼓組；0:54 按住 PAD BANK 切換鼓組',
+    'Akai 官方影片《Getting Started with MPC Sample | Navigation and Sounds》1:15：SEQ 模式下亮黃色 pad 已有序列、暗黃色是空的，選到的序列會閃綠色；1:34 按住 TAP TEMPO 轉 ENCODER 改速度',
   ],
   checkpoints: [
     '你聽過機器內建的那段示範循環',
@@ -97,6 +99,33 @@ export const s1_01: Lesson = {
     },
 
     // ── 第 2 段 · 換掉一個音色 ──────────────────────────
+    {
+      ch: 1,
+      say: '先換整套鼓組。按一下 <b>PAD BANK</b>，跳到下一個 Bank。',
+      targets: ['bank'],
+      screen: { t1: 'BANK B' },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '八個 Bank，八套鼓組',
+        body: '原廠在 A 到 H 每個 Bank 各放了一套不同風格的鼓組。官方影片示範按住 PAD BANK 直接跳到想要的那一套。',
+      },
+    },
+    {
+      ch: 1,
+      say: '敲幾顆 <b>pad</b>，聽聽這一套鼓組。同樣的位置，聲音整套換了。',
+      targets: ['pads'],
+      screen: { t1: 'BANK B' },
+      hear: '另一套風格的鼓聲',
+    },
+    {
+      ch: 1,
+      say: '<b>按住 SHIFT 再按 PAD BANK</b> 往回切，回到 Bank A。',
+      targets: ['bank'],
+      shift: true,
+      screen: { t1: 'BANK A' },
+      hear: '—',
+    },
     {
       ch: 1,
       say: '敲一下 <b>PAD 2</b>，先聽聽它原本是什麼聲音。',
@@ -179,10 +208,34 @@ export const s1_01: Lesson = {
     },
     {
       ch: 2,
+      say: '看 <b>pad 的顏色</b>。亮黃色的裡面已經有序列，暗黃色的是空的。',
+      targets: ['pads'],
+      screen: { t1: 'SEQUENCE MODE' },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '選到的會閃綠色',
+        body: '你選中的那一段序列，pad 會閃綠色。一眼就知道現在在哪一段。',
+      },
+    },
+    {
+      ch: 2,
       say: '<b>PAD 1</b> 是第一段。按 <b>PLAY</b> 開始播。',
       targets: ['p1', 'play'],
       screen: { t1: 'SEQ 01   PLAYING', wave: 18 },
       hear: '第一段開始循環',
+    },
+    {
+      ch: 2,
+      say: '想改速度？<b>按住 TAP TEMPO</b>，同時轉 <b>ENCODER</b>。',
+      targets: ['tap', 'enc'],
+      screen: { t1: 'BPM  96.0', wave: 18 },
+      hear: '同一段循環變快或變慢',
+      note: {
+        kind: 'tip',
+        title: '速度可以每段不同',
+        body: '序列畫面有一個 Global BPM 開關。打開時所有序列共用同一個速度，關掉時每段各自有速度。',
+      },
     },
     {
       ch: 2,

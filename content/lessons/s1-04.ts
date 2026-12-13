@@ -16,6 +16,7 @@ export const s1_04: Lesson = {
   sources: [
     'Akai 官方支援：MPC Sample Firmware Update（更新方式、Windows 10 例外、Update Mode 組合鍵）',
     'Akai 官方使用手冊 v1.3.0 (RevA)',
+    'Akai 官方影片《Getting Started with MPC Sample | How to Update MPC Sample》0:10：先開機再接上附的 USB-C 線，到指定網址按 Update，會自動下載最新韌體並更新，完成後自動重開機',
   ],
   checkpoints: [
     '機器已經更新到官方最新韌體',
@@ -70,7 +71,7 @@ export const s1_04: Lesson = {
     // ── 第 3 段 · 更新中 ────────────────────────────────
     {
       ch: 2,
-      say: '把機器用 <b>USB-C</b> 接上電腦，開機。更新是<b>用瀏覽器</b>做的，不必裝軟體。',
+      say: '<b>先開機</b>，再用 <b>USB-C</b> 接上電腦或手機。更新是<b>用瀏覽器</b>做的，不必裝軟體。',
       targets: ['r_usb'],
       screen: { t1: 'USB' },
       hear: '—',
@@ -90,6 +91,18 @@ export const s1_04: Lesson = {
         kind: 'tip',
         title: '本站不轉寫官方步驟',
         body: '畫面上要按哪裡以官方頁面為準。我們不改寫也不翻譯，避免官方改版就過期。',
+      },
+    },
+    {
+      ch: 2,
+      say: '在網頁上按 <b>Update</b>。它會自己下載最新韌體，再寫進機器。',
+      targets: ['r_usb'],
+      screen: { t1: 'UPDATING' },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '官方示範就這麼短',
+        body: '官方影片的流程只有開機、接線、開網址、按 Update 四步。其餘交給機器。',
       },
     },
     {
@@ -122,7 +135,7 @@ export const s1_04: Lesson = {
     // ── 第 4 段 · 更新之後 ──────────────────────────────
     {
       ch: 3,
-      say: '更新完成後重新開機。<b>再按一次 POWER</b>，讓機器用新韌體啟動。',
+      say: '更新完成後機器會<b>自己重新開機</b>。等它開好就好，不用去按 <b>POWER</b>。',
       targets: ['r_power'],
       screen: { t1: 'BOOTING…', tabs: ['', '', ''], bots: ['', '', ''] },
       hear: '—',
@@ -148,7 +161,7 @@ export const s1_04: Lesson = {
       hear: '示範節奏正常播放',
       note: {
         kind: 'win',
-        title: '第 3 課完成',
+        title: '第 4 課完成',
         body: '你的機器現在跑在官方韌體上。之後每次官方更新，記得回來看韌體對照頁。',
       },
     },

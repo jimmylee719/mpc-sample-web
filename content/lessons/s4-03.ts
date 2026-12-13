@@ -7,7 +7,7 @@ export const s4_03: Lesson = {
   index: 3,
   title: 'Flex Beat 節奏切割',
   outcome: '一段用 Flex Beat 做出來的即興變奏',
-  minutes: 20,
+  minutes: 22,
   chapters: ['先認識 PAD 1', 'One Shot 與 Loop', 'Quantize 與混合量'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -16,6 +16,7 @@ export const s4_03: Lesson = {
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：SHIFT + PAD FX 進入、PAD 1 為 EMPTY、效果在 PAD 2–16、B3 切換 Quantize、K1 為 One Shot 或 Loop、K3 為乾濕 Mix',
     '操作流程為實機實測後自行撰寫',
+    'Akai 官方影片《Getting Started with MPC Sample | Using Effects》1:06：SHIFT + PAD FX 進入、pad 變紫、15 種花樣；1:40：Quantize 開著等拍子起點，關掉立刻觸發；2:06：PAD 1 是空效果',
   ],
   videos: [
     {
@@ -43,7 +44,7 @@ export const s4_03: Lesson = {
     },
     {
       ch: 0,
-      say: '<b>按住 SHIFT 再按 PAD FX</b> 進入 Flex Beat。面板紅字寫著 FLEX BEAT。',
+      say: '<b>按住 SHIFT 再按 PAD FX</b> 進入 Flex Beat。pad 會變成<b>紫色</b>。',
       targets: ['padfx'],
       shift: true,
       screen: { t1: 'FLEX BEAT', tabs: ['Mode', '', 'Quantize'], bots: ['One Shot', '', 'Mix'] },
@@ -63,10 +64,10 @@ export const s4_03: Lesson = {
     },
     {
       ch: 0,
-      say: '效果在 <b>PAD 2 到 PAD 16</b>。它們會扭曲音高、時間與音量。',
+      say: '效果在 <b>PAD 2 到 PAD 16</b>，共 15 種。結巴、急停、門控、重複都有。',
       targets: ['p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'],
       screen: { t1: 'FLEX BEAT' },
-      hear: '節奏被切碎、變速、跳動',
+      hear: '節奏被切碎、急停、跳動',
     },
     {
       ch: 1,
@@ -89,14 +90,26 @@ export const s4_03: Lesson = {
     },
     {
       ch: 2,
-      say: '按 <b>B3</b> 打開 <b>Quantize</b>。效果會從最近的拍點才開始生效。',
+      say: '按 <b>B3</b> 打開 <b>Quantize</b>。新效果會等到拍子的起點才切進來。',
       targets: ['b3'],
       screen: { t1: 'QUANTIZE   ON', tabs: ['Mode', '', 'Quantize'] },
       hear: '效果切進來的時機變整齊',
       note: {
         kind: 'tip',
         title: '手不準就開它',
-        body: '開了 Quantize，你早按晚按都會對到格子上。演出時幾乎一定要開。',
+        body: '開了 Quantize，早按晚按都會對齊。社群影片實測要等到小節結尾才換，按下去先別急，尚未驗證。',
+      },
+    },
+    {
+      ch: 2,
+      say: '再按一次 <b>B3</b> 關掉 Quantize。敲下去就<b>立刻</b>換效果。',
+      targets: ['b3'],
+      screen: { t1: 'QUANTIZE   OFF', tabs: ['Mode', '', 'Quantize'] },
+      hear: '效果在你敲的瞬間切換',
+      note: {
+        kind: 'tip',
+        title: '什麼時候關掉',
+        body: '想要即興、搓碟般的手感就關掉。求穩就開著。',
       },
     },
     {

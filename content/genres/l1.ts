@@ -18,6 +18,11 @@ const COMMON = {
 
 export const boomBap: Genre = {
   ...COMMON,
+  sources: [
+    ...COMMON.sources,
+    'Akai 官方影片《Getting Started with MPC Sample | Making a Hip Hop Beat》0:17–5:57：載入原廠 kit、量化錄鼓、Bank B 人聲切片、16 Levels 貝斯、Vinyl Emulator 與 Flex Beat',
+    '社群影片 Datsunn《MPC Sample + Free Sample Pack! (Making a Boom Bap Beat!)》2:49：94 BPM、4 小節序列（尚未驗證）',
+  ],
   slug: 'boom-bap',
   title: 'Boom Bap 經典嘻哈',
   titleEn: 'Boom Bap',
@@ -26,24 +31,27 @@ export const boomBap: Genre = {
   intro: {
     body: 'Boom Bap 的名字就是聲音本身。Boom 是大鼓，Bap 是小鼓。速度不快，但每一下都很重。整首歌通常只有一段循環，靠切片的順序製造變化。',
   },
-  tempo: { bpmMin: 85, bpmMax: 95, grid: '1/16', note: 'Swing 稍微開一點，拍子拖一點才有味道' },
+  tempo: { bpmMin: 85, bpmMax: 95, grid: '1/16', note: 'Swing 稍微開一點，拍子拖一點才有味道。官方示範錄音時保持量化開啟，序列設成 4 小節。社群示範（Datsunn）用 94 BPM，尚未驗證。' },
   padPlan: [
     { bank: 'A', pad: 'p1', role: 'Kick', source: '自錄或內建 kit' },
     { bank: 'A', pad: 'p2', role: 'Snare', source: '自錄或內建 kit' },
     { bank: 'A', pad: 'p3', role: 'Closed Hat', source: '內建 kit' },
     { bank: 'A', pad: 'p4', role: 'Open Hat', source: '內建 kit' },
     { bank: 'A', pad: 'p5', role: '切片 1–8：主旋律段落', source: '自錄樂器或 CC0 素材，用 Chop 切開' },
-    { bank: 'A', pad: 'p13', role: 'Bass', source: '自錄貝斯，或把切片調低八度' },
+    { bank: 'A', pad: 'p13', role: 'Bass', source: '一顆貝斯單音，開 16 Levels 依音高鋪滿 pad 來彈（官方示範）；或自錄貝斯' },
+    { bank: 'B', pad: 'p1', role: '人聲切片', source: '原廠音色庫。官方示範把人聲放在 Bank B，另外錄一輪' },
   ],
   drums: [
     { name: 'Kick', timing: '第 1 拍一定有，第 3 拍前後再補一下', character: '低頻紮實，尾巴短', tip: '不要塞滿。空隙就是 Boom Bap 的呼吸' },
     { name: 'Snare', timing: '第 2 拍與第 4 拍', character: '中頻厚、有房間感', tip: '小鼓比大鼓大聲一點點，這是這個曲風的招牌' },
     { name: 'Closed Hat', timing: '八分音符，帶 swing', character: '短促、不刺耳' },
     { name: 'Open Hat', timing: '每兩小節放一次，做為過門', character: '略長，尾巴自然收' },
+    { name: 'Shaker／Snap', timing: '鼓組錄好之後再疊，拍點自由', character: '細碎，帶 shuffle 感', tip: '官方示範最後還多疊一層小鼓，讓 Bap 更厚' },
   ],
   samples: [
     { kind: 'self-record', what: '一段自己彈的鋼琴或吉他和弦', how: '用內建麥克風錄四小節，速度不用準，之後用 Warp 對齊' },
-    { kind: 'built-in', what: '鼓組', how: '原廠 kit 裡的 kick 與 snare 已經夠用，先不要花時間找' },
+    { kind: 'built-in', what: '鼓組', how: '原廠 kit 已經夠用。官方示範：SHIFT + PAD 16 進 Project，選 Load 載入「MPC Legends」' },
+    { kind: 'built-in', what: '人聲切片與旋律音色', how: '原廠音色庫就有。官方示範用同一組 kit 裡的旋律與人聲，不另外找素材' },
     { kind: 'cc0', what: '黑膠雜訊墊底', how: '找 CC0 的 vinyl noise，鋪在整首下面，把不同素材黏在一起' },
   ],
   resamples: [
@@ -54,12 +62,15 @@ export const boomBap: Genre = {
     { engine: 'padfx', name: 'LoFi', setting: '輕壓，不要踩到底', why: '增加顆粒感，但踩太重會糊掉' },
     { engine: 'knobfx', name: 'Bus Compressor', setting: 'K1 Attack 中間偏慢', why: 'Attack 慢一點，鼓的衝擊才留得住' },
     { engine: 'knobfx', name: 'LP Filter', setting: 'K1 Frequency 在副歌前往下掃', why: '做段落之間的落差' },
+    { engine: 'knobfx', name: 'Vinyl Emulator', setting: 'SHIFT + KNOB FX 選它，再敲要套用的 pad；K1 Tone、K2 Crackle 慢慢加', why: '官方示範用它加上黑膠雜訊與老化感，只套在選到的聲音上' },
+    { engine: 'flexbeat', name: 'Flex Beat', setting: 'SHIFT + PAD FX 開啟，用 Mix 旋鈕控制效果量', why: '官方示範在收尾加節奏切割，讓同一段循環有變化' },
   ],
   checkpoints: [
     '循環聽起來像在點頭，不是在跑步',
     '小鼓的存在感比大鼓明顯',
     '切片的順序跟原曲不一樣',
     '整段有留白，不是每一格都塞滿',
+    '貝斯是用 16 Levels 彈出來的一條線',
   ],
 };
 

@@ -7,7 +7,7 @@ export const s4_05: Lesson = {
   index: 5,
   title: '動態四件組',
   outcome: '一段音量平均、有推力的循環',
-  minutes: 25,
+  minutes: 30,
   chapters: ['內建壓縮器', 'Bus Compressor 與 Limiter', 'Pumper 代替側鏈'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -15,7 +15,10 @@ export const s4_05: Lesson = {
   prerequisites: ['s4-04'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：SHIFT + PAD 5 開啟壓縮器頁、B1 為 Color、B3 為 Bypass、K1 為 Attack；Knob FX 的 Bus Compressor、Limiter、Pumper 參數',
+    'Akai 官方使用手冊 v1.3.0 (RevA)：Pumper 的 K1 Speed、K2 Shape、K3 Depth',
     '操作流程為實機實測後自行撰寫',
+    'Akai 官方影片《Getting Started with MPC Sample | Using Effects》5:06：SHIFT + PAD 5 壓縮器、Bypass 對照；5:28：按住 SHIFT 把輸入推大',
+    'Akai 官方影片《Getting Started with MPC Sample | Sidechain Effect using Pumper》0:07：選 Pumper、按下編碼器載入；0:14：敲 pad 讓它亮起，沒亮的跳過效果；0:26：Speed、Shape、Depth',
   ],
   checkpoints: [
     '你聽得出壓縮前後的差別',
@@ -72,6 +75,19 @@ export const s4_05: Lesson = {
       },
     },
     {
+      ch: 0,
+      say: '<b>按住 SHIFT</b> 再轉旋鈕，可以把送進壓縮器的量推大。',
+      targets: ['shift'],
+      shift: true,
+      screen: { t1: 'INPUT BOOST' },
+      hear: '大鼓和小鼓更緊、更有衝勁',
+      note: {
+        kind: 'tip',
+        title: '它沒有補償音量旋鈕',
+        body: '社群影片指出：按住 SHIFT 時 Amount 會變成輸入推升，音量也會自動補回。尚未驗證。',
+      },
+    },
+    {
       ch: 1,
       say: '第二件是 Knob FX 裡的 <b>Bus Compressor</b>。它比較透明，適合整體處理。',
       targets: ['knobfx'],
@@ -101,7 +117,7 @@ export const s4_05: Lesson = {
       ch: 2,
       say: '第四件是 <b>Pumper</b>。<b>這台機器沒有側鏈</b>，它就是替代方案。',
       targets: ['knobfx'],
-      screen: { t1: 'PUMPER', bots: ['Speed', '', ''] },
+      screen: { t1: 'PUMPER', bots: ['Speed', 'Shape', 'Depth'] },
       hear: '整體隨著節奏規律起伏',
       note: {
         kind: 'tip',
@@ -111,10 +127,37 @@ export const s4_05: Lesson = {
     },
     {
       ch: 2,
+      say: '<b>按住 SHIFT 再按 KNOB FX</b>，轉<b>編碼器</b>到 Pumper，按下去載入。',
+      targets: ['knobfx', 'enc'],
+      shift: true,
+      screen: { t1: 'FX SELECT  PUMPER' },
+      hear: '—',
+    },
+    {
+      ch: 2,
+      say: '接著<b>敲大鼓以外的 pad</b>，讓它們亮起來。沒亮的大鼓不會被壓。',
+      targets: ['pads'],
+      screen: { t1: 'PUMPER  PADS' },
+      hear: '大鼓照打，其他聲音跟著起伏',
+      note: {
+        kind: 'tip',
+        title: '這樣更像真的側鏈',
+        body: '官方影片說沒亮的 pad 會跳過效果。大鼓保持原樣，其他聲音被壓，呼吸感更明顯。',
+      },
+    },
+    {
+      ch: 2,
       say: '轉 <b>K1</b> 把 <b>Speed 對到 1/4</b>，讓起伏跟著大鼓的拍子走。',
       targets: ['k1'],
-      screen: { t1: 'SPEED   1/4', bots: ['Speed', '', ''] },
+      screen: { t1: 'SPEED   1/4', bots: ['Speed', 'Shape', 'Depth'] },
       hear: '每一拍都有一次吸吐',
+    },
+    {
+      ch: 2,
+      say: '轉 <b>K2</b> 調起伏的形狀 Shape，轉 <b>K3</b> 調 Depth 壓多深。',
+      targets: ['k2', 'k3'],
+      screen: { t1: 'DEPTH   60%', bots: ['Speed', 'Shape', 'Depth'] },
+      hear: '起伏的形狀與深淺改變',
       note: {
         kind: 'win',
         title: '第 5 課完成',

@@ -7,8 +7,8 @@ export const s2_01: Lesson = {
   index: 1,
   title: '把外面的聲音抓進來',
   outcome: '一段從外部音源錄進 pad 的乾淨素材',
-  minutes: 30,
-  chapters: ['八個來源', '接上你的音源', '錄音前的四個設定', '開始錄', '錄完與救援'],
+  minutes: 40,
+  chapters: ['八個來源', '接上你的音源', '錄音前的四個設定', '開始錄', '錄完與救援', '進階：手機 App 當合成器'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
   verifiedDate: '2026-10-10',
@@ -18,6 +18,19 @@ export const s2_01: Lesson = {
     'Akai 官方使用手冊 v1.3.0 (RevA)：AUDIO IN 為 1/4" TRS 線路電平輸入，適用麥克風、樂器、混音器、合成器、鼓機；USB-C 可與電腦或行動裝置互傳音訊與 MIDI；接上耳機時內建喇叭停用',
     '唱盤需經唱頭放大器、耳機輸出接線路輸入所需的線材、勿擾模式避免錄進通知聲，為一般音訊常識',
     'Akai 官方支援文件 MPC Sample Firmware Update：Lightning 接頭的 iOS 裝置需使用 Apple 的轉接器；手冊全文沒有出現 Bluetooth 與 Wi-Fi',
+    'Akai 官方影片《Getting Started with MPC Sample | Sampling with Smart Device using USB-C》0:16：Source 從預設的 Mic 改成 USB 就能錄手機；0:23：敲 pad 後機器等手機訊號進來；0:52：錄完用推桿調樣本音量',
+    'Akai 官方影片《Getting Started with MPC Sample | Using USB-C Audio and MIDI》0:20：Input Config 選 USB；0:28：SHIFT + PAD 8 進 MIDI Config，Port 改 USB；0:36：Pad Out 設 Empty，只有空 pad 送 MIDI；1:03：切到 bank B 彈 App；1:48：Rec Length 設 SEQ 把 App 的聲音錄回 pad',
+    '社群影片（NervousCook$ EP-24／EP-26／EP-43、Sarah2ill、Bolo Da Producer）：Threshold 的用途、換 bank 改變八度、電腦端裝置名稱、手機取樣需先更新韌體等說法，僅供參考，尚未驗證',
+  ],
+  videos: [
+    {
+      youtubeId: 'MswKCwr338Q',
+      title: 'Sampling Directly From Smartphone Into MPC Sample!',
+      channel: 'Bolo Da Producer',
+      why: '高觀看數的手機取樣實作：從手機錄進來、手動切片、再做完一段節奏。本課第 2 段之後看最對味。',
+      lang: 'en',
+      reviewed: false,
+    },
   ],
   checkpoints: [
     '你知道八個錄音來源分別是什麼',
@@ -26,6 +39,7 @@ export const s2_01: Lesson = {
     '你錄下了一段沒有破音的素材',
     '你知道三種停止錄音的方式差在哪',
     '你知道漏錄了可以用 Recall 救回來',
+    '你能讓手機 App 當外接合成器，再把它的聲音錄回 pad',
   ],
   steps: [
     // ── 第 1 段 · 八個來源 ──────────────────────────────
@@ -72,7 +86,7 @@ export const s2_01: Lesson = {
     },
     {
       ch: 1,
-      say: '接上之後把 Source 轉到 <b>USB</b>。<b>手機上放什麼，它就錄什麼</b>。',
+      say: '接上之後把 Source 從預設的 <b>Mic</b> 轉到 <b>USB</b>。<b>手機上放什麼，它就錄什麼</b>。',
       targets: ['r_usb'],
       screen: { t1: 'SOURCE   USB' },
       hear: '手機正在播的聲音',
@@ -90,8 +104,8 @@ export const s2_01: Lesson = {
       hear: '—',
       note: {
         kind: 'warn',
-        title: '尚未驗證',
-        body: '手機需不需要額外設定，我們還沒實測。官方的手機取樣示範影片在本頁下方。',
+        title: '社群提醒：先更新韌體',
+        body: '官方示範影片裡，接上線、把 Source 改成 USB 就開錄。影片沒提到手機要另外設定。社群影片說機器要先更新到最新韌體才行，尚未驗證。',
       },
     },
     {
@@ -122,7 +136,7 @@ export const s2_01: Lesson = {
       note: {
         kind: 'tip',
         title: '通知聲是最常見的意外',
-        body: '訊息提示音、鬧鐘、來電鈴聲都會原封不動錄進樣本。錄完才發現只能重錄。',
+        body: '訊息提示音、鬧鐘、來電鈴聲都會原封不動錄進樣本。錄完才發現只能重錄。社群影片裡手機中途自動休眠了，長時間取樣先把自動鎖定拉長。',
       },
     },
     {
@@ -184,7 +198,7 @@ export const s2_01: Lesson = {
       note: {
         kind: 'warn',
         title: '尚未驗證',
-        body: '電腦需不需要另外裝驅動，官方沒有寫。選單裡看不到機器，先換一條確定能傳資料的線。',
+        body: '電腦需不需要另外裝驅動，官方沒有寫。社群影片在聲音設定裡選的裝置名稱是 MPC Sample Audio。選單裡看不到機器，先換一條確定能傳資料的線。',
       },
     },
     {
@@ -286,7 +300,7 @@ export const s2_01: Lesson = {
       note: {
         kind: 'tip',
         title: '什麼時候用 SEQ',
-        body: '要錄剛好一段循環時用它，長度自動對齊，省掉修剪的工。',
+        body: '要錄剛好一段循環時用它，長度自動對齊，省掉修剪的工。社群也有人習慣先用 FREE 錄長一點，再修到剛好。',
       },
     },
     {
@@ -295,6 +309,11 @@ export const s2_01: Lesson = {
       targets: ['k3'],
       screen: { t1: 'THRESHOLD  -24 dB', bots: ['USB', 'Free', '-24'] },
       hear: '—',
+      note: {
+        kind: 'tip',
+        title: '什麼時候用得到',
+        body: '例如錄吉他：門檻設好，第一下撥弦才開始錄。樣本前面就不會留一段空白要修。',
+      },
     },
     {
       ch: 2,
@@ -316,6 +335,11 @@ export const s2_01: Lesson = {
       targets: ['p9'],
       screen: { t1: '● RECORDING  00:03', tabs: ['', '', ''], bots: ['', '', ''] },
       hear: '你的音源，音量表跟著跳',
+      note: {
+        kind: 'tip',
+        title: '敲下去會先待命',
+        body: '官方示範裡，敲完 pad 機器會先等訊號，手機一播才真的開錄。門檻高低由上一段的 Threshold 決定。',
+      },
     },
     {
       ch: 3,
@@ -387,7 +411,19 @@ export const s2_01: Lesson = {
     },
     {
       ch: 4,
-      say: '最後一件事，<b>錄進來不等於可以用</b>。素材能不能用，下一課專門講。',
+      say: '音量不對，推 <b>推桿</b> 調這顆樣本的大小。官方示範錄完就是這樣調的。',
+      targets: ['fader'],
+      screen: { t1: 'A09 My Rec 001', wave: 31 },
+      hear: '樣本變大聲或變小聲',
+      note: {
+        kind: 'warn',
+        title: '推桿預設是 Pickup',
+        body: '推桿要先推過目前的數值才會接手。推了沒反應，就往另一頭推過去再回來。推桿管什麼，可以在 SHIFT 加 PAD 9 的 Fader 選單改。',
+      },
+    },
+    {
+      ch: 4,
+      say: '記住一件事，<b>錄進來不等於可以用</b>。素材能不能用，下一課專門講。',
       targets: ['p16'],
       shift: true,
       screen: { t1: 'SAVE PROJECT' },
@@ -396,6 +432,111 @@ export const s2_01: Lesson = {
         kind: 'warn',
         title: '這一步不能跳過',
         body: '技術上你可以錄任何進得來的訊號。但能不能拿去用是另一件事，看 2-2。',
+      },
+    },
+
+    // ── 第 6 段 · 進階：手機 App 當合成器 ──────────────
+    {
+      ch: 5,
+      say: '進階玩法：<b>手機上的合成器 App</b>，可以直接用 pad 來彈。',
+      targets: ['r_usb'],
+      screen: { t1: 'USB  AUDIO + MIDI' },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '一條線走兩種訊號',
+        body: 'USB-C 同時傳音訊與 MIDI。pad 送出音符給 App，App 的聲音再從同一條線回來。',
+      },
+    },
+    {
+      ch: 5,
+      say: '<b>按住 SHIFT 再按 SAMPLE</b>，把 Source 設成 <b>USB</b>。這樣才聽得到 App。',
+      targets: ['sample'],
+      shift: true,
+      screen: { t1: 'SOURCE   USB', tabs: ['Source', 'Monitor', 'Thresh'], bots: ['USB', 'Auto', 'Off'] },
+      hear: '—',
+    },
+    {
+      ch: 5,
+      say: '<b>按住 SHIFT 再按 PAD 8</b> 進 MIDI Config。把 <b>Port</b> 從 External 改成 <b>USB</b>。',
+      targets: ['p8'],
+      shift: true,
+      screen: { t1: 'MIDI CONFIG  PORT USB' },
+      hear: '—',
+    },
+    {
+      ch: 5,
+      say: '同一個選單往下找 <b>Pad Out</b>，設成 <b>Empty</b>。只有空 pad 會送 MIDI。',
+      targets: ['p8'],
+      shift: true,
+      screen: { t1: 'PAD OUT   EMPTY' },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '為什麼選 Empty',
+        body: '放了樣本的 pad 照常放樣本，空 pad 才去彈 App，兩邊不會打架。社群影片說預設值是 Always，尚未驗證。',
+      },
+    },
+    {
+      ch: 5,
+      say: '按 <b>PAD BANK</b> 切到一個空的 bank，例如 B。現在敲 pad 就是在彈 App。',
+      targets: ['bank'],
+      screen: { t1: 'BANK B' },
+      hear: 'App 合成器的聲音',
+      note: {
+        kind: 'warn',
+        title: '社群說法，尚未驗證',
+        body: '社群影片示範換 bank 會換八度。G、H 兩個 bank 反而比 A 更低。',
+      },
+    },
+    {
+      ch: 5,
+      say: '跟著鼓組彈一段：按 <b>SEQ REC</b> 再按 <b>PLAY</b>，把音符錄進序列。',
+      targets: ['qrec', 'play'],
+      screen: { t1: '● REC  BAR 1' },
+      hear: '鼓組加上你彈的 App 聲音',
+      note: {
+        kind: 'warn',
+        title: '這時聲音還在手機裡',
+        body: '錄進序列的只是 MIDI 音符。拔掉手機，這一軌就沒聲音了。',
+      },
+    },
+    {
+      ch: 5,
+      say: '把 App 的聲音收進來。按 <b>SAMPLE RECORD</b>，<b>K2</b> 的長度設成 <b>SEQ</b>。',
+      targets: ['srec', 'k2'],
+      screen: { t1: 'LENGTH   SEQ', tabs: ['Monitor', 'Length', 'Thresh'], bots: ['USB', 'Seq', 'Off'] },
+      hear: '—',
+    },
+    {
+      ch: 5,
+      say: '<b>敲一顆空 pad</b>，例如 PAD 13。機器開始等訊號。',
+      targets: ['p13'],
+      screen: { t1: 'REC READY  PAD 13', bots: ['USB', 'Seq', 'Off'] },
+      hear: '—',
+    },
+    {
+      ch: 5,
+      say: '按 <b>PLAY</b>。序列去彈 App，聲音照序列長度錄進那顆 pad。',
+      targets: ['play'],
+      screen: { t1: '● RECORDING  SEQ', wave: 44 },
+      hear: 'App 彈的那段旋律，剛好一整段',
+      note: {
+        kind: 'tip',
+        title: '為什麼一定對齊',
+        body: '長度設 SEQ，錄滿一整段就自動停。來源是 USB 不是 Resample，所以錄進來的只有 App，不含鼓。',
+      },
+    },
+    {
+      ch: 5,
+      say: '按 <b>SEQ REC</b> 把新 pad 錄進序列。<b>App 就空出來了</b>，可以換下一個音色再來一次。',
+      targets: ['qrec', 'p13'],
+      screen: { t1: 'A13 My Rec 002', wave: 44 },
+      hear: '同一段旋律，現在是機器裡的樣本',
+      note: {
+        kind: 'win',
+        title: '第 1 課完成',
+        body: '麥克風、背板、手機、電腦、App，你現在五個地方都抓得到聲音。下一課先確認這些素材能不能用。',
       },
     },
   ],

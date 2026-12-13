@@ -15,6 +15,8 @@ export const s3_08: Lesson = {
   prerequisites: ['s3-07'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：自動化錄製四步驟、可自動化參數清單、SHIFT + −/UNDO 復原、按住 ERASE 加移動旋鈕或推桿清除並以 B3 確認',
+    'Akai 官方影片《Getting Started with MPC Sample | Recording Automation》0:19：選中旋律循環、按 SEQ RECORD，用 K1 把濾波慢慢打開並錄成自動化',
+    '官方影片 1:52 說清除自動化是「按住 SHIFT 轉旋鈕」，與手冊寫的「按住 ERASE 移動旋鈕」不同，本課以手冊為準',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
@@ -73,6 +75,11 @@ export const s3_08: Lesson = {
       targets: ['k1', 'fader'],
       screen: { t1: '● REC   FILTER 64→110' },
       hear: '音色隨著你的手改變',
+      note: {
+        kind: 'tip',
+        title: '官方的示範',
+        body: '旋律循環開一個濾波器，錄音中用 K1 慢慢打開。鼓循環則反過來把濾波關小，聲音變得很 lo-fi。',
+      },
     },
     {
       ch: 1,
@@ -143,6 +150,11 @@ export const s3_08: Lesson = {
       targets: ['erase', 'k1'],
       screen: { t1: 'ERASE AUTOMATION?' },
       hear: '—',
+      note: {
+        kind: 'warn',
+        title: '官方影片講的按法不一樣',
+        body: '官方影片說按住 SHIFT 轉旋鈕就能清除，手冊寫的是按住 ERASE。本站以手冊為準，社群示範也是用 ERASE。',
+      },
     },
     {
       ch: 3,

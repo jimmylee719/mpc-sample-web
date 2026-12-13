@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { genres, getGenre } from '@/content/genres';
 import { GenreCard } from '@/components/genre/GenreCard';
 import { VideoList } from '@/components/video/VideoList';
+import { digestMapFor } from '@/content/digests';
 import { videosFor } from '@/content/videos';
 import { withShare, SITE } from '@/content/site';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -79,7 +80,7 @@ export default async function GenrePage({ params }: { params: Promise<Params> })
       <GenreCard genre={genre} />
 
       {videos.length > 0 ? (
-        <VideoList videos={videos} />
+        <VideoList videos={videos} digests={digestMapFor(videos)} />
       ) : (
         /* 找不到就說找不到。硬塞一支不相干的影片比沒有還糟。 */
         <section className="mt-10 border-t border-[#2C3036] pt-6">

@@ -11,7 +11,8 @@
  * 依 CLAUDE.md §8，只有影片或論壇支持的內容一律標「尚未驗證」。
  */
 
-export type TechniqueStatus = 'verified' | 'community';
+/** official-video：Akai 官方頻道影片示範過（依字幕整理），手冊沒寫或寫得較簡略 */
+export type TechniqueStatus = 'verified' | 'official-video' | 'community';
 
 export interface Technique {
   id: string;
@@ -203,9 +204,9 @@ export const techniqueGroups: TechniqueGroup[] = [
         id: 'padfx-velocity',
         title: '用力度控制 Pad FX 的強度',
         when: '想讓效果有呼吸，不是開關兩段。',
-        how: '社群的說法是：輕壓效果比較收斂，重壓比較誇張。官方手冊沒有寫 Pad FX 會吃力度，動手前先自己試一次。',
-        status: 'community',
-        source: '社群普遍做法（論壇與影片），官方手冊未記載，尚未驗證',
+        how: '輕壓效果比較收斂，重壓比較誇張。按 PAD FX 進入後，用不同力道敲同一顆 pad 比較看看。',
+        status: 'official-video',
+        source: 'Akai 官方影片《Getting Started with MPC Sample | Using Effects》示範壓越重效果越明顯；本站 4-2 課的手冊出處亦載明力道越大效果越重',
         lesson: 's4-02',
       },
       {

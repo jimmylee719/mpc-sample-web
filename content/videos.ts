@@ -33,7 +33,7 @@ const v = (youtubeId: string, title: string, why: string): VideoRef => ({
 export const officialVideos: Record<string, VideoRef[]> = {
   // ── Season 1 ────────────────────────────────────────
   's1-01': [
-    v('Q3DzJ2t6p68', 'Navigation and Sounds', '官方版的操作導覽。瀏覽音色、換掉一顆 pad 的實際樣子看這支。'),
+    v('Q3DzJ2t6p68', 'Navigation and Sounds', '官方版的操作導覽。重點已整理進本課步驟，想看實機畫面再播。'),
   ],
   's1-02': [
     v('iOEawVwkI8Y', 'Recording with the Built-in Microphone', '本課第 2 段用內建麥克風錄音，這支是官方示範。'),
@@ -41,7 +41,7 @@ export const officialVideos: Record<string, VideoRef[]> = {
     v('1vMGz735pe8', 'Using the Sequencer', '對應本課第 4 段的序列錄音。'),
   ],
   's1-04': [
-    v('L8g18bvb7Sw', 'How to Update MPC Sample', '官方版的韌體更新示範。本課刻意不轉寫官方步驟，直接看這支最準。'),
+    v('L8g18bvb7Sw', 'How to Update MPC Sample', '官方版的韌體更新示範。重點已整理在下方時間軸，想對照畫面再播。'),
   ],
   's1-05': [
     v('CwHIOyGUOYU', 'Load and Save Projects', '對應本課的專案存檔與載入。'),
@@ -50,11 +50,11 @@ export const officialVideos: Record<string, VideoRef[]> = {
 
   // ── Season 2 ────────────────────────────────────────
   's2-01': [
-    v('YPvWi6L0o6s', 'Sampling with Smart Device using USB-C', '本課的手機取樣有幾項尚未驗證，這支是官方示範，優先看它。'),
+    v('YPvWi6L0o6s', 'Sampling with Smart Device using USB-C', '官方的手機取樣示範。重點已整理進本課，想對照接線畫面再播。'),
     v('0AFQVjzrGCc', 'Using USB-C Audio and MIDI', 'USB-C 同時走音訊與 MIDI 的官方說明。'),
   ],
   's2-02': [
-    v('0lGotNt39W4', 'Using Splice with MPC Sample', '官方唯一的 Splice 說明。手冊完全沒提 Splice，實際流程以這支為準。'),
+    v('0lGotNt39W4', 'Using Splice with MPC Sample', '官方唯一的 Splice 說明，手冊完全沒提。流程重點已整理在本頁。'),
   ],
   's2-03': [
     v('yCWCuo6OZX0', 'Sampling From Vinyl', '從黑膠取樣的官方示範。本課教怎麼找乾淨段落，這支示範怎麼把它收進來。'),
@@ -62,7 +62,7 @@ export const officialVideos: Record<string, VideoRef[]> = {
     v('oyPESIIH4B0', 'Using Timestretch and Repitch', '對應本課第 4 段的 Warp 對速度。'),
   ],
   's2-06': [
-    v('-_KNPLI-JVc', 'Using Chop Mode', 'Chop 模式的官方示範。三種切法的實際手感用看的最快。'),
+    v('-_KNPLI-JVc', 'Using Chop Mode', 'Chop 模式的官方示範。三種切法已寫成步驟，想聽切出來的效果再播。'),
   ],
   's2-08': [
     v('z4tGpU32qR4', 'Load and Save Samples', '對應本課的單獨存樣本。'),
@@ -71,7 +71,7 @@ export const officialVideos: Record<string, VideoRef[]> = {
 
   // ── Season 3 ────────────────────────────────────────
   's3-02': [
-    v('ofs27Qq0Plw', 'Resampling', '★ 全站最重要一課的官方示範。做之前先看一遍。'),
+    v('ofs27Qq0Plw', 'Resampling', '★ 全站最重要一課的官方示範。三種 resample 做法已整理進本課。'),
   ],
   's3-04': [
     v('5QFrfAPDDN4', 'Using 16 Levels', '16 Levels 的官方示範，含 Tune 與 Filter 兩種型式。'),
@@ -170,6 +170,12 @@ const nc = (id: string, title: string, why: string): VideoRef =>
 export const communityVideos: Record<string, VideoRef[]> = {
   // ── Season 1 ────────────────────────────────────────
   's1-02': [
+    c({
+      id: 'RZkIOZmxPJk',
+      title: 'How To Record on MPC Sample',
+      channel: 'Damian Lemar Hudson',
+      why: '標題寫錄音，內容其實是錄序列做節奏。對照本課第 4 段的序列錄音。',
+    }),
     nc(
       'IOyc0pxaGoA',
       'EP-18 - Recording A Sequence',
@@ -207,12 +213,6 @@ export const communityVideos: Record<string, VideoRef[]> = {
     nc('uYJpqKI4BB0', 'EP-24 - Sample Record Button', '錄音鍵本身的完整拆解，含 Rec Length 與 Threshold 那幾個設定。'),
     nc('0GcKnS9lRg4', 'EP-26 - Audio Input Sampling', '從背板 AUDIO IN 收音的專門一集，對應本課的外部音源。'),
     nc('JV4JjVS97M4', 'EP-43 - App Sampling With Audio & Midi', 'USB-C 接手機或電腦，同時走音訊與 MIDI 的實際操作。'),
-    c({
-      id: 'RZkIOZmxPJk',
-      title: 'How To Record on MPC Sample',
-      channel: 'Damian Lemar Hudson',
-      why: '錄音流程的第三方示範。本課的來源選擇與電平設定可以拿它對照。',
-    }),
     c({
       id: '6EJ5u1IP9rk',
       title: 'The Ultimate Guide to Sampling into the MPC Sample: Vinyl, iPhone, PC & More!',
@@ -417,8 +417,20 @@ export const communityVideos: Record<string, VideoRef[]> = {
       channel: 'Datsunn',
       why: '從素材到成品的完整示範，跟這張配方卡同一個曲風。',
     }),
+    c({
+      id: 'W4ByNAkSM0s',
+      title: 'How I used the MPC SAMPLE to make my new Single',
+      channel: 'SPVIDZ',
+      why: '用這台機器做出一首真的發行的 90 年代風取樣嘻哈（約 82 BPM）。注意影片取樣了他人作品，權利問題見 2-2。',
+    }),
   ],
   house: [
+    c({
+      id: 'UfWvMYQuQvk',
+      title: "You don't need music theory to make something great | Andy Mac MPC Sample Masterclass",
+      channel: 'Akai Professional',
+      why: '就是這台機器。Akai 創意總監示範不懂樂理也能疊出一段 house。',
+    }),
     c({
       id: '954dJC7n_fM',
       title: 'How To Make A Garage & House Beat on Akai MPC (Jeremy Sylvester)',
@@ -471,7 +483,7 @@ export const communityVideos: Record<string, VideoRef[]> = {
       id: 'SdYIq4yAeWM',
       title: 'Akai MPC Sample | Song Mode - Acid Techno',
       channel: 'Sonic Scholar',
-      why: '★ 完全在這台機器上做完的 acid techno，還用了 Song Mode 串成整首。',
+      why: '用這台機器的 Song Mode 串成整首 acid techno。和弦墊與 acid 主旋律是先在電腦做好再錄進來的。',
     }),
     c({
       id: 'LobWYxgnA9E',
@@ -724,20 +736,6 @@ export const communityVideos: Record<string, VideoRef[]> = {
       channel: 'Lab & Legacy by @iamsight',
       why: '和弦與貝斯怎麼配。這張配方卡的和弦 pad 規劃可以拿它對照。',
       device: 'MPC One / MPC Live',
-    }),
-  ],
-  pop: [
-    c({
-      id: 'UfWvMYQuQvk',
-      title: "You don't need music theory to make something great | Andy Mac MPC Sample Masterclass",
-      channel: 'Akai Professional',
-      why: '★ 就是這台機器。不懂樂理怎麼寫出旋律與和弦，Akai 創意總監親自示範。',
-    }),
-    c({
-      id: 'W4ByNAkSM0s',
-      title: 'How I used the MPC SAMPLE to make my new Single',
-      channel: 'SPVIDZ',
-      why: '★ 用這台機器做出一首真的發行的歌。demo 到成品之間的落差，這支講得很實在。',
     }),
   ],
 };

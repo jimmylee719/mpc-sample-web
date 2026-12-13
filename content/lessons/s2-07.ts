@@ -7,7 +7,7 @@ export const s2_07: Lesson = {
   index: 7,
   title: 'Extract 與 Mute Group',
   outcome: '一組互不打架的獨立切片',
-  minutes: 25,
+  minutes: 30,
   chapters: ['把切片變成獨立樣本', 'Split 與 Merge', 'Mute Group 防打架'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -15,6 +15,8 @@ export const s2_07: Lesson = {
   prerequisites: ['s2-06'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Chop 模式 SHIFT+B1 為 Extract（非破壞性，原樣本保留，新樣本進下一顆可用的 pad）、SHIFT+B2 為 Split、SHIFT+B3 為 Merge、按住 ERASE 敲 pad 移除切片；Play 頁 K2 為 Mute Group，值為 Off 或 1–16，同組最後被彈的 pad 會讓同組其他聲音停止',
+    'Akai 官方影片《Getting Started with MPC Sample | Using Chop Mode》2:33：選切片後 SHIFT + Extract，放到第一顆可用的 pad',
+    '社群影片（NervousCook$ EP-39、Killa Vic、Jay’s Tutorials）：在 Tune 分頁鍵上再按一次切到 Play 頁、Chop 模式內的切片原本就不會互疊，均尚未驗證',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
@@ -92,6 +94,11 @@ export const s2_07: Lesson = {
       targets: ['k2'],
       screen: { t1: 'MUTE GROUP   1', tabs: ['Play', '', ''], bots: ['', 'Group', ''] },
       hear: '—',
+      note: {
+        kind: 'warn',
+        title: '怎麼切到 Play 頁：社群說法',
+        body: '三支社群影片都示範在 Tune 那顆分頁鍵（B2）上再按一次，就切到 Play。尚未驗證。',
+      },
     },
     {
       ch: 2,
@@ -99,6 +106,18 @@ export const s2_07: Lesson = {
       targets: ['p1', 'p10'],
       screen: { t1: 'MUTE GROUP   1' },
       hear: '後彈的把先彈的切掉',
+    },
+    {
+      ch: 2,
+      say: 'Extract 出來的切片<b>各自獨立，會疊在一起響</b>。把它們全設同一組，就一次只響一塊。',
+      targets: ['p10', 'p11', 'p12'],
+      screen: { t1: 'MUTE GROUP   1' },
+      hear: '切片不再糊成一團',
+      note: {
+        kind: 'tip',
+        title: '社群說法，尚未驗證',
+        body: '社群影片提到：還在 Chop 模式裡的切片本來就一次只響一塊。Extract 之後才需要自己設。',
+      },
     },
     {
       ch: 2,

@@ -7,7 +7,7 @@ export const s1_02: Lesson = {
   index: 2,
   title: '你的第一個 30 分鐘',
   outcome: '一段自己錄、自己切、自己彈出來的兩小節循環',
-  minutes: 30,
+  minutes: 35,
   chapters: ['認識機器', '錄進來', '切開它', '變成節奏'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -16,6 +16,10 @@ export const s1_02: Lesson = {
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：功能名稱與規格數字',
     '操作流程為實機實測後自行撰寫',
+    'Akai 官方影片《Getting Started with MPC Sample | Recording with the Built-in Microphone》0:20：Rec Length 設成 Sequence 時，敲 pad 後會等序列跑到結尾才開錄，錄滿一輪自動停',
+    'Akai 官方影片《Getting Started with MPC Sample | Editing Samples》0:41：調好起點終點後按 SHIFT + PAD 13（TRIM SAMPLE）把多的部分切掉',
+    'Akai 官方影片《Getting Started with MPC Sample | Navigation and Sounds》1:54、2:44：錄錯按 SHIFT + UNDO 復原；播放中按住 ERASE 再按 pad 擦掉那顆的音符',
+    'Akai 官方影片《Getting Started with MPC Sample | Using the Sequencer》1:43–2:47：序列畫面上排是 BPM、Global BPM、Rec Quantize，下排是小節數、量化格、即時 Swing；5:46 按 SEQ RECORD 再按 PLAY 會先數拍',
   ],
   videos: [
     {
@@ -125,6 +129,11 @@ export const s1_02: Lesson = {
       targets: ['srec', 'k2'],
       screen: { t1: 'REC READY', tabs: ['Source', 'Length', 'Thresh'], bots: ['Mic', 'Free', 'Off'] },
       hear: '—',
+      note: {
+        kind: 'tip',
+        title: '另一種長度：Sequence',
+        body: '官方示範把長度改成 Sequence。敲 pad 之後它會等序列跑到結尾才開錄，錄滿一輪自己停。疊一段沙鈴在節奏上最好用。',
+      },
     },
     {
       ch: 1,
@@ -160,6 +169,19 @@ export const s1_02: Lesson = {
       targets: ['k1', 'k2'],
       screen: { t1: 'A09 My Rec 001', wave: 31 },
       hear: '頭尾的雜音消失',
+    },
+    {
+      ch: 2,
+      say: '起點終點調好了，<b>按住 SHIFT 再按 PAD 13</b>，也就是 TRIM SAMPLE。範圍外的部分會真的被刪掉。',
+      targets: ['p13'],
+      shift: true,
+      screen: { t1: 'TRIM SAMPLE', wave: 33 },
+      hear: '聽起來一樣，但樣本變短了',
+      note: {
+        kind: 'warn',
+        title: '這一步是真的剪掉',
+        body: 'K1、K2 只是決定播哪一段，原本的錄音還在。按了 TRIM SAMPLE 之後，外面那些就不見了。',
+      },
     },
     {
       ch: 2,
@@ -227,14 +249,14 @@ export const s1_02: Lesson = {
       ch: 3,
       say: '按 <b>SEQ</b>，在 <b>SAMPLE</b> 右邊。現在 pad 不是用來發聲，而是用來選段落。亮的代表裡面有東西。',
       targets: ['seq'],
-      screen: { t1: 'SEQ 02  EMPTY', tabs: ['Seq', 'BPM', 'Rec Q'], bots: ['2 bars', '90.0', 'ON'] },
+      screen: { t1: 'SEQ 02  EMPTY', tabs: ['BPM', 'Global', 'Rec Q'], bots: ['Bars', 'Quant', 'Swing'] },
       hear: '—',
     },
     {
       ch: 3,
       say: '轉 <b>K1</b> 把長度設成 <b>2 小節</b>。再按 <b>B3</b> 把錄音量化打開。你敲歪的音會自動貼到格子上。',
       targets: ['k1', 'b3'],
-      screen: { t1: 'LENGTH 2   Q 1/16', tabs: ['Seq', 'BPM', 'Rec Q'], bots: ['2 bars', '90.0', 'ON'] },
+      screen: { t1: 'LENGTH 2   Q 1/16', tabs: ['BPM', 'Global', 'Rec Q'], bots: ['2 bars', '1/16', '50%'] },
       hear: '—',
       note: {
         kind: 'tip',
@@ -246,8 +268,13 @@ export const s1_02: Lesson = {
       ch: 3,
       say: '按 <b>SEQ RECORD</b>，紅色那顆。它會開始閃，代表準備好了。再按 <b>PLAY</b> 開始錄。',
       targets: ['qrec', 'play'],
-      screen: { t1: '● REC   BAR 1/2', tabs: ['Seq', 'BPM', 'Rec Q'], bots: ['2 bars', '90.0', 'ON'] },
-      hear: '節拍器與空拍',
+      screen: { t1: '● REC   BAR 1/2', tabs: ['BPM', 'Global', 'Rec Q'], bots: ['2 bars', '1/16', '50%'] },
+      hear: '先數拍，然後是節拍器',
+      note: {
+        kind: 'tip',
+        title: '會先數拍再開錄',
+        body: '官方示範按下 PLAY 之後會先數拍，給你準備。不想要的話，按住 SHIFT 再按 PAD 4（COUNT-IN）關掉。',
+      },
     },
     {
       ch: 3,
@@ -255,6 +282,31 @@ export const s1_02: Lesson = {
       targets: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'],
       screen: { t1: '● REC   BAR 2/2  OVERDUB', tabs: ['', '', ''], bots: ['', '', ''] },
       hear: '你彈的東西開始循環',
+    },
+    {
+      ch: 3,
+      say: '有一下敲錯了？還在播放的時候，<b>按住 ERASE</b>，再按住那顆 <b>pad</b>。',
+      targets: ['erase', 'pads'],
+      screen: { t1: 'ERASE   PAD 05', tabs: ['', '', ''], bots: ['', '', ''] },
+      hear: '那顆 pad 的音符一圈圈被擦掉',
+      note: {
+        kind: 'tip',
+        title: '只擦按住的那段時間',
+        body: '按住多久就擦多久。擦夠了就放開，其他 pad 完全不受影響。',
+      },
+    },
+    {
+      ch: 3,
+      say: '擦過頭了？<b>按住 SHIFT 再按 −</b>，也就是 UNDO。剛剛擦掉的會回來。',
+      targets: ['minus'],
+      shift: true,
+      screen: { t1: 'UNDO', tabs: ['', '', ''], bots: ['', '', ''] },
+      hear: '擦掉的音符又出現了',
+      note: {
+        kind: 'tip',
+        title: '反悔的反悔',
+        body: '按住 SHIFT 再按 + 是 REDO，把剛剛復原的那一步做回來。',
+      },
     },
     {
       ch: 3,
@@ -285,7 +337,7 @@ export const s1_02: Lesson = {
       hear: '—',
       note: {
         kind: 'win',
-        title: '第 1 課完成',
+        title: '第 2 課完成',
         body: '你會了開機、面板邏輯、麥克風錄音。也會了修剪、Zoom、Normalize。還有切片、重組、Extract。以及序列錄音、Resample、存檔。下一課去讀懂整個面板。',
       },
     },

@@ -15,6 +15,7 @@ export const s5_05: Lesson = {
   prerequisites: ['s5-03', 's4-03'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Pad FX 的 Latch、Flex Beat 的 One Shot 與 Quantize、Knob FX 濾波參數',
+    '社群影片（尚未驗證）：Analog Kitchen《How To Transition Between Tracks And Sequences On A Live Set》3:05–5:46 把一首拆成八段序列、最後一段專門轉場（MPC Live）；RAUL《Akai MPC LIVE - Finger Drumming Basics》8:06 用 crash 與反轉 crash 換段（MPC Live）',
     '轉場手法為本站整理',
   ],
   checkpoints: [
@@ -89,6 +90,11 @@ export const s5_05: Lesson = {
       targets: ['seq'],
       screen: { t1: 'SEQ 08  TRANSITION' },
       hear: '—',
+      note: {
+        kind: 'tip',
+        title: '社群做法：一首拆成八段',
+        body: '有人把每首排成八段序列，第一段最空、第七段最滿。第八段專門轉場，只留鼓和貝斯。',
+      },
     },
     {
       ch: 2,
@@ -96,6 +102,11 @@ export const s5_05: Lesson = {
       targets: ['p2', 'p3'],
       screen: { t1: 'SEQ 08  1 bar' },
       hear: '短促的過門段落',
+      note: {
+        kind: 'tip',
+        title: '為什麼轉場段要空',
+        body: '東西少，聽眾才聽得出要換了，下一段也有空間疊進來。這是社群影片的經驗談。',
+      },
     },
     {
       ch: 2,

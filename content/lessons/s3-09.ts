@@ -15,6 +15,7 @@ export const s3_09: Lesson = {
   prerequisites: ['s3-06'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：SHIFT + PAD 12 進 Song Mode，用 pad 選序列、B3 插入、B2 移除、ENCODER 或 −/＋ 瀏覽',
+    'Akai 官方影片《Getting Started with MPC Sample | How to use Song Mode》0:35：SHIFT + SONG 進入後把前奏、鼓、完整段落依序插入，再從匯出鍵輸出成混音或一段長序列',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
@@ -79,6 +80,11 @@ export const s3_09: Lesson = {
       targets: ['enc', 'minus', 'plus'],
       screen: { t1: 'SONG  3 / 4' },
       hear: '—',
+      note: {
+        kind: 'tip',
+        title: '清單上看得到什麼（社群說法，尚未驗證）',
+        body: '社群教學指出，每一筆會一起顯示該序列的 BPM 與小節數。各段速度不同時很好核對。',
+      },
     },
     {
       ch: 1,

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  techniqueGroups,
-  allTechniques,
-  verifiedTechniqueCount,
-} from '@/content/reference/techniques';
+import { techniqueGroups as baseGroups } from '@/content/reference/techniques';
+import { digestTechniqueGroups } from '@/content/digests';
+
+const techniqueGroups = [...baseGroups, ...digestTechniqueGroups];
+const allTechniques = techniqueGroups.flatMap((g) => g.items);
+const verifiedTechniqueCount = allTechniques.filter((t) => t.status === 'verified').length;
+const officialVideoCount = allTechniques.filter((t) => t.status === 'official-video').length;
 import { getLesson, lessonHref } from '@/content/lessons';
 import { SiteSearch } from '@/components/reference/SiteSearch';
 import { withShare } from '@/content/site';
@@ -25,7 +27,7 @@ export default function Page() {
         </h1>
         <p className="mt-2 max-w-[62ch] text-sm leading-[1.6] text-[#8D9299]">
           課程教你做出一個作品，這一頁教你做得更快。共 {allTechniques.length} 招，
-          其中 {verifiedTechniqueCount} 招有官方手冊依據，其餘標示為社群做法。
+          其中 {verifiedTechniqueCount} 招有官方手冊依據、{officialVideoCount} 招來自 Akai 官方教學影片，其餘標示為社群做法。
         </p>
         <p className="mt-3 max-w-[62ch] rounded-lg bg-[#241E14] px-3 py-2 text-[13px] leading-relaxed text-[#E0B36B]">
           標「社群做法」的沒有官方依據，也還沒實測。可以試，但不要當成規格。
@@ -49,6 +51,10 @@ export default function Page() {
                       {t.status === 'verified' ? (
                         <span className="label-mono rounded-full bg-[#1E3226] px-[9px] py-[2px] text-live">
                           官方依據
+                        </span>
+                      ) : t.status === 'official-video' ? (
+                        <span className="label-mono rounded-full bg-[#1E2A33] px-[9px] py-[2px] text-[#7FC7E0]">
+                          Akai 官方影片示範
                         </span>
                       ) : (
                         <span className="label-mono rounded-full bg-[#3A2F1F] px-[9px] py-[2px] text-[#EFA043]">

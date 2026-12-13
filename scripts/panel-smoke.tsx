@@ -62,7 +62,8 @@ s1_02.steps.forEach((s) => {
   });
 });
 check('1-2 原型課全部 targets 都在面板上存在', missing === 0, `缺 ${missing} 個`);
-check('1-2 原型課共 27 步', s1_02.steps.length === 27, `實際 ${s1_02.steps.length}`);
+// 2026-12-13 依官方影片補了修剪、擦音符、UNDO 三步，27 → 30
+check('1-2 原型課共 30 步', s1_02.steps.length === 30, `實際 ${s1_02.steps.length}`);
 
 console.log(failed ? '\n面板檢查失敗' : '\n面板檢查全數通過');
 process.exit(failed ? 1 : 0);

@@ -7,7 +7,7 @@ export const s2_05: Lesson = {
   index: 5,
   title: '高通濾波讓人聲浮出來',
   outcome: '一段只剩中高頻的旋律素材',
-  minutes: 20,
+  minutes: 25,
   chapters: ['反過來砍', '殘留是正常的', '把殘留變成味道'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -15,6 +15,8 @@ export const s2_05: Lesson = {
   prerequisites: ['s2-04'],
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Sample 頁 Filter 的 Type 含 HPF2 與 HPF4；Knob FX 的 Vinyl Emulator 與 Tape Emulator 參數',
+    'Akai 官方影片《Getting Started with MPC Sample | Load and Save Samples》0:55：選好樣本，SHIFT + COPY 再敲目的 pad，把樣本複製到另一顆',
+    '社群影片 The Crates Motel（其他 MPC 機型）：同一段素材拆成低通與高通兩份分開處理的老派手法，本機尚未驗證',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
@@ -95,6 +97,26 @@ export const s2_05: Lesson = {
       targets: ['k1'],
       screen: { t1: 'TAPE EMULATOR', bots: ['Wow', 'Noise', 'Pitch'] },
       hear: '音高輕輕晃動的舊味道',
+    },
+    {
+      ch: 2,
+      say: '想兩段一起用？先複製：選素材 pad，<b>按住 SHIFT 再按 ERASE</b>（COPY），再敲目的 pad。',
+      targets: ['erase'],
+      shift: true,
+      screen: { t1: 'COPY  A01 → A02' },
+      hear: '—',
+    },
+    {
+      ch: 2,
+      say: '一顆照 2-4 用 <b>LPF2</b> 留低頻，另一顆用 <b>HPF2</b> 留中高頻。',
+      targets: ['k3'],
+      screen: { t1: 'TYPE   LPF2 / HPF2', bots: ['Cutoff', 'Reso', 'Type'] },
+      hear: '兩顆一起敲，像原曲被拆成上下兩層',
+      note: {
+        kind: 'warn',
+        title: '社群做法，尚未驗證',
+        body: '這是老派嘻哈常見的分頻手法，社群在其他 MPC 上示範。兩邊截止點之間留一點空隙，中低頻比較不糊。',
+      },
     },
     {
       ch: 2,

@@ -7,7 +7,7 @@ export const s4_06: Lesson = {
   index: 6,
   title: '復古模擬',
   outcome: '同一段素材的五種年代感',
-  minutes: 20,
+  minutes: 24,
   chapters: ['四台經典取樣機', '黑膠與卡帶', '疊起來會太髒'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -16,6 +16,7 @@ export const s4_06: Lesson = {
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：Vintage Emulator 的 K1 Type 為 MPC3000、MPC60、SP1200、SP1200Ring；Vinyl Emulator 的 Tone／Crackle／Pitch；Tape Emulator 的 Wow／Noise／Pitch',
     '音色描述為本站實聽整理',
+    'Akai 官方影片《Getting Started with MPC Sample | Using Effects》1:14：Flex Beat 有 tape stop 類花樣；2:28–2:54：Vintage、Vinyl、Tape Emulator 示範；3:58：Knob FX 可只套用到選中的 pad',
   ],
   checkpoints: [
     '你聽過四種 Vintage Emulator 的差別',
@@ -25,8 +26,8 @@ export const s4_06: Lesson = {
   steps: [
     {
       ch: 0,
-      say: '按 <b>KNOB FX</b>，<b>按住 SHIFT 再按一次</b>選到 <b>Vintage Emulator</b>。',
-      targets: ['knobfx'],
+      say: '<b>按住 SHIFT 再按 KNOB FX</b>。轉<b>編碼器</b>到 Vintage Emulator，按下去載入。',
+      targets: ['knobfx', 'enc'],
       shift: true,
       screen: { t1: 'VINTAGE EMULATOR', bots: ['Type', '', ''] },
       hear: '—',
@@ -79,6 +80,19 @@ export const s4_06: Lesson = {
       },
     },
     {
+      ch: 1,
+      say: '想要<b>磁帶急停</b>那種聲音？去 <b>Flex Beat</b> 找，按住 SHIFT 再按 PAD FX。',
+      targets: ['padfx'],
+      shift: true,
+      screen: { t1: 'FLEX BEAT  TAPE STOP' },
+      hear: '聲音像磁帶慢慢停下來',
+      note: {
+        kind: 'tip',
+        title: '急停在哪一顆',
+        body: '官方影片說 Flex Beat 有 tape stop 類的花樣。哪一顆 pad 是急停，看螢幕上的名稱。',
+      },
+    },
+    {
       ch: 2,
       say: '這裡要克制。<b>Knob FX 一次只能開一個</b>，想疊就得 resample。',
       targets: ['p11'],
@@ -96,6 +110,18 @@ export const s4_06: Lesson = {
         kind: 'warn',
         title: '一個實用判斷',
         body: '加了效果之後如果聽不清楚小鼓在哪，就是太多了。退回去一點。',
+      },
+    },
+    {
+      ch: 2,
+      say: '在 FX SELECT 頁<b>只點亮鼓的 pad</b>，Vintage Emulator 就只吃在鼓上。',
+      targets: ['pads'],
+      screen: { t1: 'VINTAGE  DRUMS ONLY' },
+      hear: '鼓有顆粒，旋律保持原樣',
+      note: {
+        kind: 'tip',
+        title: '延伸影片也是這樣配',
+        body: '延伸影片用的是 MPC Beats 軟體，把 MPC3000 模擬只掛在鼓上。這台用 Knob FX 的選 pad 做到同一件事。',
       },
     },
     {

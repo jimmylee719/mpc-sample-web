@@ -3,6 +3,7 @@ import { MpcPanel } from '@/components/mpc/MpcPanel';
 import { AudioClip } from '@/components/lesson/AudioClip';
 import { GenreMiniPlayer } from './GenreMiniPlayer';
 import { VideoList } from '@/components/video/VideoList';
+import { digestMapFor } from '@/content/digests';
 import { videosFor } from '@/content/videos';
 
 /**
@@ -190,7 +191,10 @@ export function GenreCard({ genre }: { genre: Genre }) {
         </div>
       )}
 
-      <VideoList videos={[...videosFor(genre.slug), ...(genre.videos ?? [])]} />
+      <VideoList
+        videos={[...videosFor(genre.slug), ...(genre.videos ?? [])]}
+        digests={digestMapFor([...videosFor(genre.slug), ...(genre.videos ?? [])])}
+      />
 
       <section className="mt-10 border-t border-[#2C3036] pt-4">
         <h2 className="label-mono text-muted">資料來源</h2>

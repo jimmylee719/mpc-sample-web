@@ -8,6 +8,7 @@ import { SayText } from '@/components/lesson/SayText';
 import { FirmwareBadge } from '@/components/badges/FirmwareBadge';
 import { NeedsComputerBadge } from '@/components/badges/NeedsComputerBadge';
 import { VideoList } from '@/components/video/VideoList';
+import { digestMapFor } from '@/content/digests';
 import { videosFor } from '@/content/videos';
 import { termsUsedIn } from '@/content/reference/glossary';
 import { withShare, SITE } from '@/content/site';
@@ -223,7 +224,10 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
 
       {/* 官方系列影片在前，第三方補充在後 */}
       <div className="no-print">
-      <VideoList videos={[...videosFor(lesson.id), ...(lesson.videos ?? [])]} />
+      {(() => {
+        const vids = [...videosFor(lesson.id), ...(lesson.videos ?? [])];
+        return <VideoList videos={vids} digests={digestMapFor(vids)} lessonId={lesson.id} />;
+      })()}
       </div>
 
       {/* 上下課直接跳，不用先退回課程地圖再點一次 */}

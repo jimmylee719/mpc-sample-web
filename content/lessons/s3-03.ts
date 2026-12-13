@@ -7,8 +7,8 @@ export const s3_03: Lesson = {
   index: 3,
   title: 'Pad 預算規劃',
   outcome: '一張動手前就寫好的 pad 分配表',
-  minutes: 15,
-  chapters: ['為什麼要先規劃', '四個區塊的配額', '寫成表'],
+  minutes: 22,
+  chapters: ['為什麼要先規劃', '四個區塊的配額', '寫成表', '照表放上 pad'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
   verifiedDate: '2026-08-08',
@@ -16,11 +16,24 @@ export const s3_03: Lesson = {
   sources: [
     'Akai 官方使用手冊 v1.3.0 (RevA)：每專案 16 樣本乘以 8 個 Bank',
     '配額建議為本站整理，不是官方數字',
+    'Akai 官方影片《Getting Started with MPC Sample | Loading Kits and Samples》0:59：選 pad、按 SAMPLE SELECT、轉 ENCODER 找樣本、按下 ENCODER 載入',
+    'Akai 官方影片《Getting Started with MPC Sample | Loading Kits and Samples》1:54：從空專案開始做自己的 kit，做完用 Save Project 存檔',
+  ],
+  videos: [
+    {
+      youtubeId: 'JRmNr3bdLdo',
+      title: 'MPC SAMPLE Workflow',
+      channel: 'Datsunn',
+      why: '現場做 beat 的直播剪輯。看他怎麼把一個 Bank 分成切片、鼓、音效三塊，正好是本課分配表的實戰版。',
+      lang: 'en',
+      reviewed: false,
+    },
   ],
   checkpoints: [
     '你在動手之前先寫下了 pad 分配',
     '四個區塊的數量加起來沒有超過 16',
     '你留了至少兩顆 pad 給 resample 產物',
+    '你照著表，用 SAMPLE SELECT 把樣本放上指定的 pad',
   ],
   steps: [
     {
@@ -100,6 +113,52 @@ export const s3_03: Lesson = {
       say: '最後一件事：<b>永遠留兩顆空的</b>。臨時想加東西時你會感謝自己。',
       targets: ['p15', 'p16'],
       screen: { t1: 'RESERVED' },
+      hear: '—',
+    },
+    {
+      ch: 3,
+      say: '表寫好就照著放。先<b>敲表上第一顆 pad</b> 選中它，例如放大鼓的 <b>PAD 1</b>。',
+      targets: ['p1'],
+      screen: { t1: 'A01 (empty)' },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '選中的 pad 會亮黃燈',
+        body: '樣本永遠載入到「目前選中」的那一顆。放之前先看清楚是哪一顆亮。',
+      },
+    },
+    {
+      ch: 3,
+      say: '按 <b>SAMPLE SELECT</b> 打開樣本瀏覽器。內建素材依分類放在資料夾裡。',
+      targets: ['ssel'],
+      screen: { t1: 'BROWSER  INTERNAL' },
+      hear: '—',
+    },
+    {
+      ch: 3,
+      say: '轉 <b>ENCODER</b> 找到想要的大鼓，<b>按下 ENCODER</b> 把它載入 PAD 1。',
+      targets: ['enc'],
+      screen: { t1: 'LOAD → A01', wave: 21 },
+      hear: '選中的大鼓',
+      note: {
+        kind: 'tip',
+        title: '自己的素材在記憶卡上',
+        body: '官方影片示範把瀏覽器從 Internal 切到 External。這樣就能讀 microSD 上的檔案。',
+      },
+    },
+    {
+      ch: 3,
+      say: '換下一顆 pad，重複同樣的動作。<b>照表一顆一顆放</b>，不要臨時改位置。',
+      targets: ['p2', 'p3', 'p4'],
+      screen: { t1: 'A02 / A03 / A04' },
+      hear: '每顆 pad 各自的聲音',
+    },
+    {
+      ch: 3,
+      say: '全部放好就<b>按住 SHIFT 再按 PAD 16</b> 存成專案。這組 kit 就是你的起點。',
+      targets: ['p16'],
+      shift: true,
+      screen: { t1: 'SAVE PROJECT' },
       hear: '—',
       note: {
         kind: 'win',

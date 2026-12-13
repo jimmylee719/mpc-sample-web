@@ -7,7 +7,7 @@ export const s1_03: Lesson = {
   index: 3,
   title: '讀懂面板：紅字的世界',
   outcome: '一張你自己看得懂的面板地圖',
-  minutes: 20,
+  minutes: 30,
   chapters: ['三種顏色', '紅字的世界', '旋鈕的脾氣', '螢幕在教你'],
   needsComputer: false,
   firmwareVerified: '1.3.0',
@@ -17,6 +17,21 @@ export const s1_03: Lesson = {
     'Akai 官方使用手冊 v1.3.0 (RevA)：按鍵名稱與第二功能',
     'Akai 官方使用手冊 v1.3.0 (RevA) p.60–61：Takeover 三種模式 Pickup／Scaled／Instant，設定位於 MIDI Configuration；Parameter 與 Knob FX Takeover 預設 Scaled，Fader Takeover 預設 Pickup',
     '操作流程為實機實測後自行撰寫',
+    'Akai 官方影片《Getting Started with MPC Sample | Navigation and Sounds》12:36：電池燈綠色是飽電、琥珀色約剩 30%、閃紅燈要充電；4:33 按住 pad 推 FADER 調那顆音量，SHIFT + PAD 9 換推桿控制的參數',
+    'Akai 官方影片《Getting Started with MPC Sample | Editing Samples》0:18–2:12：B1 再按一次依序翻到 Mix 與 Envelope，B2 再按一次翻到 Play，B3 再按一次翻到 Filter Envelope',
+    'Akai 官方影片《Getting Started with MPC Sample | Using the Sequencer》1:43–3:44：序列畫面上下排的分工；按住 SHIFT 時 K2 是拍號、K3 是節拍器音量；SHIFT + PAD 2／3 把序列長度減半或加倍',
+    'Akai 官方影片《MPC Sample | Overview》2:32：FADER 用法與 SHIFT 切換推桿參數；16:20 Trim → Mix → Envelope 的翻頁順序',
+  ],
+  videos: [
+    {
+      youtubeId: 'VqJUlCJCRw4',
+      title: 'MPC Sample | Overview',
+      channel: 'Akai Professional',
+      why: '官方的完整產品導覽，從面板、效果到取樣全部走一遍。面板與翻頁的重點已整理進本課。',
+      lang: 'en',
+      official: true,
+      reviewed: false,
+    },
   ],
   checkpoints: [
     '你能說出藍色、橘色、白色按鍵各管什麼',
@@ -84,6 +99,18 @@ export const s1_03: Lesson = {
         body: '手冊規格寫「3 瓦內建喇叭」，用的是單數。是不是單聲道，官方沒有明寫。',
       },
     },
+    {
+      ch: 0,
+      say: '<b>MAIN VOLUME</b> 下方有一顆電池燈。綠色是電很飽，琥珀色大約剩三成。',
+      targets: ['vol'],
+      screen: { t1: 'BATTERY' },
+      hear: '—',
+      note: {
+        kind: 'warn',
+        title: '閃紅燈就去充電',
+        body: '燈開始閃紅色，就用附的 USB-C 線充電。官方影片是這樣說明的。',
+      },
+    },
 
     // ── 第 2 段 · 紅字的世界 ────────────────────────────
     {
@@ -139,6 +166,19 @@ export const s1_03: Lesson = {
         body: '這台機器沒有偏好設定頁。全機只有五個選單。Input Config、Fader、Time Correct。還有 MIDI Config 與 Project。',
       },
     },
+    {
+      ch: 1,
+      say: '有幾顆 pad 的紅字跟序列有關。<b>SHIFT 加 PAD 2</b> 把序列長度減半，<b>SHIFT 加 PAD 3</b> 加倍。',
+      targets: ['p2', 'p3'],
+      shift: true,
+      screen: { t1: 'SEQ LENGTH  2 → 1 BAR' },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '上一排是速度',
+        body: 'PAD 6 是 HALF SPEED，PAD 7 是 DOUBLE SPEED。它們把序列裡的音符整個放慢或加快一倍。',
+      },
+    },
 
     // ── 第 3 段 · 旋鈕的脾氣 ────────────────────────────
     {
@@ -181,6 +221,26 @@ export const s1_03: Lesson = {
     },
     {
       ch: 2,
+      say: '推桿預設管音量。<b>按住一顆 pad</b>，同時推 <b>FADER</b>，就是在調那一顆的大小聲。',
+      targets: ['fader', 'pads'],
+      screen: { t1: 'PAD 05  LEVEL' },
+      hear: '那顆 pad 變大聲或變小聲',
+    },
+    {
+      ch: 2,
+      say: '<b>按住 SHIFT 再按 PAD 9</b>，也就是 FADER。可以改推桿要控制什麼，例如聲像、音高、濾波。',
+      targets: ['p9'],
+      shift: true,
+      screen: { t1: 'FADER', tabs: ['', '', ''], bots: ['', '', ''] },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '這就是五個選單裡的 Fader',
+        body: '選好之後，推桿就變成那個參數的專用控制器。玩鼓組時拿來調音高特別好用。',
+      },
+    },
+    {
+      ch: 2,
       say: '<b>按住 SHIFT 再轉 K1、K2、K3</b> 是放大波形。這個功能面板上沒有印出來。',
       targets: ['k1', 'k2', 'k3'],
       shift: true,
@@ -212,8 +272,54 @@ export const s1_03: Lesson = {
     },
     {
       ch: 3,
-      say: '進 <b>CHOP</b> 之後，下排最後一個從 Loop 變成 Type。<b>螢幕本身就在教你旋鈕現在管什麼</b>。',
-      targets: ['chop'],
+      say: '同一顆 B 鍵<b>再按一次會翻頁</b>。按一下 <b>B1</b>，Trim 變成 Mix，下排變成音量與聲像。',
+      targets: ['b1'],
+      screen: { t1: 'A01 Kick 02', tabs: ['Mix', 'Tune', 'Filter'], bots: ['Level', 'Pan', ''], wave: 31 },
+      hear: '—',
+    },
+    {
+      ch: 3,
+      say: '再按一次 <b>B1</b> 是 Envelope。下排變成 Attack、Decay 與力度敏感度。',
+      targets: ['b1'],
+      screen: { t1: 'A01 Kick 02', tabs: ['Env', 'Tune', 'Filter'], bots: ['Attack', 'Decay', 'Velo'], wave: 31 },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: '另外兩顆也一樣',
+        body: 'B2 在 Tune 與 Play 之間翻。B3 在 Filter 與 Filter Envelope 之間翻。',
+      },
+    },
+    {
+      ch: 3,
+      say: '按 <b>B2</b> 兩次到 Play 頁。這裡有單音或複音、Mute Group、Offset。',
+      targets: ['b2'],
+      screen: { t1: 'A01 Kick 02', tabs: ['Trim', 'Play', 'Filter'], bots: ['Mono', 'Mute Grp', 'Offset'], wave: 31 },
+      hear: '—',
+      note: {
+        kind: 'tip',
+        title: 'Mute Group 是什麼',
+        body: '同一組的 pad 會互相打斷。開鈸和閉鈸放同一組，敲閉鈸時開鈸就會停。',
+      },
+    },
+    {
+      ch: 3,
+      say: '換到 <b>SEQ</b> 看看。上排變成 BPM、Global、Rec Q，下排變成小節數、量化格、Swing。',
+      targets: ['seq'],
+      screen: { t1: 'SEQ 01', tabs: ['BPM', 'Global', 'Rec Q'], bots: ['Bars', 'Quant', 'Swing'] },
+      hear: '—',
+    },
+    {
+      ch: 3,
+      say: '在序列畫面<b>按住 SHIFT</b>，下排又變了。<b>K2</b> 改拍號，<b>K3</b> 改節拍器音量。',
+      targets: ['k2', 'k3'],
+      shift: true,
+      screen: { t1: 'SEQ 01', tabs: ['BPM', 'Global', 'Rec Q'], bots: ['', 'Time Sig', 'Metro'] },
+      hear: '—',
+    },
+    {
+      ch: 3,
+      say: '按 <b>SAMPLE</b> 回來，再進 <b>CHOP</b>。下排最後一個從 Loop 變成 Type。<b>螢幕本身就在教你旋鈕現在管什麼</b>。',
+      targets: ['sample', 'chop'],
       screen: { t1: 'CHOP  8 slices', tabs: ['Chop', 'Tune', 'Filter'], bots: ['Start', 'End', 'Type'], wave: 52 },
       hear: '—',
       note: {

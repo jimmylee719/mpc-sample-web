@@ -18,6 +18,8 @@ export const s3_10: Lesson = {
     'Akai 官方使用手冊 v1.3.0 (RevA)：Song 頁 B1 匯出、B2 音訊混音或新序列、ENCODER 命名、B3 Do It!；Project 選單 SD Card Access 掛載 microSD；Kits 分類按 B3 只載入 kit 樣本；SD Card Access 模式下無法使用其他模式',
     'Akai 官方使用手冊 v1.3.0 (RevA)：背板 USB-C 可接電腦或行動裝置的 USB-C host 埠「to send and receive audio and MIDI」；AUDIO OUT 為 1/4" TRS，可接喇叭、混音器或其他輸出目的地',
     '手冊沒有寫匯出音檔的存放位置與格式（本站待驗證 V-12b），也沒有寫電腦端是否需要驅動（V-10）',
+    'Akai 官方影片《Getting Started with MPC Sample | How to use Song Mode》1:04：Song 頁的匯出可以選整首混音，或轉成一段獨立的長序列',
+    'Akai 官方影片《Getting Started with MPC Sample | Loading Kits and Samples》0:08：SHIFT + PAD 16 → Load Project → Kits，按 Load Kit 只放音色；按下 ENCODER 會連序列一起載入',
     '操作流程為實機實測後自行撰寫',
   ],
   checkpoints: [
@@ -66,6 +68,11 @@ export const s3_10: Lesson = {
       targets: ['b3'],
       screen: { t1: 'EXPORTING…' },
       hear: '—',
+      note: {
+        kind: 'tip',
+        title: '存到哪裡，社群有一個線索（尚未驗證）',
+        body: '社群教學示範在命名畫面用 K3 選存到內建或 microSD。手冊沒寫，你的畫面若有這個選項，選記憶卡最好拿。',
+      },
     },
     {
       ch: 1,
@@ -161,6 +168,11 @@ export const s3_10: Lesson = {
       targets: ['play'],
       screen: { t1: 'SONG  ▶' },
       hear: '整首歌從頭播放',
+      note: {
+        kind: 'tip',
+        title: '想分軌（社群做法，尚未驗證）',
+        body: 'USB 只送一路立體聲。社群做法是用 MUTE 只留一組聲音，一組錄一遍，在電腦上對齊。',
+      },
     },
     {
       ch: 2,
