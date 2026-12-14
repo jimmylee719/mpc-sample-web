@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import type React from 'react';
 import { NeedsComputerBadge } from '@/components/badges/NeedsComputerBadge';
 
 const STORAGE_PREFIX = 'mpc-sample:progress:';
@@ -36,6 +37,15 @@ export interface SeasonSummary {
 }
 
 type ProgressMap = Record<string, number>;
+
+/** 五季分成三個程度，讓人一眼知道自己該從哪裡開始 */
+export const LEVEL: Record<number, { label: string; tone: string }> = {
+  1: { label: '初階', tone: 'bg-[#1E3226] text-live' },
+  2: { label: '初階', tone: 'bg-[#1E3226] text-live' },
+  3: { label: '中階', tone: 'bg-[#3A2E14] text-[#EFA043]' },
+  4: { label: '進階', tone: 'bg-[#3A1A18] text-[#FF8A80]' },
+  5: { label: '進階', tone: 'bg-[#3A1A18] text-[#FF8A80]' },
+};
 
 function readProgress(all: LessonSummary[]): ProgressMap {
   const out: ProgressMap = {};
@@ -133,8 +143,11 @@ export function LessonMap({ seasons }: { seasons: SeasonSummary[] }) {
                   {season.n}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="label-mono font-bold text-white">
+                  <h2 className="label-mono flex flex-wrap items-center gap-2 font-bold text-white">
                     SEASON {season.n} · {season.title}
+                    <span className={`rounded-full px-[8px] py-[2px] text-[10px] tracking-[.12em] ${LEVEL[season.n]?.tone ?? ''}`}>
+                      {LEVEL[season.n]?.label}
+                    </span>
                   </h2>
                   <p className="mt-[3px] text-sm text-[#8D9299]">學完手上有：{season.outcome}</p>
                 </div>
@@ -146,12 +159,12 @@ export function LessonMap({ seasons }: { seasons: SeasonSummary[] }) {
               </div>
 
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {season.items.map((lesson) => {
+                {season.items.map((lesson, li) => {
                   const at = progress[lesson.id] ?? 0;
                   const complete = isDone(lesson, progress);
                   const inProgress = at > 0 && !complete;
                   return (
-                    <li key={lesson.id}>
+                    <li key={lesson.id} className="reveal" style={{ '--d': li } as React.CSSProperties}>
                       <Link href={lesson.href} className="card h-full p-4">
                         <span className="flex items-center gap-2">
                           <span className="label-mono text-muted">
@@ -178,7 +191,7 @@ export function LessonMap({ seasons }: { seasons: SeasonSummary[] }) {
                         {restored && inProgress && (
                           <span className="mt-3 block h-[3px] overflow-hidden rounded-full bg-[#2C3036]">
                             <span
-                              className="block h-full rounded-full bg-akai"
+                              className="bar-grow block h-full rounded-full bg-akai"
                               style={{ width: `${Math.round(((at + 1) / lesson.steps) * 100)}%` }}
                             />
                           </span>

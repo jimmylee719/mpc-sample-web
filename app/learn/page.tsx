@@ -1,3 +1,4 @@
+import type React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SEASONS, lessonsBySeason, lessonHref, lessons } from '@/content/lessons';
@@ -80,7 +81,11 @@ export default function LearnPage() {
           <Link href="/start" className="font-semibold text-akai underline hover:text-white">
             開始之前
           </Link>
-          ，五分鐘搞定開箱、接線與音量。
+          ，五分鐘搞定開箱、接線與音量。只想學某個功能？用{' '}
+          <Link href="/find" className="font-semibold text-akai underline hover:text-white">
+            找功能
+          </Link>
+          直接跳到那一步。
         </p>
       </header>
 
@@ -92,7 +97,7 @@ export default function LearnPage() {
         <h2 className="label-mono text-akai">從完全外行到上台：建議路線</h2>
         <ol className="mt-3 grid grid-cols-2 gap-2 split:grid-cols-4">
           {ROUTE.map((r, i) => (
-            <li key={r.href}>
+            <li key={r.href} className="reveal" style={{ '--d': i } as React.CSSProperties}>
               <Link href={r.href} className="card block h-full p-3">
                 <span className="label-mono text-[#6B7178]">
                   {String(i + 1).padStart(2, '0')} · {r.when}

@@ -1,8 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type React from 'react';
+import type { ControlId } from '@/types/lesson';
+import { PAD_NUMBERS } from '@/types/lesson';
 import type { Lesson } from '@/types/lesson';
-import { MpcPanel } from '@/components/mpc/MpcPanel';
+import { MpcPanel, pressOrder } from '@/components/mpc/MpcPanel';
+import { labelFor } from '@/components/mpc/key-alias';
 import { needsRearView } from '@/components/mpc/panel-layout';
 import { ChapterRail } from './ChapterRail';
 import { NoteBox } from './NoteBox';
@@ -11,6 +15,21 @@ import { SayText } from './SayText';
 import { PressRecipe } from './PressRecipe';
 
 const STORAGE_PREFIX = 'mpc-sample:progress:';
+const HANDS_KEY = 'mpc-sample:hands';
+
+/** 點到的控制項算不算這一步要按的那顆（'pads' 是 16 顆任一顆） */
+function matches(id: ControlId, want: ControlId): boolean {
+  if (want === 'pads') return /^p\d+$/.test(id);
+  return id === want;
+}
+
+/** 重新觸發一次 CSS 動畫：拿掉 class、強迫重算、再加回去 */
+function replay(el: Element | null, cls: string) {
+  if (!el) return;
+  el.classList.remove(cls);
+  void (el as HTMLElement).getBoundingClientRect();
+  el.classList.add(cls);
+}
 
 export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const [i, setI] = useState(0);
@@ -73,6 +92,43 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
     return () => window.clearTimeout(id);
   }, [auto, i, total]);
 
+  // ── 跟著按：在面板上按亮綠燈的鍵才會進下一步，像在真機上操作 ──
+  const [hands, setHands] = useState(true);
+  const [pressed, setPressed] = useState<ControlId[]>([]);
+  const [nope, setNope] = useState(false);
+  const [okTick, setOkTick] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const advanceTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(HANDS_KEY) === '0') setHands(false);
+    } catch {
+      // 讀不到就用預設
+    }
+  }, []);
+  const toggleHands = useCallback(() => {
+    setHands((h) => {
+      try {
+        window.localStorage.setItem(HANDS_KEY, h ? '0' : '1');
+      } catch {
+        // 同上
+      }
+      return !h;
+    });
+  }, []);
+
+  // 換步驟就重來
+  useEffect(() => {
+    setPressed([]);
+    setNope(false);
+    window.clearTimeout(advanceTimer.current);
+  }, [i]);
+  useEffect(() => () => window.clearTimeout(advanceTimer.current), []);
+
+  const order = useMemo(() => pressOrder(step.targets, !!step.shift), [step.targets, step.shift]);
+  const nextWant = order.find((t) => !pressed.includes(t));
+
   const go = useCallback(
     (delta: number) => setI((cur) => Math.min(total - 1, Math.max(0, cur + delta))),
     [total],
@@ -122,7 +178,48 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
     [chapterStart],
   );
 
+  const onPanelControl = useCallback(
+    (id: ControlId, e: React.PointerEvent | React.KeyboardEvent) => {
+      replay(e.currentTarget as Element, 'tapfx');
+      if (!nextWant) return; // 這一步沒有要按的，或已經按完
+      if (matches(id, nextWant)) {
+        const done = [...pressed, nextWant];
+        setPressed(done);
+        setNope(false);
+        if (done.length === order.length) {
+          setOkTick((t) => t + 1);
+          replay(stageRef.current, 'panel-ok');
+          if (i < total - 1) {
+            advanceTimer.current = window.setTimeout(() => go(1), 720);
+          }
+        }
+        return;
+      }
+      // 已經按過的鍵再按一次不算錯
+      if (pressed.some((t) => matches(id, t))) return;
+      setNope(true);
+      replay(stageRef.current, 'panel-nope');
+    },
+    [nextWant, pressed, order.length, i, total, go],
+  );
+
+  // 已經按對的鍵點亮成黃色
+  const litSet = useMemo(() => {
+    const out = new Set<string>();
+    for (const t of pressed) {
+      if (t === 'pads') for (const n of PAD_NUMBERS) out.add(`p${n}`);
+      else out.add(t);
+    }
+    return out;
+  }, [pressed]);
+
   const isRear = needsRearView(step.targets);
+  // 跟著按時只讓「下一顆」發綠光，一次只看一顆最清楚
+  const panelTargets: ControlId[] = hands
+    ? nextWant
+      ? [nextWant]
+      : []
+    : step.targets;
 
   const navBtn =
     'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#3A3F46] text-lg text-white transition-colors hover:border-akai disabled:opacity-30';
@@ -133,10 +230,53 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
         深色舞台：機器。手機上也釘在頂端（只縮小面板），
         這樣捲動文字、按下一步時，機器永遠在眼前，不用上下來回找。
       */}
-      <div className="sticky top-[54px] z-20 -mx-[14px] border-b border-[#2C3036] bg-stage-2 px-[14px] pb-[10px] pt-2 split:top-[68px] split:mx-0 split:rounded-[14px] split:border split:p-4 split:pb-[12px]">
-        <div className="mx-auto w-full max-w-[calc(42svh*0.875)] split:max-w-[calc((100svh-170px)*0.875)]">
-          <MpcPanel targets={step.targets} shift={step.shift} screen={step.screen} sequence />
+      <div ref={stageRef} className="sticky top-[54px] z-20 -mx-[14px] border-b border-[#2C3036] bg-stage-2 px-[14px] pb-[10px] pt-2 split:top-[68px] split:mx-0 split:rounded-[14px] split:border split:p-4 split:pb-[12px]">
+        <div className="relative mx-auto w-full max-w-[calc(42svh*0.875)] split:max-w-[calc((100svh-170px)*0.875)]">
+          <MpcPanel
+            targets={panelTargets}
+            shift={hands ? !!step.shift && pressed.includes('shift') : step.shift}
+            screen={step.screen}
+            view={isRear ? 'rear' : 'front'}
+            sequence={!hands}
+            onControl={hands ? onPanelControl : undefined}
+            lit={hands ? litSet : undefined}
+          />
+          {okTick > 0 && (
+            <span
+              key={okTick}
+              aria-hidden
+              className="ok-chip pointer-events-none absolute left-1/2 top-[38%] rounded-full bg-live px-4 py-[6px] text-sm font-bold text-[#06210F] shadow-lg"
+            >
+              ✓ {i === total - 1 ? '完成！' : '對了'}
+            </span>
+          )}
         </div>
+
+        {hands && (
+          <p className="mt-2 text-center text-[12.5px] leading-snug text-[#B9BEC4]" aria-live="polite">
+            {nextWant ? (
+              nope ? (
+                <span className="text-[#FF8A80]">
+                  不是這顆。要按亮綠燈的 <b className="text-white">{nextWant === 'shift' && step.shift ? 'SHIFT（按住）' : labelFor(nextWant)}</b>
+                </span>
+              ) : (
+                <>
+                  <span className="next-blink mr-1 text-live">●</span>
+                  在面板上按亮綠燈的 <b className="text-white">{nextWant === 'shift' && step.shift ? 'SHIFT（按住）' : labelFor(nextWant)}</b>
+                  {order.length > 1 && (
+                    <span className="ml-1 font-mono text-[11px] text-[#6B7178]">
+                      {pressed.length + 1}/{order.length}
+                    </span>
+                  )}
+                </>
+              )
+            ) : order.length === 0 ? (
+              <>這一步不用按鍵，看完按「下一步」</>
+            ) : (
+              <span className="text-live">✓ 按對了{i === total - 1 ? '，整課完成' : '，進下一步…'}</span>
+            )}
+          </p>
+        )}
 
         <div className="mt-2 flex items-center gap-2 split:mt-3">
           <button type="button" onClick={() => go(-1)} disabled={i === 0} aria-label="上一步" className={`${navBtn} split:hidden`}>
@@ -172,6 +312,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           </p>
 
           {/* say 是我們自己寫的 typed data，唯一允許的標記是 <b> */}
+          <div key={i} className="step-in">
           <SayText html={step.say} className="say my-3 block" />
 
           <div className="grid gap-2 text-[13.5px] leading-relaxed sm:grid-cols-2">
@@ -189,6 +330,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
 
           {step.audio && <AudioClip path={step.audio} />}
           {step.note && <NoteBox note={step.note} />}
+          </div>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-[9px]">
@@ -217,6 +359,17 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             }`}
           >
             {auto ? '❚❚ 暫停示範' : '▶ 自動示範'}
+          </button>
+          <button
+            type="button"
+            onClick={toggleHands}
+            aria-pressed={hands}
+            title="開著時，要在面板上按對鍵才會進下一步"
+            className={`border-2 px-[14px] py-[10px] text-sm font-semibold transition-colors ${
+              hands ? 'border-live bg-live text-[#06210F]' : 'border-rule text-ink hover:border-ink'
+            }`}
+          >
+            {hands ? '✋ 跟著按：開' : '✋ 跟著按：關'}
           </button>
           <span className="ml-auto hidden font-mono text-[9.5px] tracking-[.1em] text-muted split:inline">← → 方向鍵</span>
         </div>

@@ -1,3 +1,4 @@
+import type React from 'react';
 import type { ScreenState } from '@/types/lesson';
 import { n2 } from '@/components/svg-num';
 import { DEFAULT_TABS, DEFAULT_BOTS } from '@/types/lesson';
@@ -42,6 +43,11 @@ export function MpcScreen({ screen }: { screen?: ScreenState }) {
       <rect {...rectProps(SCREEN.bezel)} />
       <rect {...rectProps(SCREEN.face)} />
 
+      {/*
+        換畫面時整塊重新掛上，CSS 讓它像真機一樣「刷」一下再出現；
+        波形條由左到右長出來（延遲用 --k）。純 CSS，reduced-motion 時不動。
+      */}
+      <g key={`${title}|${seed}|${tabs.join()}|${bots.join()}`} className="scr-in">
       {/* 上排：B1 / B2 / B3 */}
       {tabs.map((label, i) => {
         const x = SCREEN.tab.x0 + i * SCREEN.tab.dx;
@@ -95,6 +101,8 @@ export function MpcScreen({ screen }: { screen?: ScreenState }) {
               height={n2(h)}
               fill={fill}
               opacity={barOpacity}
+              className="wave-bar"
+              style={{ '--k': i } as React.CSSProperties}
             />
           );
         })}
@@ -114,6 +122,7 @@ export function MpcScreen({ screen }: { screen?: ScreenState }) {
           {label}
         </text>
       ))}
+      </g>
     </g>
   );
 }

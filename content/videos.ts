@@ -22,6 +22,14 @@ const OFFICIAL = {
   reviewed: false,
 };
 
+/** 不屬於「Getting Started」系列的官方影片，標題照原樣寫 */
+const raw = (youtubeId: string, title: string, why: string): VideoRef => ({
+  youtubeId,
+  title,
+  why,
+  ...OFFICIAL,
+});
+
 const v = (youtubeId: string, title: string, why: string): VideoRef => ({
   youtubeId,
   title: `Getting Started with MPC Sample | ${title}`,
@@ -42,6 +50,8 @@ export const officialVideos: Record<string, VideoRef[]> = {
   ],
   's1-04': [
     v('L8g18bvb7Sw', 'How to Update MPC Sample', '官方版的韌體更新示範。重點已整理在下方時間軸，想對照畫面再播。'),
+    raw('o71y_569CtE', 'MPC Sample 1.4 Update | Walkthrough', '官方的 1.4 新功能導覽。更新完想知道多了什麼，看這支最快。'),
+    raw('0g5Hacwkqkg', 'MPC Sample 1.4 Update | Developer Enhancements', '官方介紹 1.4 給進階玩家的功能：自製 Knob FX、截圖、遠端畫面。新手可以先跳過。'),
   ],
   's1-05': [
     v('CwHIOyGUOYU', 'Load and Save Projects', '對應本課的專案存檔與載入。'),
@@ -106,6 +116,13 @@ export const officialVideos: Record<string, VideoRef[]> = {
   's5-06': [
     v('t2Y5IgRbfMY', 'Using External MIDI and Synths', '接外部合成器的官方示範，對應本課的 MIDI 設定。'),
   ],
+  's5-01': [
+    raw(
+      '-N0lUAzsAJ4',
+      'MPC Sample Masterclass feat. Andy Mac | Guitar Center LA BeatLab Event',
+      'Akai 官方上傳的 32 分鐘現場大師課。看設計者本人怎麼在台上用這台。',
+    ),
+  ],
 
   // ── 曲風 ────────────────────────────────────────────
   'boom-bap': [
@@ -169,6 +186,14 @@ const nc = (id: string, title: string, why: string): VideoRef =>
 
 export const communityVideos: Record<string, VideoRef[]> = {
   // ── Season 1 ────────────────────────────────────────
+  's1-01': [
+    c({
+      id: 'V0g32GrcXUw',
+      title: 'Akai MPC Sample Review ... Not What I Expected',
+      channel: 'Sanjay C',
+      why: '12 分鐘看完這台能做什麼、少了什麼，也跟其他取樣機比了一輪。買之前或剛到手時看。',
+    }),
+  ],
   's1-02': [
     c({
       id: 'RZkIOZmxPJk',
@@ -192,6 +217,12 @@ export const communityVideos: Record<string, VideoRef[]> = {
       title: 'MPC SAMPLE - How to Make your First Beat',
       channel: 'Ave Mcree',
       why: '同樣是第一顆節奏，另一個人的做法。兩邊對照就知道哪些步驟是必要的。',
+    }),
+    c({
+      id: 'nD5WGpRQkow',
+      title: 'The MPC Sample is Finally Here!',
+      channel: 'Bolo Da Producer',
+      why: '觀看數最高的上手影片之一。6:32 起是完整做一首的示範，前面是功能介紹。',
     }),
   ],
   's1-03': [
@@ -245,6 +276,12 @@ export const communityVideos: Record<string, VideoRef[]> = {
     }),
   ],
   's2-06': [
+    c({
+      id: 'TUE3oYfxL2I',
+      title: 'Why Sliced drum loops sound better?',
+      channel: 'Masta Kraft',
+      why: '不到兩分鐘的短片，用聽的比較整段鼓和切開重排的差別。',
+    }),
     nc(
       'Q7hj6NLBTB8',
       'EP-39 - Sample Chopping/Mute Groups Deep Dive',
@@ -273,6 +310,12 @@ export const communityVideos: Record<string, VideoRef[]> = {
 
   // ── Season 3 ────────────────────────────────────────
   's3-01': [
+    c({
+      id: 'Ep4LKlXDezw',
+      title: 'A Big Video for the Little MPC',
+      channel: 'Jon Makes Beats',
+      why: '連續八天只用這一台做節奏的紀錄，兩個多小時。看別人怎麼在一台機器的限制裡找變化。',
+    }),
     nc('nxqwFWJQIg4', 'EP-10 - Playback Modes', '播放模式是突破單一 kit 的第一招：同一個樣本換模式就是另一個角色。'),
     nc('uXVwtGdsugg', 'EP-13 - Amp Envelope', '包絡是第二招。把同一段素材削成短促或拉長，聽起來就是不同的東西。'),
   ],
@@ -389,6 +432,14 @@ export const communityVideos: Record<string, VideoRef[]> = {
       channel: 'Masta Kraft',
       why: '練之前先把 pad 排對。這支專講排法，跟本課第 1 段對應。',
       device: '其他 MPC 機型',
+    }),
+  ],
+  's5-06': [
+    c({
+      id: 'q0nL5fpsTyM',
+      title: 'I Turned My MPC Sample Into a Full Workstation… Using Just an iPad 🤯',
+      channel: 'Dom_Brady',
+      why: '一條 USB-C 同時走音訊和 MIDI，把 iPad 當音源機。社群做法，尚未驗證。',
     }),
   ],
   's5-05': [

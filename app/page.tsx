@@ -36,6 +36,12 @@ const SECTIONS = [
     note: '快捷鍵、旋鈕矩陣、效果字典、名詞、疑難排解、尚未驗證清單。',
   },
   {
+    href: '/find',
+    tag: '我想做…',
+    label: '找功能',
+    note: '打「切片」「Resample」或直接按面板上的鍵，跳到教它的那一步。',
+  },
+  {
     href: '/simulator',
     tag: '直接在網頁上按',
     label: '網頁模擬器',

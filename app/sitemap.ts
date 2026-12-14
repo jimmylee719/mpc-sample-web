@@ -34,6 +34,7 @@ const STATIC: Array<[string, number]> = [
   ['/reference/techniques', 0.6],
   ['/reference/official-order', 0.5],
   ['/simulator', 0.8],
+  ['/find', 0.7],
   ['/samples', 0.4],
   ['/about', 0.4],
   ['/privacy', 0.2],

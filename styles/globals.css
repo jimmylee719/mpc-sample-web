@@ -582,6 +582,142 @@
 }
 
 /* ============================================================
+   動態：照真機的操作感做的小動畫，全部純 CSS
+   ============================================================ */
+@layer components {
+  /* 換畫面：像真機螢幕刷新一下 */
+  .scr-in {
+    animation: scr-in 0.34s ease-out;
+  }
+  @keyframes scr-in {
+    0% {
+      opacity: 0;
+      filter: brightness(2);
+    }
+    40% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 1;
+      filter: none;
+    }
+  }
+
+  /* 波形條由左往右長出來 */
+  .wave-bar {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wave-grow 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+    animation-delay: calc(var(--k, 0) * 9ms + 80ms);
+  }
+  @keyframes wave-grow {
+    from {
+      transform: scaleY(0.05);
+    }
+  }
+
+  /* 跟著按：按下去的那一下 */
+  .ctl.tapfx .cap {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: key-press 0.3s ease-out;
+  }
+  @keyframes key-press {
+    0% {
+      transform: scale(1);
+    }
+    30% {
+      transform: scale(0.84);
+      filter: brightness(1.7);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* 按錯：整台輕輕晃一下 */
+  .panel-nope {
+    animation: nope 0.42s ease-in-out;
+  }
+  @keyframes nope {
+    20%,
+    60% {
+      transform: translateX(-5px);
+    }
+    40%,
+    80% {
+      transform: translateX(5px);
+    }
+  }
+
+  /* 按對：外框亮綠一下 */
+  .panel-ok {
+    animation: ok-glow 0.7s ease-out;
+  }
+  @keyframes ok-glow {
+    0% {
+      box-shadow: 0 0 0 0 rgb(34 197 94 / 0.75);
+    }
+    100% {
+      box-shadow: 0 0 0 16px rgb(34 197 94 / 0);
+    }
+  }
+
+  .ok-chip {
+    animation: chip-pop 0.7s ease-out forwards;
+  }
+  @keyframes chip-pop {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 8px) scale(0.8);
+    }
+    25% {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1.06);
+    }
+    75% {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -6px) scale(1);
+    }
+  }
+
+  /* 換步驟：文字從下面浮上來 */
+  .step-in {
+    animation: rise 0.36s ease-out;
+  }
+  /* 卡片依序浮現，--d 是第幾張 */
+  .reveal {
+    animation: rise 0.5s ease-out backwards;
+    animation-delay: calc(var(--d, 0) * 45ms);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  /* 進度條長度變化 */
+  .bar-grow {
+    transition: width 0.45s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+
+  /* 「輪到這顆」的小提示 */
+  .next-blink {
+    animation: next-blink 1.2s ease-in-out infinite;
+  }
+  @keyframes next-blink {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+/* ============================================================
    列印：把課程頁印成一張可以擺在機器旁邊的步驟表
    深色背景會吃掉整罐墨水，所以印出來一律白底黑字。
    ============================================================ */

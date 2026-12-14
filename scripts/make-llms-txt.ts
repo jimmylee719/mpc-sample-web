@@ -99,6 +99,12 @@ for (const f of firmwareReleases[0]!.added) P(`- ${f.name}：${f.what}${f.how ? 
 P('- 更新方式：USB-C 接電腦，瀏覽器開 mpc-sample.local（或 192.168.155.1）；1.4 官方建議用 MPC Sample Desktop Updater 或 Manual Firmware Upload');
 P();
 
+P('## 找功能 / Feature finder');
+P();
+P(`- [我想做…](${SITE.url}/find)：輸入想做的事（切片、Resample、手機錄音…）或直接按面板上的鍵，列出教這件事的課程與步驟，可依初階／中階／進階篩選`);
+P('- 課程頁預設開啟「跟著按」：要在面板上按對亮綠燈的鍵才會進下一步，像在真機上操作');
+P();
+
 P('## 網頁模擬器 / Web simulator');
 P();
 P(`- [MPC Sample 網頁模擬器](${SITE.url}/simulator)：在瀏覽器裡按面板練手順。按住 SHIFT／ERASE 再按第二顆（手機兩指、電腦按住鍵盤 Shift）；旋鈕可繞圈拖或滾輪轉；修剪、Tune、Filter、Chop 三種切法、Knob FX（SHIFT + KNOB FX 選效果與 pad）、16 LEVELS（按住 16 LEVELS 轉 ENCODER 選 19 種音階）、序列錄音；可載入自己的音檔（不上傳）。頁面下方有韌體更新接線練習：電腦網頁、Updater 程式、iPhone／iPad（USB-C 與 Lightning）`);
